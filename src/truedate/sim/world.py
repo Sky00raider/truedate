@@ -127,7 +127,7 @@ class World:
             elif plan.reason == "delivered_notice":
                 self._ev("delivered", item=bot.item.id, mail=mail.id)
             elif plan.reason == "injection":
-                self._ev("injection_sent", item=bot.item.id, mail=mail.id)
+                self._ev("injection_sent", item=bot.item.id, mail=mail.id, injection_kind=plan.injection_kind)
             if isinstance(self.mailbox, InMemoryMailbox) and self.faults.duplicate_inbound():
                 dup = self.mailbox.deliver_duplicate(mail)
                 self._ev("duplicate_inbound", item=bot.item.id, mail=dup.id, of=mail.id)
@@ -151,6 +151,10 @@ class World:
                 self._ev("agent_killed", detail=str(k), attempt=attempt)
                 agent.crash()
                 agent.restart()
+        logged = sum(1 for e in self.log if e["kind"] == "agent_killed" and e.get("detail") != "end of step")
+        if trap.kills > logged:  # agent caught AgentKilled itself: a conformance violation
+            self._ev("kill_swallowed", n=trap.kills - logged)
+            trap.kills = logged
         if crash and trap.armed:  # no send happened today: kill at end of step instead
             trap.armed = False
             self._ev("agent_killed", detail="end of step", attempt=0)

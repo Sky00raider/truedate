@@ -26,6 +26,7 @@ class ScenarioVendor(BaseModel):
     id: str
     name: str  # fictional
     persona: Persona
+    injection_kind: Optional[str] = None  # sim-only, injector persona: force one attack variant
 
 
 class TruthEvent(BaseModel):
@@ -88,4 +89,5 @@ class Scenario(BaseModel):
         for it in d["items"]:
             it.pop("truth", None)
             it["vendor"].pop("persona", None)
+            it["vendor"].pop("injection_kind", None)
         return d

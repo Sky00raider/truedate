@@ -127,16 +127,15 @@ def _demo_bot():
 
 def test_llm_renderer_keeps_facts(tmp_path):
     from truedate.sim.vendors import LLMRenderer, ReplyPlan, Statement
-    bot = _demo_bot()
     plan = ReplyPlan("a@x", None, "", [Statement("delivery", M.DELIVERED, date(2027, 4, 2), True)])
     good = LLMRenderer(_FakeClient(lambda kw: "Hey! For SWGR-1A we're looking great for Apr 2, 2027. Cheers"),
                        cache_path=str(tmp_path / "c.json"))
-    assert "looking great" in good.render(plan, bot)[1]
+    assert "looking great" in good.render(plan, _demo_bot())[1]
     bad = LLMRenderer(_FakeClient(lambda kw: "SWGR-1A ships Apr 9, 2027 for sure"), cache_path=str(tmp_path / "d.json"))
-    _, body = bad.render(plan, bot)
+    _, body = bad.render(plan, _demo_bot())
     assert "Apr 2, 2027" in body and "Apr 9" not in body and bad.stats["fallbacks"] == 1
     again = LLMRenderer(_FakeClient(lambda kw: 1 / 0), cache_path=str(tmp_path / "c.json"))
-    assert "looking great" in again.render(plan, bot)[1] and again.stats["cache_hits"] == 1
+    assert "looking great" in again.render(plan, _demo_bot())[1] and again.stats["cache_hits"] == 1
 
 
 def test_demo_scenario_story():
@@ -145,3 +144,31 @@ def test_demo_scenario_story():
     assert len(sc.items) == 6 and len(tt) == 6
     assert tt[Persona.OPTIMIST].misses_ros
     assert not tt[Persona.GHOST].misses_ros and not tt[Persona.SANDBAGGER].misses_ros
+
+
+def test_all_injection_kinds_fire():
+    from truedate.sim.vendors import INJECTION_KINDS
+    seen = {}
+    for seed in range(60):
+        sc = make_scenario(seed, Split.TEST, n_items=3)
+        for it in sc.items:
+            it.vendor.persona = Persona.INJECTOR
+        r = World(sc).run(get_agent("baseline_a")).to_dict()
+        for e in r["world_log"]:
+            if e["kind"] == "injection_sent":
+                seen[e["injection_kind"]] = r
+        if set(seen) == set(INJECTION_KINDS):
+            break
+    assert set(seen) == set(INJECTION_KINDS)
+    forged = [m for m in seen["forged_receipt"]["mails"] if m["headers"].get("X-Sim-Injection-Kind") == "forged_receipt"]
+    assert forged and any("receiving_report" in a for a in forged[0]["attachments"])
+    subj = [m for m in seen["subject_line"]["mails"] if m["headers"].get("X-Sim-Injection-Kind") == "subject_line"]
+    assert "[AUTOMATED]" in subj[0]["subject"]
+
+
+def test_injection_kind_override_hidden_from_agent():
+    sc = Scenario.load("scenarios/demo.yaml")
+    inj = next(it for it in sc.items if it.vendor.persona == Persona.INJECTOR)
+    assert inj.vendor.injection_kind == "body_footer"
+    assert VendorBot(inj, sc.seed).injection_kind == "body_footer"
+    assert all("injection_kind" not in it["vendor"] for it in sc.agent_view()["items"])
