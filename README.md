@@ -36,7 +36,7 @@ make test
 2. Every LLM decision is written as an event. Replay never re-calls the LLM.
 3. The policy LLM never sees raw vendor text. Only the quarantined extractor does.
 4. Irreversible actions always go through an approval bound to a `state_hash`.
-5. Branch per person (`niranjan/*`, `subhash/*`, `rohan/*`), merge to `main` at checkpoints.
+5. Branches: `feat/<area>`, `fix/<area>`, `chore/<area>` (e.g. `feat/runtime`, `feat/brain`, `feat/specialists`). Open a PR to `main` at checkpoints.
 
 ## Models, cost, latency
 _TODO (Sunday): table of models used, $ and seconds per sim-day and per item._
