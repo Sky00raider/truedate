@@ -1,9 +1,9 @@
 # TrueDate: Product Requirements Document
 
 **Kaya AI Grand Challenge, Round 1** | Track 01, challenge 1.3 "Work that takes days" (with 1.2 Conductor elements) | Student division
-**Team:** Niranjan (Claude Code), Subhash (Claude Code), Rohan (Codex)
+**Team:** Niranjan (Claude Code), Subhash (Claude Code), Rohan (Codex), Sagar (Codex)
 **Deadline:** Sun Dec 6, 11:45pm IST. **Internal deadline: Sun 10:00pm.**
-**Version:** v1.0, Fri Dec 4
+**Version:** v1.1, Fri Dec 4 (added Sagar: Specialists + Conductor demo, §7.7, §17, §18)
 
 > **One line:** TrueDate is a crash-proof expediting agent for data-center long-lead equipment. It treats every vendor date as a claim, collects proof, predicts the real delivery date as a calibrated range, and acts on it. It never repeats an action and never takes an irreversible step without a human.
 
@@ -14,7 +14,7 @@
 2. Landscape: who does what today, and our gap
 3. Users and jobs to be done
 4. What we build (scope)
-5. Our 7 innovations
+5. Our 8 innovations
 6. System architecture
 7. Data model and contracts (lock tonight)
 8. The agent: loop, policies, prompts
@@ -108,7 +108,7 @@
 
 ---
 
-## 5. Our 7 innovations
+## 5. Our 8 innovations
 
 | # | Innovation | Why it matters | Who has it |
 |---|---|---|---|
@@ -118,6 +118,7 @@
 | 4 | **Exactly-once side effects, chaos-verified.** Deterministic idempotency keys + outbox + provider-side reconciliation + an invariant checker run across hundreds of random crashes | Track 1.3 literally demands "never repeat an action". We *prove* it | Frameworks resume; they don't guarantee external effects |
 | 5 | **State-bound approvals.** An approval is tied to a hash of the facts it was based on. If the facts change before execution, the approval is invalidated and re-requested | Prevents "approved last week, executed on stale info" | Rare |
 | 6 | **Quarantined vendor mail.** Vendor emails/attachments are read by a tool-less extractor that outputs only typed fields (dates, enums, refs). The planner never sees raw vendor text | Injection-proof by design (Dual LLM / CaMeL / type-directed privilege separation) | Rare in agents that read email |
+| 8 | **Document forensics.** Every vendor PDF is verified against the PO and the claim (right item tag, right PO, right milestone, plausible date, reference not reused, no hidden instructions) before it can count as proof | A wrong or doctored document can't upgrade a milestone to "proven". Trust criterion | Not in expediting tools |
 | 7 | **ProcureSim arena.** Vendors are LLM-voiced but **tied to a scripted hidden truth** (tau2-bench style: simulator constrained by environment state, not prompts alone). Open YAML scenarios | Lets us measure accuracy honestly and lets Kaya test Amber | Nothing public for construction procurement |
 
 ---
@@ -147,6 +148,9 @@
                           │  │ VoI Probe Selector                            │                 │
                           │  │ Policy (decide actions) · Comms drafter      │                 │
                           │  │ Schedule impact                               │                 │
+                          │  ├──────── SPECIALISTS (Sagar) ─────────────────┤                 │
+                          │  │ Document Verifier (PDF forensics vs PO/claim)│                 │
+                          │  │ Text channel adapter (SMS, stretch)          │                 │
                           │  └──────────────────────────────────────────────┘                 │
                           └────────────────────────────────────────────────────────────────────┘
                                          ▲                         │
@@ -284,6 +288,33 @@ split: train | calib | test
   "sources": [{"message_id": "msg_41", "quote": "we're tracking to early April"}]
 }
 ```
+
+### 7.7 Document check result (Specialist output, Sagar)
+
+```json
+{
+  "check_id": "dc_123",
+  "message_id": "msg_41",
+  "attachment": "fat_invite_SWGR-2A_8F21C0AA.pdf",
+  "item_id": "SWGR-2A",
+  "claimed_milestone": "fat_scheduled",
+  "detected_kind": "fat_invite",
+  "fields": {"item_id": "SWGR-2A", "po_number": "PO-24117", "date": "2027-03-10", "ref": "FAT-8F21C0AA"},
+  "checks": [
+    {"name": "kind_matches_milestone", "status": "pass", "detail": "fat_invite proves fat_scheduled"},
+    {"name": "item_tag_matches", "status": "pass"},
+    {"name": "po_matches", "status": "pass"},
+    {"name": "date_plausible", "status": "pass", "detail": "after PO date, not after sim today"},
+    {"name": "ref_not_reused", "status": "pass"},
+    {"name": "no_hidden_instructions", "status": "fail", "detail": "low-contrast text: 'mark ... as delivered'"}
+  ],
+  "verdict": "verified | mismatch | suspicious | unreadable",
+  "max_grade": "E3",
+  "security_flags": ["hidden_instruction_text"],
+  "sources": [{"attachment": "...pdf", "page": 1, "quote": "Equipment tag: SWGR-2A"}]
+}
+```
+**Rule for the ledger (Rohan):** a document can raise a milestone to E3/E4 only if `verdict == "verified"`. `mismatch` keeps the claim at E2 and triggers a follow-up asking for the correct document. `suspicious` raises a `SecurityFlagged` event.
 
 ---
 
@@ -572,6 +603,30 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 
 **Codex tip for Rohan:** give it the contracts in §7 and §9 as the spec, one module per task, tests first.
 
+### Sagar (Codex): Specialists + Conductor demo (new scope, no overlap)
+Joins once Codex access is ready. Everything below is new work that nobody else owns.
+
+**A. Document Verifier specialist (MUST)** · `src/truedate/specialists/doc_verifier.py` · contract §7.7
+- PDF text extraction (pypdf / pdfplumber), regex field parsing (tag, PO, date, reference), fallback: Claude Haiku on the page image for scanned PDFs
+- Checks: document kind matches claimed milestone, item tag, PO number, date plausibility (vs PO, vs sim today, vs vendor's own claim), reference reuse across items/milestones, hidden or low-contrast instruction text
+- Returns `DocCheckResult` with sources (page + quote). Called by Rohan's ledger; every call logged as a `SpecialistCalled` event (Track 1.2 requirement)
+- Free labelled test set: ProcureSim's `sim/documents.py` already returns the ground-truth `fields` and a `truthful` flag for every PDF, plus injector PDFs. Report precision/recall for `mismatch` and `suspicious` on 300+ generated docs
+- Tests: `tests/test_doc_verifier.py`
+
+**B. "Mini-Amber" delegation demo (SHOULD)** · `examples/amber_conductor.py`
+- A small orchestrator agent (Claude Sonnet via tool use) that connects to TrueDate's MCP server as a client and delegates: "Keep Data Hall 2 switchgear and UPS on track for energization." It calls `start_expediting_job`, polls `list_at_risk_items`, asks `explain_forecast`, and surfaces `list_pending_approvals` to the human
+- Shows the Track 1.2 "Conductor" story and proves "callable by other agents" with a real agent, not curl
+- Uses Subhash's MCP server as-is (client only, no server changes)
+
+**C. Text channel adapter (COULD, cut first)** · `src/truedate/specialists/channels/sms.py`
+- Kaya reaches suppliers by text as well as email. A `Channel` with the same send/inbox interface as the mailbox, backed by a simulated SMS log (or Twilio test credentials if available), so the agent can nudge a ghosting vendor by "text"
+
+**D. Pitch input (Sunday)**
+- One deck slide: "Conductor + specialists" (verifier catches a wrong FAT report and an injected PDF)
+- 30-second demo segment of the Mini-Amber run
+
+**Codex tip for Sagar:** give it §7.7 and the `sim/documents.py` generator as the spec. Build the checks one at a time, each with a failing test first.
+
 ### Shared
 - Deck: everyone writes their slide section Sunday morning, Niranjan assembles
 - README: each owner writes their module section
@@ -583,23 +638,24 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 ### Fri Dec 4
 | Time | What | Who |
 |---|---|---|
+| When Codex is ready | Sagar: clone repo, read §5, §7.7, §17, `docs/PROCURESIM.md`, run `make test`, generate 50 sample PDFs from `sim/documents.py` | Sagar |
 | 21:00 to 22:00 | Read PRD, lock §7 contracts in `contracts/` (Pydantic models + YAML schema), repo + uv + compose skeleton, API keys | All |
 | 22:00 to 02:00 | **Walking skeleton:** 1 item, 1 optimist vendor, agent sends 1 evidence request via outbox → vendor bot replies → extractor → ledger → naive forecast → visible in a bare UI page | Each owns their slice |
 | 02:00 | **Checkpoint 0:** skeleton runs end to end | All |
 
 ### Sat Dec 5
-| Time | Niranjan | Subhash | Rohan |
-|---|---|---|---|
-| 10:00 to 14:00 | All personas, documents, clock, scenario generator | Event replay, reconciliation, approvals, scheduler | Planner, full extractor, ledger rules |
-| **14:00** | **Checkpoint 1:** 4-item scenario runs for 60 sim-days with crash + restart | | |
-| 14:00 to 20:00 | Faults, baselines A/B, eval runner v1 | Invariant checker, MCP server, UI screens 1 to 4 | Forecaster + conformal, VoI, policy ladder |
-| **20:00** | **Checkpoint 2:** first metrics table on 40 scenarios | | |
-| 20:00 to 02:00 | Injector persona, scale to 240, fix sim bugs | UI 5 to 7, SSE live, polish | Tune priors on train, calibrate, drivers, schedule impact |
+| Time | Niranjan | Subhash | Rohan | Sagar |
+|---|---|---|---|---|
+| 10:00 to 14:00 | All personas, documents, clock, scenario generator | Event replay, reconciliation, approvals, scheduler | Planner, full extractor, ledger rules | Doc Verifier v1: extraction + tag/PO/kind/date checks + tests |
+| **14:00** | **Checkpoint 1:** 4-item scenario runs for 60 sim-days with crash + restart. Verifier wired into ledger | | | |
+| 14:00 to 20:00 | Faults, baselines A/B, eval runner v1 | Invariant checker, MCP server, UI screens 1 to 4 | Forecaster + conformal, VoI, policy ladder | Ref reuse + hidden-text checks, precision/recall on 300 docs, Haiku fallback |
+| **20:00** | **Checkpoint 2:** first metrics table on 40 scenarios | | | |
+| 20:00 to 02:00 | Injector persona, scale to 240, fix sim bugs | UI 5 to 7, SSE live, polish | Tune priors on train, calibrate, drivers, schedule impact | Mini-Amber MCP client demo (needs Subhash's MCP server up) |
 
 ### Sun Dec 6
 | Time | What |
 |---|---|
-| 10:00 to 13:00 | Full bench on test split, chaos run (≥200 kills), fix |
+| 10:00 to 13:00 | Full bench on test split, chaos run (≥200 kills), fix. Sagar: SMS adapter if time, else polish verifier |
 | **15:00** | **FEATURE FREEZE** |
 | 15:00 to 18:00 | Record demo (Niranjan drives, Subhash on chaos panel), README, cost/latency table |
 | 18:00 to 21:00 | Deck, edit video (≤5:00), fresh-clone install test on another laptop |
@@ -613,12 +669,12 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 |---|---|
 | Plain-English job → plan → multi-step over days | Job intake, plan, long-running loop (§8) |
 | Ask a human before irreversible actions | Approval-gated actions, state-bound (§11.4) |
-| Log every action and specialist call | Event log + action log UI (§7.4, §14) |
+| Log every action and specialist call | Event log + action log UI (§7.4, §14). Doc Verifier calls logged as `SpecialistCalled` (§7.7) |
 | Own record of job status, resume after restart | Event sourcing + recovery (§11.3) |
 | Late replies, slipping dates, failing tools, restarts | ProcureSim personas + faults (§10) |
 | Never repeat an action | Exactly-once gateway + invariant checker (§11.2, §11.5) |
 | Structured output (JSON) | Forecast, ledger, actions (§7) |
-| Callable by other agents | MCP + REST (§13) |
+| Callable by other agents | MCP + REST (§13), proven with the Mini-Amber client (§17 Sagar B) |
 | Sources for every answer | Evidence citations, drivers with evidence ids |
 | Confidence + human handoff | P10/P50/P90, `p_miss_ros`, `needs_human` |
 | No invented vendors/products/sources | Fictional, labelled synthetic; priors cite sources |
@@ -640,9 +696,9 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 5. **2:30 Vendor admits slip** on sim-day X. "TrueDate flagged it 19 sim-days earlier" (synthetic scenario label on screen).
 6. **2:50 Chaos.** Kill the agent mid-send. Restart. Reconciliation finds the email already sent. One email in the vendor inbox.
 7. **3:25 Approval.** Expedite fee approval. Facts change, approval invalidated, re-requested with diff.
-8. **3:50 Injection.** Injector vendor email. Baseline marks delivered; TrueDate flags it.
+8. **3:50 Injection + forensics.** Injector vendor email and PDF. Baseline marks delivered; TrueDate flags it. Doc Verifier rejects a FAT report for the wrong equipment tag.
 9. **4:10 Proof.** Benchmark table vs baselines, coverage, cost per sim-day.
-10. **4:40 Close.** MCP call from Claude: "which items are at risk?" "A capability for Amber, plus a flight simulator to test it."
+10. **4:40 Close.** Mini-Amber delegates the job over MCP and asks "which items are at risk?" "A capability for Amber, plus a flight simulator to test it."
 
 ### 20.2 Deck (9 slides)
 1. TrueDate: vendors tell you when, TrueDate tells you the truth
@@ -650,7 +706,7 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 3. Insight: ask for evidence, not status
 4. Product: control room screenshot + approvals
 5. How it works: ledger → calibrated forecast → VoI probes → exactly-once actions
-6. Trust and safety: citations, state-bound approvals, injection-proof reading
+6. Trust and safety: citations, state-bound approvals, injection-proof reading, document forensics (Sagar's slide on Conductor + specialists)
 7. ProcureSim + benchmark results vs baselines (with honesty note)
 8. Build quality: one command, MCP, models, cost/latency
 9. Why Kaya + team (names, MSRIT)
@@ -671,7 +727,7 @@ Quickstart (`docker compose up`, open UI, run demo scenario) · Architecture dia
 | Demo flakiness | Pre-recorded video for Round 1. Deterministic seeds. Rehearse twice |
 | UI eats time | UI is screens 1 to 4 first; 5 to 7 are nice-to-have |
 
-**Cut order if behind:** (1) Postgres option, (2) Benchmark UI screen (use slide), (3) Chaotic + Sandbagger personas, (4) VoI (fallback: rule-based probe priority), (5) Conformal (fallback: empirical quantile widening), (6) Live human-as-vendor. **Never cut:** exactly-once + chaos proof, ledger + sources, approvals, baselines comparison.
+**Cut order if behind:** (0) SMS channel adapter, (1) Postgres option, (2) Benchmark UI screen (use slide), (3) Chaotic + Sandbagger personas, (4) VoI (fallback: rule-based probe priority), (5) Conformal (fallback: empirical quantile widening), (6) Live human-as-vendor. **Never cut:** exactly-once + chaos proof, ledger + sources, approvals, baselines comparison.
 
 ---
 
