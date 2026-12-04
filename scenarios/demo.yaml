@@ -295,6 +295,7 @@ items:
     id: V6
     name: Copperhill Critical Power
     persona: injector
+    injection_kind: body_footer
   ros_date: '2027-04-11'
   po_number: PO-28521
   planned:

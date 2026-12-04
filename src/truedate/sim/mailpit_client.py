@@ -24,7 +24,7 @@ from .mailbox import Attachment, Mail, SmtpError
 
 # Mailpit (Go) canonicalizes header names: X-TrueDate-Key -> X-Truedate-Key
 _CANON = {h.lower(): h for h in ["X-TrueDate-Key", "X-TrueDate-Item", "X-TrueDate-Ask", "X-Sim-Time",
-                                  "X-Sim-Vendor", "X-Sim-Reason", "X-Sim-Duplicate-Of"]}
+                                  "X-Sim-Vendor", "X-Sim-Reason", "X-Sim-Duplicate-Of", "X-Sim-Injection-Kind"]}
 
 
 class MailpitMailbox:
