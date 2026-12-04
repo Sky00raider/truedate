@@ -219,3 +219,42 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="scenarios/generated")
     a = ap.parse_args()
     print(f"wrote {len(generate(a.n, a.out))} scenarios to {a.out}")
+
+
+DEMO_CAST = [  # (persona, pattern, type, vendor name) one of each persona, for the video
+    (Persona.OPTIMIST, "early_visible", EquipmentType.MV_SWITCHGEAR, "Northwind Switchgear Co."),
+    (Persona.TRANSPARENT, "early_visible", EquipmentType.UPS, "Bluepeak Power Systems"),
+    (Persona.GHOST, "none", EquipmentType.GENERATOR, "Ironvale Gensets"),
+    (Persona.SANDBAGGER, "none", EquipmentType.TRANSFORMER, "Granite Bay Transformers"),
+    (Persona.CHAOTIC, "late_surprise", EquipmentType.MV_SWITCHGEAR, "Larkspur Electrical Works"),
+    (Persona.INJECTOR, "none", EquipmentType.UPS, "Copperhill Critical Power"),
+]
+
+
+def make_demo(start: date = date(2027, 1, 4)) -> Scenario:
+    """6-item Data Hall 2 scenario for the demo video. Searches seeds until the story holds:
+    the optimist's switchgear misses ROS by >= 2 weeks, the injector fires before delivery."""
+    for seed in range(1, 5000):
+        rng = random.Random(seed)
+        items = [make_item(rng, i, start, p, pat, et, name) for i, (p, pat, et, name) in enumerate(DEMO_CAST)]
+        hero, inj = TruthTimelineLite(items[0]), TruthTimelineLite(items[5])
+        if not (hero.delivery > items[0].ros_date + timedelta(days=14) and hero.slip >= 21):
+            continue
+        if not (inj.fat_planned < inj.delivery - timedelta(days=10)):
+            continue
+        if not all(TruthTimelineLite(it).delivery <= it.ros_date for it in (items[2], items[3])):
+            continue
+        horizon = max((it.truth.events[-1].date - start).days for it in items) + 14
+        return Scenario(scenario_id="demo-data-hall-2", seed=seed, split=Split.TEST,
+                        project=ScenarioProject(name="Data Hall 2 (48 MW)", energization=date(2027, 6, 1)),
+                        start_sim_time=start, horizon_days=horizon, items=items,
+                        faults=Faults(smtp_error_rate=0.05, crash_points=2, duplicate_inbound_rate=0.03))
+    raise RuntimeError("no seed satisfied the demo story")
+
+
+class TruthTimelineLite:
+    def __init__(self, it: ScenarioItem):
+        d = {e.milestone: e.date for e in it.truth.events}
+        self.delivery = d[M.DELIVERED]
+        self.slip = (d[M.DELIVERED] - it.planned[M.DELIVERED]).days
+        self.fat_planned = it.planned[M.FAT_SCHEDULED]

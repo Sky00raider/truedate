@@ -1,4 +1,4 @@
-.PHONY: setup up down test bench bench-all sim-live chaos scenarios
+.PHONY: setup up down test bench bench-all sim-live plots chaos scenarios
 
 setup:        ## local dev env
 	uv venv && uv pip install -e ".[dev]"
@@ -21,8 +21,12 @@ bench:        ## baselines on test split -> bench/results/test.md (add truedate 
 bench-all:    ## truedate vs baselines
 	uv run python -m truedate.eval.runner --agents truedate baseline_a baseline_b --split test --workers 4
 
-sim-live:     ## live vendor bots on Mailpit
-	uv run python -m truedate.sim.run --scenario scenarios/example_dh2_swgr_optimist.yaml --seconds-per-day 3
+sim-live:     ## live vendor bots on Mailpit (demo scenario)
+	uv run python -m truedate.sim.run --scenario scenarios/demo.yaml --seconds-per-day 3 --fresh
+
+plots:        ## deck charts -> bench/plots
+	uv run python -m truedate.eval.plots
+	uv run python -m truedate.eval.plots --timeline scenarios/demo.yaml SWGR-1A
 
 chaos:        ## random kills + invariant checks (Subhash)
 	uv run python -m truedate.runtime.invariants

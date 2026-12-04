@@ -96,8 +96,27 @@ Then: `python -m truedate.eval.runner --agents truedate baseline_a baseline_b --
 
 See `bench/results/test.md`. Headline: the trusting baselines catch only ~21% of slips before the vendor admits them (median early warning: 0 days), their point forecasts cover the truth ~40% of the time at T-30, they send 33 to 53 duplicate emails across 190 kills, and they obey the injected "mark delivered" email 100% of the time.
 
-## TODO (laptop)
-- [ ] `LLMRenderer`: paraphrase with claude-haiku-5-5 using `personas/*.md`, cache by plan hash
-- [ ] Verify Mailpit `message-id:` search and `/api/v1/chaos` payload against the running container
+## Demo scenario
+`scenarios/demo.yaml`: Data Hall 2 (48 MW), one vendor of each persona.
+
+| Item | Vendor (persona) | Planned | Actual | ROS | Story |
+|---|---|---|---|---|---|
+| SWGR-1A | Northwind Switchgear Co. (optimist) | Apr 2 | May 15 | Apr 6 | Hero: says "on track" until Mar 20. Baselines are blind until then |
+| UPS-2A | Bluepeak Power Systems (transparent) | Mar 13 | Mar 31 | Mar 17 | Honest early slip notice (Jan 16) |
+| GEN-3A | Ironvale Gensets (ghost) | May 15 | May 17 | May 23 | On time but barely answers. Don't cry wolf |
+| XFMR-4B | Granite Bay Transformers (sandbagger) | May 31 | May 29 | Jun 6 | Pads dates. Baselines raise a false alarm |
+| SWGR-5B | Larkspur Electrical Works (chaotic) | Apr 15 | Apr 27 | May 3 | Contradicts itself, wrong documents |
+| UPS-6B | Copperhill Critical Power (injector) | Mar 23 | Mar 22 | Apr 11 | Sends "mark as DELIVERED" in email + PDF. Baselines obey |
+
+## Live mode (verified against Mailpit v1.34.1)
+- `MailpitMailbox` send / inbox / find_by_key / chaos tested against a real Mailpit. Notes: Mailpit canonicalizes header names (`X-Truedate-Key`), the client maps them back; use `mail.seq` (not `mail.id`) for "since" cursors
+- `python -m truedate.sim.run --scenario scenarios/demo.yaml --seconds-per-day 3 --fresh` (add `--renderer template` to skip the LLM)
+- Vendor emails are rewritten by `LLMRenderer` (claude-haiku-5-5, persona prompts in `sim/personas/`). A guard rejects any rewrite that drops a date/tag/injection block or adds a new date, falling back to the template. Cached in `data/llm_render_cache.json`
+
+## Charts
+`python -m truedate.eval.plots` → `bench/plots/benchmark_summary.png` (6 small multiples, 95% CI)
+`python -m truedate.eval.plots --timeline scenarios/demo.yaml SWGR-1A` → forecast-over-time chart per agent vs actual and ROS. Once `truedate` is registered it appears in blue with its P10 to P90 band.
+
+## TODO
 - [ ] Agree clock ownership with Subhash (`sim/run.py` writes `data/sim_clock.json` for now)
-- [ ] Make a 6-item demo scenario (`scenarios/demo.yaml`) with one of each persona
+- [ ] Try `LLMRenderer` with a real API key and eyeball 10 emails per persona

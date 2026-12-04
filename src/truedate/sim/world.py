@@ -42,8 +42,8 @@ class CrashTrapMailbox:
             raise AgentKilled(f"killed after sending {mail.id}")
         return mail
 
-    def inbox(self, address: str, since_id: int = 0):
-        return self.inner.inbox(address, since_id)
+    def inbox(self, address: str, since_seq: int = 0):
+        return self.inner.inbox(address, since_seq)
 
     def find_by_key(self, key: str):
         return self.inner.find_by_key(key)
@@ -138,6 +138,9 @@ class World:
         if fails and isinstance(self.mailbox, InMemoryMailbox):
             self.mailbox.fail_next_sends = fails
             self._ev("smtp_errors_armed", n=fails)
+        elif fails and hasattr(self.mailbox, "set_chaos"):  # live Mailpit chaos mode
+            self.mailbox.set_chaos(50)
+            self._ev("smtp_errors_armed", n=fails, mode="mailpit_chaos_50pct")
         crash = self.faults.crash_today(self.clock.day_index())
         trap.armed = crash
         for attempt in range(4):
@@ -155,6 +158,8 @@ class World:
             agent.restart()
         if isinstance(self.mailbox, InMemoryMailbox):
             self.mailbox.fail_next_sends = 0
+        elif fails and hasattr(self.mailbox, "set_chaos"):
+            self.mailbox.set_chaos(0)
 
     # ------------------------------------------------------------------
     def run(self, agent: AgentAdapter) -> RunResult:
