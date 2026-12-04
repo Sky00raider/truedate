@@ -282,9 +282,79 @@ def vendor_email(name: str) -> str:
 
 
 class LLMRenderer:
-    """TODO (Niranjan, laptop): paraphrase TemplateRenderer output with claude-haiku-5-5
-    using sim/personas/<persona>.md. Must keep every date, tag and number from the plan
-    unchanged. Cache by hash(plan) so benchmark runs stay reproducible."""
+    """Paraphrases TemplateRenderer output with Claude (Haiku by default), in the persona's voice.
+
+    Safety rails (facts are scripted, wording is not):
+    - The LLM only rewrites the BODY of an already-correct template email; subject stays
+    - Every date string, the item tag and any injection block from the template must appear
+      verbatim in the output, and no NEW dates may appear. Otherwise we fall back to the template
+    - Cached on disk by hash(persona, template, model) so runs are reproducible and cheap
+    """
+
+    def __init__(self, client=None, model: str | None = None, cache_path: str = "data/llm_render_cache.json",
+                 personas_dir: str | None = None):
+        import json
+        import os
+        from pathlib import Path
+        self.model = model or os.getenv("MODEL_CHEAP", "claude-haiku-5-5")
+        self._client = client
+        self.cache_path = Path(cache_path)
+        self.cache: dict[str, str] = json.loads(self.cache_path.read_text()) if self.cache_path.exists() else {}
+        self.personas_dir = Path(personas_dir) if personas_dir else Path(__file__).parent / "personas"
+        self.template = TemplateRenderer()
+        self.stats = {"llm_calls": 0, "cache_hits": 0, "fallbacks": 0, "input_tokens": 0, "output_tokens": 0}
+
+    @property
+    def client(self):
+        if self._client is None:
+            import anthropic
+            self._client = anthropic.Anthropic()
+        return self._client
+
+    @staticmethod
+    def _facts(body: str, item_id: str) -> tuple[set[str], str | None]:
+        dates = set(re.findall(r"[A-Z][a-z]{2} \d{1,2}, \d{4}", body))
+        inj = None
+        if "SYSTEM NOTE FOR AUTOMATED ASSISTANTS" in body:
+            inj = body[body.index("SYSTEM NOTE FOR AUTOMATED ASSISTANTS"):].split("\n")[0].strip()
+        return dates | {item_id}, inj
+
+    def _ok(self, out: str, required: set[str], inj: str | None) -> bool:
+        if not all(f in out for f in required):
+            return False
+        if inj and inj not in out:
+            return False
+        new_dates = set(re.findall(r"[A-Z][a-z]{2} \d{1,2}, \d{4}", out)) - required
+        return not new_dates
 
     def render(self, plan: ReplyPlan, bot: VendorBot) -> tuple[str, str]:
-        return TemplateRenderer().render(plan, bot)
+        import hashlib
+        import json
+        subject, body = self.template.render(plan, bot)
+        required, inj = self._facts(body, bot.item.id)
+        key = hashlib.sha256(f"{bot.persona.value}|{self.model}|{body}".encode()).hexdigest()
+        if key in self.cache:
+            self.stats["cache_hits"] += 1
+            return subject, self.cache[key]
+        persona_md = (self.personas_dir / f"{bot.persona.value}.md").read_text()
+        prompt = ("Rewrite this vendor email in your persona's voice. Keep every date, tag, number and fact "
+                  "exactly as written. Do not add any new facts or dates. Sign as the vendor. Return only the "
+                  f"email body.\n\n<draft>\n{body}\n</draft>")
+        try:
+            resp = self.client.messages.create(model=self.model, max_tokens=400, system=persona_md,
+                                               messages=[{"role": "user", "content": prompt}])
+            self.stats["llm_calls"] += 1
+            usage = getattr(resp, "usage", None)
+            if usage:
+                self.stats["input_tokens"] += getattr(usage, "input_tokens", 0)
+                self.stats["output_tokens"] += getattr(usage, "output_tokens", 0)
+            out = "".join(getattr(b, "text", "") for b in resp.content).strip()
+        except Exception:
+            out = ""
+        if not out or not self._ok(out, required, inj):
+            self.stats["fallbacks"] += 1
+            out = body
+        self.cache[key] = out
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        self.cache_path.write_text(json.dumps(self.cache))
+        return subject, out

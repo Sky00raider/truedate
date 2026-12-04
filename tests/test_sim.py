@@ -107,3 +107,41 @@ def test_oracle_scores_perfectly():
     assert agg["coverage_t30"]["mean"] == 1.0
     assert agg["false_alarm_rate"]["mean"] in (0.0, None)
     assert agg["duplicate_effects_total"] == 0
+
+
+class _FakeResp:
+    def __init__(self, text):
+        self.content = [type("B", (), {"text": text})()]
+        self.usage = type("U", (), {"input_tokens": 10, "output_tokens": 20})()
+
+
+class _FakeClient:
+    def __init__(self, fn):
+        self.messages = type("M", (), {"create": staticmethod(lambda **kw: _FakeResp(fn(kw)))})()
+
+
+def _demo_bot():
+    sc = Scenario.load("scenarios/demo.yaml")
+    return VendorBot(sc.items[0], seed=1)
+
+
+def test_llm_renderer_keeps_facts(tmp_path):
+    from truedate.sim.vendors import LLMRenderer, ReplyPlan, Statement
+    bot = _demo_bot()
+    plan = ReplyPlan("a@x", None, "", [Statement("delivery", M.DELIVERED, date(2027, 4, 2), True)])
+    good = LLMRenderer(_FakeClient(lambda kw: "Hey! For SWGR-1A we're looking great for Apr 2, 2027. Cheers"),
+                       cache_path=str(tmp_path / "c.json"))
+    assert "looking great" in good.render(plan, bot)[1]
+    bad = LLMRenderer(_FakeClient(lambda kw: "SWGR-1A ships Apr 9, 2027 for sure"), cache_path=str(tmp_path / "d.json"))
+    _, body = bad.render(plan, bot)
+    assert "Apr 2, 2027" in body and "Apr 9" not in body and bad.stats["fallbacks"] == 1
+    again = LLMRenderer(_FakeClient(lambda kw: 1 / 0), cache_path=str(tmp_path / "c.json"))
+    assert "looking great" in again.render(plan, bot)[1] and again.stats["cache_hits"] == 1
+
+
+def test_demo_scenario_story():
+    sc = Scenario.load("scenarios/demo.yaml")
+    tt = {it.vendor.persona: TruthTimeline(it) for it in sc.items}
+    assert len(sc.items) == 6 and len(tt) == 6
+    assert tt[Persona.OPTIMIST].misses_ros
+    assert not tt[Persona.GHOST].misses_ros and not tt[Persona.SANDBAGGER].misses_ros

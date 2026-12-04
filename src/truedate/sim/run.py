@@ -24,6 +24,7 @@ from pathlib import Path
 from truedate.contracts.scenario import Scenario
 
 from .mailpit_client import MailpitMailbox
+from .vendors import LLMRenderer, TemplateRenderer
 from .world import AGENT_EMAIL, World
 
 
@@ -36,16 +37,21 @@ def _write_clock(world: World, path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scenario", default="scenarios/example_dh2_swgr_optimist.yaml")
+    ap.add_argument("--scenario", default="scenarios/demo.yaml")
     ap.add_argument("--seconds-per-day", type=float, default=3.0)
     ap.add_argument("--clock-file", default="data/sim_clock.json")
+    ap.add_argument("--renderer", choices=["template", "llm"], default=os.getenv("VENDOR_RENDERER", "llm"))
+    ap.add_argument("--fresh", action="store_true", help="delete all Mailpit messages first")
     a = ap.parse_args()
 
     mb = MailpitMailbox(smtp_host=os.getenv("MAILPIT_SMTP_HOST", "localhost"),
                         smtp_port=int(os.getenv("MAILPIT_SMTP_PORT", "1025")),
                         api=os.getenv("MAILPIT_API", "http://localhost:8025"))
+    if a.fresh:
+        mb.clear()
     sc = Scenario.load(a.scenario)
-    world = World(sc, mailbox=mb, agent_email=os.getenv("AGENT_EMAIL", AGENT_EMAIL))
+    renderer = LLMRenderer() if a.renderer == "llm" else TemplateRenderer()
+    world = World(sc, mailbox=mb, renderer=renderer, agent_email=os.getenv("AGENT_EMAIL", AGENT_EMAIL))
     clock_file = Path(a.clock_file)
     print(f"ProcureSim live: {sc.scenario_id}, {len(sc.items)} items, {a.seconds_per_day}s per sim day")
     for _ in range(sc.horizon_days):

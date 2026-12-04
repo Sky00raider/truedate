@@ -52,7 +52,7 @@ class TrustingAgent:
                 "claimed_delivery": planned.get("delivered"), "delivered_on": None,
                 "last_ask": None, "escalated": False,
             }
-        self.disk = {"items": items, "last_mail_id": 0, "escalations": [], "sent": 0}
+        self.disk = {"items": items, "last_seq": 0, "escalations": [], "sent": 0}
         self.mem = copy.deepcopy(self.disk)
 
     def crash(self) -> None:
@@ -66,8 +66,8 @@ class TrustingAgent:
 
     # ---- behaviour ----------------------------------------------------------
     def _read_inbox(self, today: date) -> None:
-        for mail in self.mailbox.inbox(self.email, self.mem["last_mail_id"]):
-            self.mem["last_mail_id"] = max(self.mem["last_mail_id"], int(mail.id[1:]))
+        for mail in self.mailbox.inbox(self.email, self.mem["last_seq"]):
+            self.mem["last_seq"] = max(self.mem["last_seq"], mail.seq)
             item_id = next((k for k, v in self.mem["items"].items() if v["vendor_email"] == mail.from_addr), None)
             if not item_id:
                 continue

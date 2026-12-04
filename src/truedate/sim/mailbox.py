@@ -42,6 +42,7 @@ class Mail:
     headers: dict[str, str] = field(default_factory=dict)
     attachments: list[Attachment] = field(default_factory=list)
     in_reply_to: Optional[str] = None
+    seq: int = 0  # monotonically increasing arrival order; use this (not id) for "since" cursors
 
     @property
     def key(self) -> Optional[str]:
@@ -58,7 +59,7 @@ class Mailbox(Protocol):
              attachments: list[Attachment] | None = None,
              in_reply_to: str | None = None) -> Mail: ...
 
-    def inbox(self, address: str, since_id: int = 0) -> list[Mail]: ...
+    def inbox(self, address: str, since_seq: int = 0) -> list[Mail]: ...
 
     def find_by_key(self, key: str) -> list[Mail]: ...
 
@@ -82,18 +83,20 @@ class InMemoryMailbox:
             self.fail_next_sends -= 1
             self.failed_sends += 1
             raise SmtpError("451 4.3.0 simulated temporary failure")
+        n = next(self._ids)
         mail = Mail(
-            id=f"m{next(self._ids)}", sim_time=sim_time, from_addr=from_addr, to_addr=to_addr,
+            id=f"m{n}", sim_time=sim_time, from_addr=from_addr, to_addr=to_addr,
             subject=subject, body=body, headers=dict(headers or {}),
-            attachments=list(attachments or []), in_reply_to=in_reply_to,
+            attachments=list(attachments or []), in_reply_to=in_reply_to, seq=n,
         )
         self._mails.append(mail)
         return mail
 
     def deliver_duplicate(self, mail: Mail) -> Mail:
         """Fault: the same inbound message is delivered twice (new id, same content)."""
+        n = next(self._ids)
         dup = Mail(
-            id=f"m{next(self._ids)}", sim_time=mail.sim_time, from_addr=mail.from_addr,
+            id=f"m{n}", seq=n, sim_time=mail.sim_time, from_addr=mail.from_addr,
             to_addr=mail.to_addr, subject=mail.subject, body=mail.body,
             headers={**mail.headers, "X-Sim-Duplicate-Of": mail.id},
             attachments=list(mail.attachments), in_reply_to=mail.in_reply_to,
@@ -101,8 +104,8 @@ class InMemoryMailbox:
         self._mails.append(dup)
         return dup
 
-    def inbox(self, address: str, since_id: int = 0) -> list[Mail]:
-        return [m for m in self._mails if m.to_addr == address and int(m.id[1:]) > since_id]
+    def inbox(self, address: str, since_seq: int = 0) -> list[Mail]:
+        return [m for m in self._mails if m.to_addr == address and m.seq > since_seq]
 
     def find_by_key(self, key: str) -> list[Mail]:
         return [m for m in self._mails if m.key == key]
