@@ -1,0 +1,240 @@
+scenario_id: s1110-train-low
+seed: 1110
+split: train
+project:
+  name: Data Hall 4
+  energization: '2027-09-07'
+start_sim_time: '2027-02-03'
+horizon_days: 200
+items:
+- id: SWGR-1B
+  type: mv_switchgear
+  vendor:
+    id: V1
+    name: Ironvale Power Distribution
+    persona: optimist
+  ros_date: '2027-05-09'
+  po_number: PO-24427
+  planned:
+    submittal_approved: '2027-01-15'
+    production_slot_confirmed: '2027-01-25'
+    long_lead_components_received: '2027-02-25'
+    fabrication_started: '2027-03-04'
+    fabrication_complete: '2027-04-01'
+    fat_scheduled: '2027-04-05'
+    fat_passed: '2027-04-17'
+    release_for_shipment: '2027-04-19'
+    freight_booked: '2027-04-23'
+    shipped: '2027-04-29'
+    delivered: '2027-05-06'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-15'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-25'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-13'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-03-20'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-17'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-21'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-05'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-09'
+      note: null
+    - milestone: shipped
+      date: '2027-05-15'
+      note: null
+    - milestone: delivered
+      date: '2027-05-22'
+      note: null
+    vendor_admits_slip_on: '2027-04-29'
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Northwind Grid Equipment
+    persona: transparent
+  ros_date: '2027-07-14'
+  po_number: PO-29348
+  planned:
+    submittal_approved: '2027-01-29'
+    production_slot_confirmed: '2027-02-13'
+    long_lead_components_received: '2027-03-19'
+    fabrication_started: '2027-03-31'
+    fabrication_complete: '2027-05-12'
+    fat_scheduled: '2027-05-16'
+    fat_passed: '2027-06-04'
+    release_for_shipment: '2027-06-08'
+    freight_booked: '2027-06-14'
+    shipped: '2027-06-21'
+    delivered: '2027-07-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-29'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-15'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-21'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-02'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-14'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-06'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-16'
+      note: null
+    - milestone: shipped
+      date: '2027-06-23'
+      note: null
+    - milestone: delivered
+      date: '2027-07-07'
+      note: null
+    vendor_admits_slip_on: null
+- id: XFMR-3C
+  type: transformer
+  vendor:
+    id: V3
+    name: Granite Bay Grid Equipment
+    persona: ghost
+  ros_date: '2027-08-08'
+  po_number: PO-27180
+  planned:
+    submittal_approved: '2027-01-28'
+    production_slot_confirmed: '2027-02-14'
+    long_lead_components_received: '2027-04-03'
+    fabrication_started: '2027-04-14'
+    fabrication_complete: '2027-05-27'
+    fat_scheduled: '2027-06-01'
+    fat_passed: '2027-06-20'
+    release_for_shipment: '2027-06-24'
+    freight_booked: '2027-06-29'
+    shipped: '2027-07-08'
+    delivered: '2027-07-19'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-23'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-05-04'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-16'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-21'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-10'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-14'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-19'
+      note: null
+    - milestone: shipped
+      date: '2027-07-28'
+      note: null
+    - milestone: delivered
+      date: '2027-08-08'
+      note: null
+    vendor_admits_slip_on: '2027-07-10'
+- id: XFMR-4A
+  type: transformer
+  vendor:
+    id: V4
+    name: Highmark Transformers
+    persona: optimist
+  ros_date: '2027-07-06'
+  po_number: PO-21521
+  planned:
+    submittal_approved: '2027-01-14'
+    production_slot_confirmed: '2027-01-28'
+    long_lead_components_received: '2027-03-15'
+    fabrication_started: '2027-03-26'
+    fabrication_complete: '2027-05-15'
+    fat_scheduled: '2027-05-19'
+    fat_passed: '2027-06-02'
+    release_for_shipment: '2027-06-07'
+    freight_booked: '2027-06-13'
+    shipped: '2027-06-21'
+    delivered: '2027-07-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-14'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-28'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-16'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-27'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-16'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-20'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-08'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-14'
+      note: null
+    - milestone: shipped
+      date: '2027-06-22'
+      note: null
+    - milestone: delivered
+      date: '2027-07-03'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

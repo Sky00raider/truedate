@@ -1,0 +1,184 @@
+scenario_id: s1091-train-low
+seed: 1091
+split: train
+project:
+  name: Data Hall 7
+  energization: '2027-08-18'
+start_sim_time: '2027-01-27'
+horizon_days: 199
+items:
+- id: UPS-1C
+  type: ups
+  vendor:
+    id: V1
+    name: Stonebridge UPS Solutions
+    persona: transparent
+  ros_date: '2027-04-25'
+  po_number: PO-24218
+  planned:
+    submittal_approved: '2027-01-03'
+    production_slot_confirmed: '2027-01-11'
+    long_lead_components_received: '2027-02-04'
+    fabrication_started: '2027-02-09'
+    fabrication_complete: '2027-03-05'
+    fat_scheduled: '2027-03-07'
+    fat_passed: '2027-03-17'
+    release_for_shipment: '2027-03-20'
+    freight_booked: '2027-03-24'
+    shipped: '2027-03-29'
+    delivered: '2027-04-04'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-03'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-11'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-04'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-05'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-07'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-30'
+      note: a hi-pot test failure
+    - milestone: release_for_shipment
+      date: '2027-04-02'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-06'
+      note: null
+    - milestone: shipped
+      date: '2027-04-11'
+      note: null
+    - milestone: delivered
+      date: '2027-04-17'
+      note: null
+    vendor_admits_slip_on: '2027-03-18'
+- id: GEN-2A
+  type: generator
+  vendor:
+    id: V2
+    name: Eastfold Standby Power
+    persona: sandbagger
+  ros_date: '2027-06-27'
+  po_number: PO-24579
+  planned:
+    submittal_approved: '2027-01-19'
+    production_slot_confirmed: '2027-01-31'
+    long_lead_components_received: '2027-03-11'
+    fabrication_started: '2027-03-21'
+    fabrication_complete: '2027-05-03'
+    fat_scheduled: '2027-05-06'
+    fat_passed: '2027-05-24'
+    release_for_shipment: '2027-05-29'
+    freight_booked: '2027-06-02'
+    shipped: '2027-06-08'
+    delivered: '2027-06-18'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-19'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-03'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-14'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-06'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-09'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-27'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-01'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-05'
+      note: null
+    - milestone: shipped
+      date: '2027-06-11'
+      note: null
+    - milestone: delivered
+      date: '2027-06-21'
+      note: null
+    vendor_admits_slip_on: null
+- id: XFMR-3A
+  type: transformer
+  vendor:
+    id: V3
+    name: Granite Bay Transformers
+    persona: optimist
+  ros_date: '2027-07-19'
+  po_number: PO-27270
+  planned:
+    submittal_approved: '2027-01-17'
+    production_slot_confirmed: '2027-02-01'
+    long_lead_components_received: '2027-03-21'
+    fabrication_started: '2027-04-02'
+    fabrication_complete: '2027-05-19'
+    fat_scheduled: '2027-05-24'
+    fat_passed: '2027-06-12'
+    release_for_shipment: '2027-06-16'
+    freight_booked: '2027-06-22'
+    shipped: '2027-06-29'
+    delivered: '2027-07-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-17'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-01'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-08'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-20'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-06'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-11'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-30'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-10'
+      note: null
+    - milestone: shipped
+      date: '2027-07-17'
+      note: null
+    - milestone: delivered
+      date: '2027-07-31'
+      note: null
+    vendor_admits_slip_on: '2027-06-27'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

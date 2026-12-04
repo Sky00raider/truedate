@@ -1,0 +1,296 @@
+scenario_id: s1108-train-none
+seed: 1108
+split: train
+project:
+  name: Data Hall 2
+  energization: '2027-08-09'
+start_sim_time: '2027-01-19'
+horizon_days: 194
+items:
+- id: UPS-1C
+  type: ups
+  vendor:
+    id: V1
+    name: Larkspur Power Systems
+    persona: optimist
+  ros_date: '2027-04-23'
+  po_number: PO-24931
+  planned:
+    submittal_approved: '2027-01-09'
+    production_slot_confirmed: '2027-01-19'
+    long_lead_components_received: '2027-02-12'
+    fabrication_started: '2027-02-18'
+    fabrication_complete: '2027-03-16'
+    fat_scheduled: '2027-03-19'
+    fat_passed: '2027-03-27'
+    release_for_shipment: '2027-03-29'
+    freight_booked: '2027-04-02'
+    shipped: '2027-04-06'
+    delivered: '2027-04-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-09'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-19'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-12'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-16'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-19'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-27'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-29'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-02'
+      note: null
+    - milestone: shipped
+      date: '2027-04-06'
+      note: null
+    - milestone: delivered
+      date: '2027-04-13'
+      note: null
+    vendor_admits_slip_on: null
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Granite Bay Grid Equipment
+    persona: transparent
+  ros_date: '2027-07-10'
+  po_number: PO-21442
+  planned:
+    submittal_approved: '2027-01-06'
+    production_slot_confirmed: '2027-01-20'
+    long_lead_components_received: '2027-02-25'
+    fabrication_started: '2027-03-09'
+    fabrication_complete: '2027-04-28'
+    fat_scheduled: '2027-05-03'
+    fat_passed: '2027-05-16'
+    release_for_shipment: '2027-05-20'
+    freight_booked: '2027-05-29'
+    shipped: '2027-06-05'
+    delivered: '2027-06-18'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-06'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-20'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-27'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-08'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-02'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-15'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-19'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-28'
+      note: null
+    - milestone: shipped
+      date: '2027-07-05'
+      note: null
+    - milestone: delivered
+      date: '2027-07-18'
+      note: null
+    vendor_admits_slip_on: '2027-02-28'
+- id: GEN-3A
+  type: generator
+  vendor:
+    id: V3
+    name: Westmere Generator Co.
+    persona: optimist
+  ros_date: '2027-05-17'
+  po_number: PO-20617
+  planned:
+    submittal_approved: '2026-12-29'
+    production_slot_confirmed: '2027-01-11'
+    long_lead_components_received: '2027-02-06'
+    fabrication_started: '2027-02-15'
+    fabrication_complete: '2027-03-27'
+    fat_scheduled: '2027-03-30'
+    fat_passed: '2027-04-12'
+    release_for_shipment: '2027-04-15'
+    freight_booked: '2027-04-20'
+    shipped: '2027-04-26'
+    delivered: '2027-05-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-29'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-11'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-06'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-15'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-27'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-30'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-27'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-04-30'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-05'
+      note: null
+    - milestone: shipped
+      date: '2027-05-11'
+      note: null
+    - milestone: delivered
+      date: '2027-05-20'
+      note: null
+    vendor_admits_slip_on: '2027-04-22'
+- id: SWGR-4C
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Brightfield Switchgear Co.
+    persona: transparent
+  ros_date: '2027-04-27'
+  po_number: PO-21294
+  planned:
+    submittal_approved: '2026-12-26'
+    production_slot_confirmed: '2027-01-04'
+    long_lead_components_received: '2027-02-03'
+    fabrication_started: '2027-02-10'
+    fabrication_complete: '2027-03-10'
+    fat_scheduled: '2027-03-13'
+    fat_passed: '2027-03-23'
+    release_for_shipment: '2027-03-26'
+    freight_booked: '2027-03-30'
+    shipped: '2027-04-04'
+    delivered: '2027-04-10'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-26'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-06'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-13'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-16'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-26'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-29'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-02'
+      note: null
+    - milestone: shipped
+      date: '2027-04-07'
+      note: null
+    - milestone: delivered
+      date: '2027-04-13'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-5B
+  type: mv_switchgear
+  vendor:
+    id: V5
+    name: Ironvale Switchgear Co.
+    persona: sandbagger
+  ros_date: '2027-05-07'
+  po_number: PO-25001
+  planned:
+    submittal_approved: '2026-12-26'
+    production_slot_confirmed: '2027-01-06'
+    long_lead_components_received: '2027-01-31'
+    fabrication_started: '2027-02-07'
+    fabrication_complete: '2027-03-06'
+    fat_scheduled: '2027-03-10'
+    fat_passed: '2027-03-23'
+    release_for_shipment: '2027-03-26'
+    freight_booked: '2027-03-31'
+    shipped: '2027-04-05'
+    delivered: '2027-04-12'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-26'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-02'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-08'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-25'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-02'
+      note: null
+    - milestone: shipped
+      date: '2027-04-07'
+      note: null
+    - milestone: delivered
+      date: '2027-04-14'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

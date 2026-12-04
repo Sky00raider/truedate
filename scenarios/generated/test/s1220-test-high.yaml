@@ -1,0 +1,298 @@
+scenario_id: s1220-test-high
+seed: 1220
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-08-08'
+start_sim_time: '2027-01-21'
+horizon_days: 179
+items:
+- id: GEN-1A
+  type: generator
+  vendor:
+    id: V1
+    name: Silverline Generator Co.
+    persona: sandbagger
+  ros_date: '2027-05-29'
+  po_number: PO-21848
+  planned:
+    submittal_approved: '2026-12-29'
+    production_slot_confirmed: '2027-01-12'
+    long_lead_components_received: '2027-02-03'
+    fabrication_started: '2027-02-11'
+    fabrication_complete: '2027-03-27'
+    fat_scheduled: '2027-03-30'
+    fat_passed: '2027-04-16'
+    release_for_shipment: '2027-04-19'
+    freight_booked: '2027-04-24'
+    shipped: '2027-04-30'
+    delivered: '2027-05-11'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-29'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-12'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-24'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-03-04'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-17'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-20'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-15'
+      note: null
+    - milestone: shipped
+      date: '2027-05-21'
+      note: null
+    - milestone: delivered
+      date: '2027-06-01'
+      note: null
+    vendor_admits_slip_on: '2027-02-04'
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Redstone Magnetics
+    persona: optimist
+  ros_date: '2027-07-09'
+  po_number: PO-25626
+  planned:
+    submittal_approved: '2027-01-13'
+    production_slot_confirmed: '2027-01-29'
+    long_lead_components_received: '2027-03-11'
+    fabrication_started: '2027-03-21'
+    fabrication_complete: '2027-05-06'
+    fat_scheduled: '2027-05-13'
+    fat_passed: '2027-05-30'
+    release_for_shipment: '2027-06-04'
+    freight_booked: '2027-06-10'
+    shipped: '2027-06-18'
+    delivered: '2027-07-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-13'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-29'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-21'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-06'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-13'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-30'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-10'
+      note: null
+    - milestone: shipped
+      date: '2027-06-18'
+      note: null
+    - milestone: delivered
+      date: '2027-07-05'
+      note: null
+    vendor_admits_slip_on: null
+- id: GEN-3C
+  type: generator
+  vendor:
+    id: V3
+    name: Copperhill Standby Power
+    persona: ghost
+  ros_date: '2027-05-31'
+  po_number: PO-21458
+  planned:
+    submittal_approved: '2027-01-10'
+    production_slot_confirmed: '2027-01-24'
+    long_lead_components_received: '2027-02-20'
+    fabrication_started: '2027-02-26'
+    fabrication_complete: '2027-03-29'
+    fat_scheduled: '2027-04-02'
+    fat_passed: '2027-04-17'
+    release_for_shipment: '2027-04-21'
+    freight_booked: '2027-04-27'
+    shipped: '2027-05-02'
+    delivered: '2027-05-11'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-10'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-23'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-19'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-25'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-01'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-16'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-20'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-26'
+      note: null
+    - milestone: shipped
+      date: '2027-05-01'
+      note: null
+    - milestone: delivered
+      date: '2027-05-10'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-4B
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Coldspring Electrical Works
+    persona: ghost
+  ros_date: '2027-05-05'
+  po_number: PO-24605
+  planned:
+    submittal_approved: '2027-01-08'
+    production_slot_confirmed: '2027-01-21'
+    long_lead_components_received: '2027-02-17'
+    fabrication_started: '2027-02-23'
+    fabrication_complete: '2027-03-29'
+    fat_scheduled: '2027-04-01'
+    fat_passed: '2027-04-12'
+    release_for_shipment: '2027-04-15'
+    freight_booked: '2027-04-19'
+    shipped: '2027-04-25'
+    delivered: '2027-05-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-21'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-06'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-03-12'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-29'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-02'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-06'
+      note: null
+    - milestone: shipped
+      date: '2027-05-12'
+      note: null
+    - milestone: delivered
+      date: '2027-05-19'
+      note: null
+    vendor_admits_slip_on: '2027-04-30'
+- id: GEN-5C
+  type: generator
+  vendor:
+    id: V5
+    name: Larkspur Gensets
+    persona: optimist
+  ros_date: '2027-07-04'
+  po_number: PO-22612
+  planned:
+    submittal_approved: '2027-02-02'
+    production_slot_confirmed: '2027-02-16'
+    long_lead_components_received: '2027-03-26'
+    fabrication_started: '2027-04-02'
+    fabrication_complete: '2027-05-04'
+    fat_scheduled: '2027-05-08'
+    fat_passed: '2027-05-22'
+    release_for_shipment: '2027-05-25'
+    freight_booked: '2027-05-29'
+    shipped: '2027-06-05'
+    delivered: '2027-06-17'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-18'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-03-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-11'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-20'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-24'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-14'
+      note: null
+    - milestone: shipped
+      date: '2027-06-21'
+      note: null
+    - milestone: delivered
+      date: '2027-07-03'
+      note: null
+    vendor_admits_slip_on: '2027-06-01'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-02-23'
+    days: 2
+  tool_timeout_rate: 0.05
+synthetic: true

@@ -1,0 +1,240 @@
+scenario_id: s1167-test-low
+seed: 1167
+split: test
+project:
+  name: Data Hall 8
+  energization: '2027-07-30'
+start_sim_time: '2027-02-24'
+horizon_days: 148
+items:
+- id: SWGR-1C
+  type: mv_switchgear
+  vendor:
+    id: V1
+    name: Eastfold Electrical Works
+    persona: transparent
+  ros_date: '2027-06-30'
+  po_number: PO-21773
+  planned:
+    submittal_approved: '2027-03-01'
+    production_slot_confirmed: '2027-03-09'
+    long_lead_components_received: '2027-04-01'
+    fabrication_started: '2027-04-09'
+    fabrication_complete: '2027-05-07'
+    fat_scheduled: '2027-05-10'
+    fat_passed: '2027-05-21'
+    release_for_shipment: '2027-05-24'
+    freight_booked: '2027-05-28'
+    shipped: '2027-06-01'
+    delivered: '2027-06-09'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-27'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-04-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-27'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-05'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-02'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-05'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-16'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-19'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-23'
+      note: null
+    - milestone: shipped
+      date: '2027-06-27'
+      note: null
+    - milestone: delivered
+      date: '2027-07-05'
+      note: null
+    vendor_admits_slip_on: '2027-03-04'
+- id: SWGR-2B
+  type: mv_switchgear
+  vendor:
+    id: V2
+    name: Copperhill Power Distribution
+    persona: optimist
+  ros_date: '2027-05-26'
+  po_number: PO-28990
+  planned:
+    submittal_approved: '2027-02-02'
+    production_slot_confirmed: '2027-02-09'
+    long_lead_components_received: '2027-03-04'
+    fabrication_started: '2027-03-13'
+    fabrication_complete: '2027-04-07'
+    fat_scheduled: '2027-04-10'
+    fat_passed: '2027-04-22'
+    release_for_shipment: '2027-04-24'
+    freight_booked: '2027-04-28'
+    shipped: '2027-05-03'
+    delivered: '2027-05-10'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-02'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-09'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-04'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-07'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-10'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-24'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-28'
+      note: null
+    - milestone: shipped
+      date: '2027-05-03'
+      note: null
+    - milestone: delivered
+      date: '2027-05-10'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-3C
+  type: mv_switchgear
+  vendor:
+    id: V3
+    name: Bluepeak Switchgear Co.
+    persona: transparent
+  ros_date: '2027-06-29'
+  po_number: PO-27410
+  planned:
+    submittal_approved: '2027-02-18'
+    production_slot_confirmed: '2027-03-01'
+    long_lead_components_received: '2027-03-24'
+    fabrication_started: '2027-04-03'
+    fabrication_complete: '2027-05-08'
+    fat_scheduled: '2027-05-11'
+    fat_passed: '2027-05-23'
+    release_for_shipment: '2027-05-27'
+    freight_booked: '2027-05-31'
+    shipped: '2027-06-05'
+    delivered: '2027-06-12'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-18'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-03-01'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-24'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-03'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-08'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-11'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-18'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-06-22'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-26'
+      note: null
+    - milestone: shipped
+      date: '2027-07-01'
+      note: null
+    - milestone: delivered
+      date: '2027-07-08'
+      note: null
+    vendor_admits_slip_on: '2027-05-26'
+- id: SWGR-4C
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Westmere Electrical Works
+    persona: transparent
+  ros_date: '2027-06-12'
+  po_number: PO-24670
+  planned:
+    submittal_approved: '2027-02-02'
+    production_slot_confirmed: '2027-02-14'
+    long_lead_components_received: '2027-03-12'
+    fabrication_started: '2027-03-19'
+    fabrication_complete: '2027-04-19'
+    fat_scheduled: '2027-04-22'
+    fat_passed: '2027-05-06'
+    release_for_shipment: '2027-05-09'
+    freight_booked: '2027-05-13'
+    shipped: '2027-05-18'
+    delivered: '2027-05-28'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-02'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-20'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-04-27'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-31'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-14'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-17'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-21'
+      note: null
+    - milestone: shipped
+      date: '2027-06-26'
+      note: null
+    - milestone: delivered
+      date: '2027-07-06'
+      note: null
+    vendor_admits_slip_on: '2027-03-15'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

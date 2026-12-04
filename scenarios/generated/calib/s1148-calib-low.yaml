@@ -1,0 +1,296 @@
+scenario_id: s1148-calib-low
+seed: 1148
+split: calib
+project:
+  name: Data Hall 4
+  energization: '2027-07-07'
+start_sim_time: '2027-02-01'
+horizon_days: 186
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Clearwater Power Systems
+    persona: optimist
+  ros_date: '2027-04-23'
+  po_number: PO-25768
+  planned:
+    submittal_approved: '2027-01-17'
+    production_slot_confirmed: '2027-01-25'
+    long_lead_components_received: '2027-02-14'
+    fabrication_started: '2027-02-19'
+    fabrication_complete: '2027-03-15'
+    fat_scheduled: '2027-03-17'
+    fat_passed: '2027-03-25'
+    release_for_shipment: '2027-03-27'
+    freight_booked: '2027-03-30'
+    shipped: '2027-04-03'
+    delivered: '2027-04-09'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-17'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-25'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-21'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-02-26'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-22'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-24'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-01'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-03'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-06'
+      note: null
+    - milestone: shipped
+      date: '2027-04-10'
+      note: null
+    - milestone: delivered
+      date: '2027-04-16'
+      note: null
+    vendor_admits_slip_on: '2027-03-24'
+- id: GEN-2B
+  type: generator
+  vendor:
+    id: V2
+    name: Highmark Generator Co.
+    persona: transparent
+  ros_date: '2027-06-03'
+  po_number: PO-22347
+  planned:
+    submittal_approved: '2027-01-14'
+    production_slot_confirmed: '2027-01-26'
+    long_lead_components_received: '2027-02-25'
+    fabrication_started: '2027-03-03'
+    fabrication_complete: '2027-04-05'
+    fat_scheduled: '2027-04-09'
+    fat_passed: '2027-04-23'
+    release_for_shipment: '2027-04-27'
+    freight_booked: '2027-05-02'
+    shipped: '2027-05-08'
+    delivered: '2027-05-18'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-14'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-26'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-25'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-03'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-05'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-09'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-10'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-05-14'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-19'
+      note: null
+    - milestone: shipped
+      date: '2027-05-25'
+      note: null
+    - milestone: delivered
+      date: '2027-06-04'
+      note: null
+    vendor_admits_slip_on: '2027-04-25'
+- id: UPS-3B
+  type: ups
+  vendor:
+    id: V3
+    name: Stonebridge Critical Power
+    persona: sandbagger
+  ros_date: '2027-04-22'
+  po_number: PO-21260
+  planned:
+    submittal_approved: '2027-01-07'
+    production_slot_confirmed: '2027-01-14'
+    long_lead_components_received: '2027-02-02'
+    fabrication_started: '2027-02-07'
+    fabrication_complete: '2027-03-02'
+    fat_scheduled: '2027-03-04'
+    fat_passed: '2027-03-17'
+    release_for_shipment: '2027-03-19'
+    freight_booked: '2027-03-21'
+    shipped: '2027-03-25'
+    delivered: '2027-04-01'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-07'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-31'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-05'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-02-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-02'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-15'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-17'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-19'
+      note: null
+    - milestone: shipped
+      date: '2027-03-23'
+      note: null
+    - milestone: delivered
+      date: '2027-03-30'
+      note: null
+    vendor_admits_slip_on: null
+- id: GEN-4C
+  type: generator
+  vendor:
+    id: V4
+    name: Eastfold Standby Power
+    persona: transparent
+  ros_date: '2027-05-31'
+  po_number: PO-29692
+  planned:
+    submittal_approved: '2027-01-23'
+    production_slot_confirmed: '2027-02-04'
+    long_lead_components_received: '2027-03-03'
+    fabrication_started: '2027-03-10'
+    fabrication_complete: '2027-04-14'
+    fat_scheduled: '2027-04-18'
+    fat_passed: '2027-05-01'
+    release_for_shipment: '2027-05-04'
+    freight_booked: '2027-05-08'
+    shipped: '2027-05-15'
+    delivered: '2027-05-23'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-23'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-02'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-14'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-31'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-03'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-07'
+      note: null
+    - milestone: shipped
+      date: '2027-06-14'
+      note: null
+    - milestone: delivered
+      date: '2027-06-22'
+      note: null
+    vendor_admits_slip_on: '2027-03-05'
+- id: SWGR-5B
+  type: mv_switchgear
+  vendor:
+    id: V5
+    name: Ironvale Power Distribution
+    persona: optimist
+  ros_date: '2027-06-07'
+  po_number: PO-27559
+  planned:
+    submittal_approved: '2027-02-11'
+    production_slot_confirmed: '2027-02-22'
+    long_lead_components_received: '2027-03-16'
+    fabrication_started: '2027-03-23'
+    fabrication_complete: '2027-04-24'
+    fat_scheduled: '2027-04-27'
+    fat_passed: '2027-05-13'
+    release_for_shipment: '2027-05-16'
+    freight_booked: '2027-05-21'
+    shipped: '2027-05-26'
+    delivered: '2027-06-04'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-04-01'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-04-12'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-05-04'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-12'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-15'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-01'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-09'
+      note: null
+    - milestone: shipped
+      date: '2027-07-14'
+      note: null
+    - milestone: delivered
+      date: '2027-07-23'
+      note: null
+    vendor_admits_slip_on: '2027-05-26'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

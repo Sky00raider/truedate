@@ -1,0 +1,184 @@
+scenario_id: s1007-train-low
+seed: 1007
+split: train
+project:
+  name: Data Hall 4
+  energization: '2027-10-01'
+start_sim_time: '2027-02-27'
+horizon_days: 205
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Clearwater UPS Solutions
+    persona: transparent
+  ros_date: '2027-06-12'
+  po_number: PO-20437
+  planned:
+    submittal_approved: '2027-03-04'
+    production_slot_confirmed: '2027-03-11'
+    long_lead_components_received: '2027-04-01'
+    fabrication_started: '2027-04-07'
+    fabrication_complete: '2027-04-30'
+    fat_scheduled: '2027-05-02'
+    fat_passed: '2027-05-12'
+    release_for_shipment: '2027-05-15'
+    freight_booked: '2027-05-18'
+    shipped: '2027-05-23'
+    delivered: '2027-05-31'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-15'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-22'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-12'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-13'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-26'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-29'
+      note: null
+    - milestone: shipped
+      date: '2027-06-03'
+      note: null
+    - milestone: delivered
+      date: '2027-06-11'
+      note: null
+    vendor_admits_slip_on: '2027-03-06'
+- id: UPS-2B
+  type: ups
+  vendor:
+    id: V2
+    name: Larkspur Power Systems
+    persona: optimist
+  ros_date: '2027-05-10'
+  po_number: PO-27455
+  planned:
+    submittal_approved: '2027-02-21'
+    production_slot_confirmed: '2027-02-27'
+    long_lead_components_received: '2027-03-16'
+    fabrication_started: '2027-03-21'
+    fabrication_complete: '2027-04-11'
+    fat_scheduled: '2027-04-13'
+    fat_passed: '2027-04-20'
+    release_for_shipment: '2027-04-23'
+    freight_booked: '2027-04-25'
+    shipped: '2027-04-30'
+    delivered: '2027-05-07'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-21'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-27'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-02'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-04-07'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-30'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-12'
+      note: null
+    - milestone: shipped
+      date: '2027-05-17'
+      note: null
+    - milestone: delivered
+      date: '2027-05-24'
+      note: null
+    vendor_admits_slip_on: '2027-04-22'
+- id: XFMR-3A
+  type: transformer
+  vendor:
+    id: V3
+    name: Redstone Transformers
+    persona: ghost
+  ros_date: '2027-09-01'
+  po_number: PO-25232
+  planned:
+    submittal_approved: '2027-03-05'
+    production_slot_confirmed: '2027-03-20'
+    long_lead_components_received: '2027-05-02'
+    fabrication_started: '2027-05-12'
+    fabrication_complete: '2027-06-29'
+    fat_scheduled: '2027-07-05'
+    fat_passed: '2027-07-30'
+    release_for_shipment: '2027-08-03'
+    freight_booked: '2027-08-07'
+    shipped: '2027-08-17'
+    delivered: '2027-08-28'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-14'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-29'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-05-11'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-21'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-07-08'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-07-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-08-08'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-08-12'
+      note: null
+    - milestone: freight_booked
+      date: '2027-08-16'
+      note: null
+    - milestone: shipped
+      date: '2027-08-26'
+      note: null
+    - milestone: delivered
+      date: '2027-09-06'
+      note: null
+    vendor_admits_slip_on: '2027-08-25'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

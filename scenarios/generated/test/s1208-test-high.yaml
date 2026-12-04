@@ -1,0 +1,186 @@
+scenario_id: s1208-test-high
+seed: 1208
+split: test
+project:
+  name: Data Hall 3
+  energization: '2027-08-10'
+start_sim_time: '2027-01-05'
+horizon_days: 194
+items:
+- id: XFMR-1B
+  type: transformer
+  vendor:
+    id: V1
+    name: Westmere Magnetics
+    persona: optimist
+  ros_date: '2027-07-11'
+  po_number: PO-20335
+  planned:
+    submittal_approved: '2027-01-18'
+    production_slot_confirmed: '2027-02-07'
+    long_lead_components_received: '2027-03-13'
+    fabrication_started: '2027-03-24'
+    fabrication_complete: '2027-05-02'
+    fat_scheduled: '2027-05-08'
+    fat_passed: '2027-05-27'
+    release_for_shipment: '2027-06-02'
+    freight_booked: '2027-06-08'
+    shipped: '2027-06-16'
+    delivered: '2027-06-27'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-25'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-02-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-20'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-31'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-15'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-09'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-15'
+      note: null
+    - milestone: shipped
+      date: '2027-06-23'
+      note: null
+    - milestone: delivered
+      date: '2027-07-04'
+      note: null
+    vendor_admits_slip_on: '2027-06-11'
+- id: SWGR-2A
+  type: mv_switchgear
+  vendor:
+    id: V2
+    name: Eastfold Power Distribution
+    persona: sandbagger
+  ros_date: '2027-04-15'
+  po_number: PO-28554
+  planned:
+    submittal_approved: '2026-12-14'
+    production_slot_confirmed: '2026-12-24'
+    long_lead_components_received: '2027-01-18'
+    fabrication_started: '2027-01-25'
+    fabrication_complete: '2027-02-15'
+    fat_scheduled: '2027-02-18'
+    fat_passed: '2027-03-04'
+    release_for_shipment: '2027-03-07'
+    freight_booked: '2027-03-11'
+    shipped: '2027-03-15'
+    delivered: '2027-03-25'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-14'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2026-12-24'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-18'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-01-25'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-02-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-02-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-17'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-03-20'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-24'
+      note: null
+    - milestone: shipped
+      date: '2027-03-28'
+      note: null
+    - milestone: delivered
+      date: '2027-04-07'
+      note: null
+    vendor_admits_slip_on: '2027-03-04'
+- id: UPS-3A
+  type: ups
+  vendor:
+    id: V3
+    name: Oakridge UPS Solutions
+    persona: optimist
+  ros_date: '2027-04-12'
+  po_number: PO-28516
+  planned:
+    submittal_approved: '2026-12-28'
+    production_slot_confirmed: '2027-01-06'
+    long_lead_components_received: '2027-02-01'
+    fabrication_started: '2027-02-07'
+    fabrication_complete: '2027-03-08'
+    fat_scheduled: '2027-03-11'
+    fat_passed: '2027-03-20'
+    release_for_shipment: '2027-03-22'
+    freight_booked: '2027-03-25'
+    shipped: '2027-03-29'
+    delivered: '2027-04-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-07'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-02'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-08'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-21'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-23'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-26'
+      note: null
+    - milestone: shipped
+      date: '2027-03-30'
+      note: null
+    - milestone: delivered
+      date: '2027-04-06'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-06-28'
+    days: 3
+  tool_timeout_rate: 0.05
+synthetic: true

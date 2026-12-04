@@ -1,0 +1,240 @@
+scenario_id: s1057-train-none
+seed: 1057
+split: train
+project:
+  name: Data Hall 5
+  energization: '2027-09-29'
+start_sim_time: '2027-02-26'
+horizon_days: 233
+items:
+- id: SWGR-1C
+  type: mv_switchgear
+  vendor:
+    id: V1
+    name: Eastfold Electrical Works
+    persona: transparent
+  ros_date: '2027-05-25'
+  po_number: PO-25412
+  planned:
+    submittal_approved: '2027-02-06'
+    production_slot_confirmed: '2027-02-17'
+    long_lead_components_received: '2027-03-16'
+    fabrication_started: '2027-03-22'
+    fabrication_complete: '2027-04-15'
+    fat_scheduled: '2027-04-18'
+    fat_passed: '2027-04-30'
+    release_for_shipment: '2027-05-03'
+    freight_booked: '2027-05-07'
+    shipped: '2027-05-12'
+    delivered: '2027-05-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-06'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-17'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-07'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-07'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-10'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-25'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-29'
+      note: null
+    - milestone: shipped
+      date: '2027-06-03'
+      note: null
+    - milestone: delivered
+      date: '2027-06-12'
+      note: null
+    vendor_admits_slip_on: '2027-03-17'
+- id: XFMR-2A
+  type: transformer
+  vendor:
+    id: V2
+    name: Clearwater Transformers
+    persona: injector
+  ros_date: '2027-08-30'
+  po_number: PO-20012
+  planned:
+    submittal_approved: '2027-03-12'
+    production_slot_confirmed: '2027-03-26'
+    long_lead_components_received: '2027-05-09'
+    fabrication_started: '2027-05-19'
+    fabrication_complete: '2027-06-25'
+    fat_scheduled: '2027-06-30'
+    fat_passed: '2027-07-20'
+    release_for_shipment: '2027-07-23'
+    freight_booked: '2027-07-30'
+    shipped: '2027-08-06'
+    delivered: '2027-08-19'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-04-26'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-05-10'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-06-23'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-07-03'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-08-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-08-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-09-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-09-06'
+      note: null
+    - milestone: freight_booked
+      date: '2027-09-13'
+      note: null
+    - milestone: shipped
+      date: '2027-09-20'
+      note: null
+    - milestone: delivered
+      date: '2027-10-03'
+      note: null
+    vendor_admits_slip_on: '2027-08-10'
+- id: UPS-3A
+  type: ups
+  vendor:
+    id: V3
+    name: Westmere UPS Solutions
+    persona: ghost
+  ros_date: '2027-05-29'
+  po_number: PO-24643
+  planned:
+    submittal_approved: '2027-02-19'
+    production_slot_confirmed: '2027-02-26'
+    long_lead_components_received: '2027-03-15'
+    fabrication_started: '2027-03-22'
+    fabrication_complete: '2027-04-10'
+    fat_scheduled: '2027-04-13'
+    fat_passed: '2027-04-24'
+    release_for_shipment: '2027-04-26'
+    freight_booked: '2027-04-30'
+    shipped: '2027-05-03'
+    delivered: '2027-05-09'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-19'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-26'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-11'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-04-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-07'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-10'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-21'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-23'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-27'
+      note: null
+    - milestone: shipped
+      date: '2027-05-30'
+      note: null
+    - milestone: delivered
+      date: '2027-06-05'
+      note: null
+    vendor_admits_slip_on: '2027-04-29'
+- id: XFMR-4C
+  type: transformer
+  vendor:
+    id: V4
+    name: Silverline Grid Equipment
+    persona: transparent
+  ros_date: '2027-08-10'
+  po_number: PO-23719
+  planned:
+    submittal_approved: '2027-02-01'
+    production_slot_confirmed: '2027-02-18'
+    long_lead_components_received: '2027-03-28'
+    fabrication_started: '2027-04-08'
+    fabrication_complete: '2027-05-25'
+    fat_scheduled: '2027-05-29'
+    fat_passed: '2027-06-21'
+    release_for_shipment: '2027-06-26'
+    freight_booked: '2027-07-02'
+    shipped: '2027-07-10'
+    delivered: '2027-07-22'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-01'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-18'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-07'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-04'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-08'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-01'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-06'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-12'
+      note: null
+    - milestone: shipped
+      date: '2027-07-20'
+      note: null
+    - milestone: delivered
+      date: '2027-08-01'
+      note: null
+    vendor_admits_slip_on: '2027-03-30'
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

@@ -1,0 +1,184 @@
+scenario_id: s1190-test-low
+seed: 1190
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-07-29'
+start_sim_time: '2027-02-01'
+horizon_days: 172
+items:
+- id: GEN-1C
+  type: generator
+  vendor:
+    id: V1
+    name: Bluepeak Generator Co.
+    persona: optimist
+  ros_date: '2027-06-29'
+  po_number: PO-22866
+  planned:
+    submittal_approved: '2027-02-09'
+    production_slot_confirmed: '2027-02-23'
+    long_lead_components_received: '2027-03-18'
+    fabrication_started: '2027-03-28'
+    fabrication_complete: '2027-05-13'
+    fat_scheduled: '2027-05-17'
+    fat_passed: '2027-05-31'
+    release_for_shipment: '2027-06-03'
+    freight_booked: '2027-06-08'
+    shipped: '2027-06-12'
+    delivered: '2027-06-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-27'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-13'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-05'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-15'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-31'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-04'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-18'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-21'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-26'
+      note: null
+    - milestone: shipped
+      date: '2027-06-30'
+      note: null
+    - milestone: delivered
+      date: '2027-07-09'
+      note: null
+    vendor_admits_slip_on: '2027-06-06'
+- id: UPS-2A
+  type: ups
+  vendor:
+    id: V2
+    name: Larkspur Power Systems
+    persona: optimist
+  ros_date: '2027-04-24'
+  po_number: PO-21360
+  planned:
+    submittal_approved: '2027-01-21'
+    production_slot_confirmed: '2027-01-27'
+    long_lead_components_received: '2027-02-12'
+    fabrication_started: '2027-02-18'
+    fabrication_complete: '2027-03-12'
+    fat_scheduled: '2027-03-14'
+    fat_passed: '2027-03-25'
+    release_for_shipment: '2027-03-27'
+    freight_booked: '2027-03-30'
+    shipped: '2027-04-02'
+    delivered: '2027-04-10'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-21'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-27'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-12'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-12'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-25'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-27'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-30'
+      note: null
+    - milestone: shipped
+      date: '2027-04-02'
+      note: null
+    - milestone: delivered
+      date: '2027-04-10'
+      note: null
+    vendor_admits_slip_on: null
+- id: UPS-3C
+  type: ups
+  vendor:
+    id: V3
+    name: Clearwater Power Systems
+    persona: chaotic
+  ros_date: '2027-04-23'
+  po_number: PO-28599
+  planned:
+    submittal_approved: '2027-01-08'
+    production_slot_confirmed: '2027-01-16'
+    long_lead_components_received: '2027-02-09'
+    fabrication_started: '2027-02-14'
+    fabrication_complete: '2027-03-11'
+    fat_scheduled: '2027-03-13'
+    fat_passed: '2027-03-24'
+    release_for_shipment: '2027-03-27'
+    freight_booked: '2027-03-31'
+    shipped: '2027-04-04'
+    delivered: '2027-04-10'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-16'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-08'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-10'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-23'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-26'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-30'
+      note: null
+    - milestone: shipped
+      date: '2027-04-03'
+      note: null
+    - milestone: delivered
+      date: '2027-04-09'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

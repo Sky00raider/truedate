@@ -1,0 +1,242 @@
+scenario_id: s1151-calib-high
+seed: 1151
+split: calib
+project:
+  name: Data Hall 2
+  energization: '2027-07-21'
+start_sim_time: '2027-01-12'
+horizon_days: 171
+items:
+- id: GEN-1A
+  type: generator
+  vendor:
+    id: V1
+    name: Stonebridge Standby Power
+    persona: transparent
+  ros_date: '2027-06-10'
+  po_number: PO-23100
+  planned:
+    submittal_approved: '2027-01-23'
+    production_slot_confirmed: '2027-02-03'
+    long_lead_components_received: '2027-02-28'
+    fabrication_started: '2027-03-08'
+    fabrication_complete: '2027-04-15'
+    fat_scheduled: '2027-04-19'
+    fat_passed: '2027-05-03'
+    release_for_shipment: '2027-05-06'
+    freight_booked: '2027-05-11'
+    shipped: '2027-05-17'
+    delivered: '2027-05-27'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-14'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-02-25'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-22'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-30'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-07'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-11'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-25'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-02'
+      note: null
+    - milestone: shipped
+      date: '2027-06-08'
+      note: null
+    - milestone: delivered
+      date: '2027-06-18'
+      note: null
+    vendor_admits_slip_on: '2027-01-24'
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Highmark Transformers
+    persona: ghost
+  ros_date: '2027-06-21'
+  po_number: PO-24839
+  planned:
+    submittal_approved: '2027-01-02'
+    production_slot_confirmed: '2027-01-15'
+    long_lead_components_received: '2027-03-09'
+    fabrication_started: '2027-03-18'
+    fabrication_complete: '2027-04-21'
+    fat_scheduled: '2027-04-26'
+    fat_passed: '2027-05-13'
+    release_for_shipment: '2027-05-18'
+    freight_booked: '2027-05-23'
+    shipped: '2027-05-31'
+    delivered: '2027-06-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-02'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-15'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-09'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-26'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-13'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-18'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-23'
+      note: null
+    - milestone: shipped
+      date: '2027-05-31'
+      note: null
+    - milestone: delivered
+      date: '2027-06-08'
+      note: null
+    vendor_admits_slip_on: null
+- id: XFMR-3C
+  type: transformer
+  vendor:
+    id: V3
+    name: Eastfold Magnetics
+    persona: transparent
+  ros_date: '2027-06-12'
+  po_number: PO-29594
+  planned:
+    submittal_approved: '2026-12-26'
+    production_slot_confirmed: '2027-01-08'
+    long_lead_components_received: '2027-02-10'
+    fabrication_started: '2027-02-20'
+    fabrication_complete: '2027-04-01'
+    fat_scheduled: '2027-04-05'
+    fat_passed: '2027-04-21'
+    release_for_shipment: '2027-04-25'
+    freight_booked: '2027-05-01'
+    shipped: '2027-05-08'
+    delivered: '2027-05-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-26'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-08'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-27'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-03-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-22'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-08'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-12'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-18'
+      note: null
+    - milestone: shipped
+      date: '2027-05-25'
+      note: null
+    - milestone: delivered
+      date: '2027-06-07'
+      note: null
+    vendor_admits_slip_on: '2027-02-12'
+- id: SWGR-4C
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Copperhill Switchgear Co.
+    persona: transparent
+  ros_date: '2027-04-27'
+  po_number: PO-25437
+  planned:
+    submittal_approved: '2026-12-30'
+    production_slot_confirmed: '2027-01-07'
+    long_lead_components_received: '2027-01-28'
+    fabrication_started: '2027-02-05'
+    fabrication_complete: '2027-03-02'
+    fat_scheduled: '2027-03-05'
+    fat_passed: '2027-03-19'
+    release_for_shipment: '2027-03-22'
+    freight_booked: '2027-03-26'
+    shipped: '2027-03-31'
+    delivered: '2027-04-09'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-30'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-07'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-16'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-03-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-21'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-05'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-08'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-12'
+      note: null
+    - milestone: shipped
+      date: '2027-05-17'
+      note: null
+    - milestone: delivered
+      date: '2027-05-26'
+      note: null
+    vendor_admits_slip_on: '2027-01-31'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-02-09'
+    days: 4
+  tool_timeout_rate: 0.05
+synthetic: true

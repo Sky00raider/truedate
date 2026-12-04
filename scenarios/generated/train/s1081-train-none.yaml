@@ -1,0 +1,296 @@
+scenario_id: s1081-train-none
+seed: 1081
+split: train
+project:
+  name: Data Hall 8
+  energization: '2027-07-11'
+start_sim_time: '2027-02-03'
+horizon_days: 150
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Ironvale Critical Power
+    persona: optimist
+  ros_date: '2027-05-21'
+  po_number: PO-21177
+  planned:
+    submittal_approved: '2027-02-08'
+    production_slot_confirmed: '2027-02-19'
+    long_lead_components_received: '2027-03-10'
+    fabrication_started: '2027-03-15'
+    fabrication_complete: '2027-04-10'
+    fat_scheduled: '2027-04-12'
+    fat_passed: '2027-04-21'
+    release_for_shipment: '2027-04-24'
+    freight_booked: '2027-04-28'
+    shipped: '2027-05-02'
+    delivered: '2027-05-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-24'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-03-07'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-26'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-31'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-26'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-28'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-14'
+      note: null
+    - milestone: shipped
+      date: '2027-05-18'
+      note: null
+    - milestone: delivered
+      date: '2027-05-24'
+      note: null
+    vendor_admits_slip_on: '2027-04-30'
+- id: GEN-2A
+  type: generator
+  vendor:
+    id: V2
+    name: Brightfield Generator Co.
+    persona: optimist
+  ros_date: '2027-06-11'
+  po_number: PO-28080
+  planned:
+    submittal_approved: '2027-01-10'
+    production_slot_confirmed: '2027-01-25'
+    long_lead_components_received: '2027-02-19'
+    fabrication_started: '2027-02-26'
+    fabrication_complete: '2027-04-05'
+    fat_scheduled: '2027-04-09'
+    fat_passed: '2027-04-23'
+    release_for_shipment: '2027-04-27'
+    freight_booked: '2027-05-02'
+    shipped: '2027-05-07'
+    delivered: '2027-05-17'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-10'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-25'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-19'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-26'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-05'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-09'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-25'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-05-29'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-03'
+      note: null
+    - milestone: shipped
+      date: '2027-06-08'
+      note: null
+    - milestone: delivered
+      date: '2027-06-18'
+      note: null
+    vendor_admits_slip_on: '2027-05-04'
+- id: SWGR-3C
+  type: mv_switchgear
+  vendor:
+    id: V3
+    name: Silverline Switchgear Co.
+    persona: transparent
+  ros_date: '2027-06-07'
+  po_number: PO-27821
+  planned:
+    submittal_approved: '2027-01-25'
+    production_slot_confirmed: '2027-02-08'
+    long_lead_components_received: '2027-03-07'
+    fabrication_started: '2027-03-13'
+    fabrication_complete: '2027-04-11'
+    fat_scheduled: '2027-04-14'
+    fat_passed: '2027-04-24'
+    release_for_shipment: '2027-04-28'
+    freight_booked: '2027-05-02'
+    shipped: '2027-05-07'
+    delivered: '2027-05-15'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-25'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-08'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-04'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-10'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-26'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-30'
+      note: null
+    - milestone: shipped
+      date: '2027-06-04'
+      note: null
+    - milestone: delivered
+      date: '2027-06-12'
+      note: null
+    vendor_admits_slip_on: '2027-03-08'
+- id: UPS-4A
+  type: ups
+  vendor:
+    id: V4
+    name: Oakridge Power Systems
+    persona: ghost
+  ros_date: '2027-05-21'
+  po_number: PO-22164
+  planned:
+    submittal_approved: '2027-02-12'
+    production_slot_confirmed: '2027-02-18'
+    long_lead_components_received: '2027-03-12'
+    fabrication_started: '2027-03-17'
+    fabrication_complete: '2027-04-10'
+    fat_scheduled: '2027-04-12'
+    fat_passed: '2027-04-21'
+    release_for_shipment: '2027-04-24'
+    freight_booked: '2027-04-28'
+    shipped: '2027-05-01'
+    delivered: '2027-05-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-22'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-03-28'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-19'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-18'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-20'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-29'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-01'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-05'
+      note: null
+    - milestone: shipped
+      date: '2027-06-08'
+      note: null
+    - milestone: delivered
+      date: '2027-06-15'
+      note: null
+    vendor_admits_slip_on: '2027-04-29'
+- id: GEN-5B
+  type: generator
+  vendor:
+    id: V5
+    name: Granite Bay Gensets
+    persona: sandbagger
+  ros_date: '2027-06-11'
+  po_number: PO-21477
+  planned:
+    submittal_approved: '2027-01-27'
+    production_slot_confirmed: '2027-02-09'
+    long_lead_components_received: '2027-03-03'
+    fabrication_started: '2027-03-11'
+    fabrication_complete: '2027-04-15'
+    fat_scheduled: '2027-04-18'
+    fat_passed: '2027-05-04'
+    release_for_shipment: '2027-05-09'
+    freight_booked: '2027-05-15'
+    shipped: '2027-05-22'
+    delivered: '2027-05-31'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-27'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-09'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-03'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-05-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-03'
+      note: null
+    - milestone: shipped
+      date: '2027-06-10'
+      note: null
+    - milestone: delivered
+      date: '2027-06-19'
+      note: null
+    vendor_admits_slip_on: '2027-05-06'
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true
