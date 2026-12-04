@@ -1,0 +1,14 @@
+# PRD 7.2. Same chain for all types; per-type proof documents.
+# Owner: Rohan
+default:
+  - {type: submittal_approved, proof: [stamped_submittal, approval_letter]}
+  - {type: production_slot_confirmed, proof: [slot_confirmation]}
+  - {type: long_lead_components_received, proof: [subsupplier_po_ack, receiving_note]}
+  - {type: fabrication_started, proof: [shop_traveler, photo_log]}
+  - {type: fabrication_complete, proof: [qc_signoff]}
+  - {type: fat_scheduled, proof: [fat_invite]}
+  - {type: fat_passed, proof: [fat_report]}
+  - {type: release_for_shipment, proof: [release_note]}
+  - {type: freight_booked, proof: [booking_confirmation]}
+  - {type: shipped, proof: [bill_of_lading]}
+  - {type: delivered, proof: [receiving_report]}

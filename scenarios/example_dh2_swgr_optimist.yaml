@@ -1,0 +1,31 @@
+# Example scenario (PRD 7.5). Synthetic. Vendor names are fictional.
+scenario_id: dh2-swgr-optimist-07
+seed: 7
+split: train
+project: {name: "Data Hall 2", energization: "2027-06-01"}
+start_sim_time: "2027-01-04"
+horizon_days: 130
+items:
+  - id: SWGR-2A
+    type: mv_switchgear
+    po_number: PO-24117
+    vendor: {id: V1, name: "Northwind Switchgear Co.", persona: optimist}
+    ros_date: "2027-04-15"
+    planned:
+      fat_scheduled: "2027-02-15"
+      fat_passed: "2027-03-08"
+      shipped: "2027-03-22"
+      delivered: "2027-04-01"
+    truth:
+      events:
+        - {milestone: long_lead_components_received, date: "2027-02-20", note: "breaker shortage"}
+        - {milestone: fat_scheduled, date: "2027-03-10"}
+        - {milestone: fat_passed, date: "2027-03-31"}
+        - {milestone: shipped, date: "2027-04-14"}
+        - {milestone: delivered, date: "2027-04-28"}
+      vendor_admits_slip_on: "2027-03-18"
+faults:
+  smtp_error_rate: 0.1
+  crash_points: 3
+  duplicate_inbound_rate: 0.05
+  clock_jumps: [{at: "2027-02-01", days: 5}]

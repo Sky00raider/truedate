@@ -1,0 +1,10 @@
+# PRD 9.1. Lognormal duration priors (days) per milestone transition, per equipment type.
+# Owner: Rohan. EVERY number needs a source in `sources`.
+# Format: <type>: {<from>__<to>: {median_days, p90_days}}
+mv_switchgear: {}
+ups: {}
+generator: {}
+transformer: {}
+sources:
+  - "RSM 2026: transformers and switchgear 3-5 yr, generators 72-96 wk  https://rsmus.com/insights/industries/manufacturing/data-center-boom-reshaping-industrial-ecosystem.html"
+  - "Archdesk: adding FAT after award +4-6 wk  https://archdesk.com/blog/guide-to-long-lead-data-center-equipment"
