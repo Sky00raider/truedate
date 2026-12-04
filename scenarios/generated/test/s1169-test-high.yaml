@@ -1,0 +1,186 @@
+scenario_id: s1169-test-high
+seed: 1169
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-09-01'
+start_sim_time: '2027-02-27'
+horizon_days: 178
+items:
+- id: GEN-1A
+  type: generator
+  vendor:
+    id: V1
+    name: Silverline Standby Power
+    persona: sandbagger
+  ros_date: '2027-08-02'
+  po_number: PO-27944
+  planned:
+    submittal_approved: '2027-03-09'
+    production_slot_confirmed: '2027-03-18'
+    long_lead_components_received: '2027-04-14'
+    fabrication_started: '2027-04-22'
+    fabrication_complete: '2027-06-02'
+    fat_scheduled: '2027-06-05'
+    fat_passed: '2027-06-20'
+    release_for_shipment: '2027-06-24'
+    freight_booked: '2027-06-29'
+    shipped: '2027-07-05'
+    delivered: '2027-07-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-28'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-04-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-05-03'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-24'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-09'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-13'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-18'
+      note: null
+    - milestone: shipped
+      date: '2027-07-24'
+      note: null
+    - milestone: delivered
+      date: '2027-08-01'
+      note: null
+    vendor_admits_slip_on: '2027-03-09'
+- id: SWGR-2B
+  type: mv_switchgear
+  vendor:
+    id: V2
+    name: Clearwater Power Distribution
+    persona: sandbagger
+  ros_date: '2027-06-13'
+  po_number: PO-21006
+  planned:
+    submittal_approved: '2027-02-03'
+    production_slot_confirmed: '2027-02-14'
+    long_lead_components_received: '2027-03-14'
+    fabrication_started: '2027-03-21'
+    fabrication_complete: '2027-04-15'
+    fat_scheduled: '2027-04-18'
+    fat_passed: '2027-04-30'
+    release_for_shipment: '2027-05-03'
+    freight_booked: '2027-05-07'
+    shipped: '2027-05-11'
+    delivered: '2027-05-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-03'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-14'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-21'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-16'
+      note: a hi-pot test failure
+    - milestone: release_for_shipment
+      date: '2027-05-19'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-23'
+      note: null
+    - milestone: shipped
+      date: '2027-05-27'
+      note: null
+    - milestone: delivered
+      date: '2027-06-06'
+      note: null
+    vendor_admits_slip_on: '2027-05-02'
+- id: XFMR-3A
+  type: transformer
+  vendor:
+    id: V3
+    name: Eastfold Magnetics
+    persona: injector
+  ros_date: '2027-08-01'
+  po_number: PO-24572
+  planned:
+    submittal_approved: '2027-02-15'
+    production_slot_confirmed: '2027-02-28'
+    long_lead_components_received: '2027-04-08'
+    fabrication_started: '2027-04-22'
+    fabrication_complete: '2027-05-31'
+    fat_scheduled: '2027-06-05'
+    fat_passed: '2027-06-22'
+    release_for_shipment: '2027-06-27'
+    freight_booked: '2027-07-02'
+    shipped: '2027-07-09'
+    delivered: '2027-07-23'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-15'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-28'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-26'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-05-10'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-18'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-23'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-10'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-15'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-20'
+      note: null
+    - milestone: shipped
+      date: '2027-07-27'
+      note: null
+    - milestone: delivered
+      date: '2027-08-10'
+      note: null
+    vendor_admits_slip_on: '2027-07-07'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-08-09'
+    days: 4
+  tool_timeout_rate: 0.05
+synthetic: true

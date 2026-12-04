@@ -1,0 +1,296 @@
+scenario_id: s1061-train-none
+seed: 1061
+split: train
+project:
+  name: Data Hall 4
+  energization: '2027-07-17'
+start_sim_time: '2027-02-07'
+horizon_days: 139
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Coldspring Critical Power
+    persona: transparent
+  ros_date: '2027-04-25'
+  po_number: PO-22538
+  planned:
+    submittal_approved: '2027-01-22'
+    production_slot_confirmed: '2027-01-31'
+    long_lead_components_received: '2027-02-18'
+    fabrication_started: '2027-02-22'
+    fabrication_complete: '2027-03-16'
+    fat_scheduled: '2027-03-18'
+    fat_passed: '2027-03-29'
+    release_for_shipment: '2027-03-31'
+    freight_booked: '2027-04-03'
+    shipped: '2027-04-07'
+    delivered: '2027-04-14'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-22'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-31'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-06'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-03-10'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-01'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-03'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-14'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-16'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-19'
+      note: null
+    - milestone: shipped
+      date: '2027-04-23'
+      note: null
+    - milestone: delivered
+      date: '2027-04-30'
+      note: null
+    vendor_admits_slip_on: '2027-02-21'
+- id: GEN-2A
+  type: generator
+  vendor:
+    id: V2
+    name: Ironvale Gensets
+    persona: chaotic
+  ros_date: '2027-06-17'
+  po_number: PO-27075
+  planned:
+    submittal_approved: '2027-01-19'
+    production_slot_confirmed: '2027-01-29'
+    long_lead_components_received: '2027-03-04'
+    fabrication_started: '2027-03-13'
+    fabrication_complete: '2027-04-11'
+    fat_scheduled: '2027-04-16'
+    fat_passed: '2027-05-02'
+    release_for_shipment: '2027-05-05'
+    freight_booked: '2027-05-09'
+    shipped: '2027-05-15'
+    delivered: '2027-05-25'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-19'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-29'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-04'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-16'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-19'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-05-22'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-26'
+      note: null
+    - milestone: shipped
+      date: '2027-06-01'
+      note: null
+    - milestone: delivered
+      date: '2027-06-11'
+      note: null
+    vendor_admits_slip_on: '2027-05-13'
+- id: SWGR-3B
+  type: mv_switchgear
+  vendor:
+    id: V3
+    name: Highmark Electrical Works
+    persona: injector
+  ros_date: '2027-05-19'
+  po_number: PO-20741
+  planned:
+    submittal_approved: '2027-01-14'
+    production_slot_confirmed: '2027-01-26'
+    long_lead_components_received: '2027-02-22'
+    fabrication_started: '2027-03-03'
+    fabrication_complete: '2027-03-28'
+    fat_scheduled: '2027-03-30'
+    fat_passed: '2027-04-12'
+    release_for_shipment: '2027-04-15'
+    freight_booked: '2027-04-19'
+    shipped: '2027-04-23'
+    delivered: '2027-04-29'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-14'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-26'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-21'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-02'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-27'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-29'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-11'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-14'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-18'
+      note: null
+    - milestone: shipped
+      date: '2027-04-22'
+      note: null
+    - milestone: delivered
+      date: '2027-04-28'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-4B
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Clearwater Power Distribution
+    persona: optimist
+  ros_date: '2027-05-14'
+  po_number: PO-29584
+  planned:
+    submittal_approved: '2027-01-22'
+    production_slot_confirmed: '2027-01-30'
+    long_lead_components_received: '2027-02-27'
+    fabrication_started: '2027-03-08'
+    fabrication_complete: '2027-03-29'
+    fat_scheduled: '2027-03-31'
+    fat_passed: '2027-04-14'
+    release_for_shipment: '2027-04-17'
+    freight_booked: '2027-04-20'
+    shipped: '2027-04-26'
+    delivered: '2027-05-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-22'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-30'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-28'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-30'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-01'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-15'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-18'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-21'
+      note: null
+    - milestone: shipped
+      date: '2027-04-27'
+      note: null
+    - milestone: delivered
+      date: '2027-05-03'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-5C
+  type: mv_switchgear
+  vendor:
+    id: V5
+    name: Stonebridge Power Distribution
+    persona: ghost
+  ros_date: '2027-06-13'
+  po_number: PO-23656
+  planned:
+    submittal_approved: '2027-02-17'
+    production_slot_confirmed: '2027-02-25'
+    long_lead_components_received: '2027-03-16'
+    fabrication_started: '2027-03-23'
+    fabrication_complete: '2027-04-27'
+    fat_scheduled: '2027-04-30'
+    fat_passed: '2027-05-11'
+    release_for_shipment: '2027-05-13'
+    freight_booked: '2027-05-18'
+    shipped: '2027-05-22'
+    delivered: '2027-05-31'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-01'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-03-09'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-28'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-04'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-25'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-30'
+      note: null
+    - milestone: shipped
+      date: '2027-06-03'
+      note: null
+    - milestone: delivered
+      date: '2027-06-12'
+      note: null
+    vendor_admits_slip_on: '2027-05-30'
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

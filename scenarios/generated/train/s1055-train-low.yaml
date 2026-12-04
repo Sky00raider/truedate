@@ -1,0 +1,184 @@
+scenario_id: s1055-train-low
+seed: 1055
+split: train
+project:
+  name: Data Hall 5
+  energization: '2027-07-30'
+start_sim_time: '2027-01-09'
+horizon_days: 210
+items:
+- id: XFMR-1B
+  type: transformer
+  vendor:
+    id: V1
+    name: Granite Bay Grid Equipment
+    persona: ghost
+  ros_date: '2027-06-30'
+  po_number: PO-24288
+  planned:
+    submittal_approved: '2026-12-22'
+    production_slot_confirmed: '2027-01-08'
+    long_lead_components_received: '2027-02-17'
+    fabrication_started: '2027-02-27'
+    fabrication_complete: '2027-04-24'
+    fat_scheduled: '2027-04-29'
+    fat_passed: '2027-05-16'
+    release_for_shipment: '2027-05-20'
+    freight_booked: '2027-05-26'
+    shipped: '2027-06-06'
+    delivered: '2027-06-15'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-22'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-08'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-28'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-07'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-02'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-07'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-24'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-04'
+      note: null
+    - milestone: shipped
+      date: '2027-07-15'
+      note: null
+    - milestone: delivered
+      date: '2027-07-24'
+      note: null
+    vendor_admits_slip_on: '2027-06-14'
+- id: UPS-2A
+  type: ups
+  vendor:
+    id: V2
+    name: Larkspur UPS Solutions
+    persona: optimist
+  ros_date: '2027-03-31'
+  po_number: PO-27143
+  planned:
+    submittal_approved: '2026-12-20'
+    production_slot_confirmed: '2026-12-27'
+    long_lead_components_received: '2027-01-11'
+    fabrication_started: '2027-01-17'
+    fabrication_complete: '2027-02-09'
+    fat_scheduled: '2027-02-12'
+    fat_passed: '2027-02-24'
+    release_for_shipment: '2027-02-26'
+    freight_booked: '2027-03-01'
+    shipped: '2027-03-05'
+    delivered: '2027-03-11'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-20'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2026-12-27'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-13'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-01-19'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-02-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-02-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-02-26'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-02-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-03'
+      note: null
+    - milestone: shipped
+      date: '2027-03-07'
+      note: null
+    - milestone: delivered
+      date: '2027-03-13'
+      note: null
+    vendor_admits_slip_on: null
+- id: UPS-3A
+  type: ups
+  vendor:
+    id: V3
+    name: Brightfield UPS Solutions
+    persona: sandbagger
+  ros_date: '2027-04-07'
+  po_number: PO-28800
+  planned:
+    submittal_approved: '2027-01-04'
+    production_slot_confirmed: '2027-01-15'
+    long_lead_components_received: '2027-02-01'
+    fabrication_started: '2027-02-07'
+    fabrication_complete: '2027-03-03'
+    fat_scheduled: '2027-03-06'
+    fat_passed: '2027-03-17'
+    release_for_shipment: '2027-03-20'
+    freight_booked: '2027-03-23'
+    shipped: '2027-03-27'
+    delivered: '2027-04-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-04'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-17'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-03'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-05'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-08'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-19'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-22'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-25'
+      note: null
+    - milestone: shipped
+      date: '2027-03-29'
+      note: null
+    - milestone: delivered
+      date: '2027-04-04'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

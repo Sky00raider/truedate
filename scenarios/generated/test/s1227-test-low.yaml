@@ -1,0 +1,184 @@
+scenario_id: s1227-test-low
+seed: 1227
+split: test
+project:
+  name: Data Hall 7
+  energization: '2027-08-09'
+start_sim_time: '2027-02-12'
+horizon_days: 162
+items:
+- id: GEN-1C
+  type: generator
+  vendor:
+    id: V1
+    name: Oakridge Standby Power
+    persona: optimist
+  ros_date: '2027-07-04'
+  po_number: PO-27442
+  planned:
+    submittal_approved: '2027-01-24'
+    production_slot_confirmed: '2027-02-05'
+    long_lead_components_received: '2027-03-14'
+    fabrication_started: '2027-03-21'
+    fabrication_complete: '2027-05-05'
+    fat_scheduled: '2027-05-09'
+    fat_passed: '2027-05-22'
+    release_for_shipment: '2027-05-26'
+    freight_booked: '2027-05-30'
+    shipped: '2027-06-06'
+    delivered: '2027-06-15'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-24'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-05'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-31'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-07'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-22'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-26'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-08'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-12'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-16'
+      note: null
+    - milestone: shipped
+      date: '2027-06-23'
+      note: null
+    - milestone: delivered
+      date: '2027-07-02'
+      note: null
+    vendor_admits_slip_on: '2027-06-01'
+- id: XFMR-2B
+  type: transformer
+  vendor:
+    id: V2
+    name: Granite Bay Transformers
+    persona: optimist
+  ros_date: '2027-07-10'
+  po_number: PO-23849
+  planned:
+    submittal_approved: '2027-01-22'
+    production_slot_confirmed: '2027-02-05'
+    long_lead_components_received: '2027-03-17'
+    fabrication_started: '2027-03-25'
+    fabrication_complete: '2027-05-03'
+    fat_scheduled: '2027-05-07'
+    fat_passed: '2027-05-24'
+    release_for_shipment: '2027-05-28'
+    freight_booked: '2027-06-03'
+    shipped: '2027-06-13'
+    delivered: '2027-06-24'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-22'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-05'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-17'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-25'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-03'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-07'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-09'
+      note: a hi-pot test failure
+    - milestone: release_for_shipment
+      date: '2027-06-13'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-19'
+      note: null
+    - milestone: shipped
+      date: '2027-06-29'
+      note: null
+    - milestone: delivered
+      date: '2027-07-10'
+      note: null
+    vendor_admits_slip_on: '2027-06-09'
+- id: SWGR-3B
+  type: mv_switchgear
+  vendor:
+    id: V3
+    name: Ironvale Switchgear Co.
+    persona: optimist
+  ros_date: '2027-05-23'
+  po_number: PO-29714
+  planned:
+    submittal_approved: '2027-01-30'
+    production_slot_confirmed: '2027-02-10'
+    long_lead_components_received: '2027-03-04'
+    fabrication_started: '2027-03-11'
+    fabrication_complete: '2027-04-04'
+    fat_scheduled: '2027-04-06'
+    fat_passed: '2027-04-19'
+    release_for_shipment: '2027-04-22'
+    freight_booked: '2027-04-26'
+    shipped: '2027-04-30'
+    delivered: '2027-05-09'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-30'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-10'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-04'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-04'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-06'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-01'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-05-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-08'
+      note: null
+    - milestone: shipped
+      date: '2027-05-12'
+      note: null
+    - milestone: delivered
+      date: '2027-05-21'
+      note: null
+    vendor_admits_slip_on: '2027-04-26'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

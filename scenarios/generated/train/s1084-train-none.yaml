@@ -1,0 +1,184 @@
+scenario_id: s1084-train-none
+seed: 1084
+split: train
+project:
+  name: Data Hall 2
+  energization: '2027-07-29'
+start_sim_time: '2027-02-14'
+horizon_days: 141
+items:
+- id: UPS-1B
+  type: ups
+  vendor:
+    id: V1
+    name: Eastfold Power Systems
+    persona: optimist
+  ros_date: '2027-05-03'
+  po_number: PO-29215
+  planned:
+    submittal_approved: '2027-01-20'
+    production_slot_confirmed: '2027-01-28'
+    long_lead_components_received: '2027-02-14'
+    fabrication_started: '2027-02-20'
+    fabrication_complete: '2027-03-11'
+    fat_scheduled: '2027-03-13'
+    fat_passed: '2027-03-23'
+    release_for_shipment: '2027-03-25'
+    freight_booked: '2027-03-28'
+    shipped: '2027-04-01'
+    delivered: '2027-04-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-20'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-28'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-14'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-22'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-13'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-15'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-25'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-27'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-30'
+      note: null
+    - milestone: shipped
+      date: '2027-04-03'
+      note: null
+    - milestone: delivered
+      date: '2027-04-10'
+      note: null
+    vendor_admits_slip_on: null
+- id: GEN-2C
+  type: generator
+  vendor:
+    id: V2
+    name: Highmark Generator Co.
+    persona: injector
+  ros_date: '2027-06-29'
+  po_number: PO-21222
+  planned:
+    submittal_approved: '2027-02-07'
+    production_slot_confirmed: '2027-02-17'
+    long_lead_components_received: '2027-03-16'
+    fabrication_started: '2027-03-24'
+    fabrication_complete: '2027-04-27'
+    fat_scheduled: '2027-05-01'
+    fat_passed: '2027-05-15'
+    release_for_shipment: '2027-05-19'
+    freight_booked: '2027-05-25'
+    shipped: '2027-05-31'
+    delivered: '2027-06-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-07'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-17'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-16'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-27'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-01'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-05-27'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-02'
+      note: null
+    - milestone: shipped
+      date: '2027-06-08'
+      note: null
+    - milestone: delivered
+      date: '2027-06-21'
+      note: null
+    vendor_admits_slip_on: '2027-06-05'
+- id: UPS-3C
+  type: ups
+  vendor:
+    id: V3
+    name: Westmere Critical Power
+    persona: sandbagger
+  ros_date: '2027-05-05'
+  po_number: PO-26194
+  planned:
+    submittal_approved: '2027-01-29'
+    production_slot_confirmed: '2027-02-04'
+    long_lead_components_received: '2027-03-01'
+    fabrication_started: '2027-03-06'
+    fabrication_complete: '2027-04-01'
+    fat_scheduled: '2027-04-04'
+    fat_passed: '2027-04-14'
+    release_for_shipment: '2027-04-18'
+    freight_booked: '2027-04-21'
+    shipped: '2027-04-26'
+    delivered: '2027-05-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-29'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-02'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-07'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-03'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-06'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-16'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-20'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-23'
+      note: null
+    - milestone: shipped
+      date: '2027-05-28'
+      note: null
+    - milestone: delivered
+      date: '2027-06-03'
+      note: null
+    vendor_admits_slip_on: '2027-03-02'
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

@@ -1,0 +1,352 @@
+scenario_id: s1229-test-low
+seed: 1229
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-07-18'
+start_sim_time: '2027-01-12'
+horizon_days: 186
+items:
+- id: XFMR-1C
+  type: transformer
+  vendor:
+    id: V1
+    name: Silverline Transformers
+    persona: transparent
+  ros_date: '2027-06-01'
+  po_number: PO-20145
+  planned:
+    submittal_approved: '2026-12-21'
+    production_slot_confirmed: '2027-01-03'
+    long_lead_components_received: '2027-02-06'
+    fabrication_started: '2027-02-14'
+    fabrication_complete: '2027-03-22'
+    fat_scheduled: '2027-03-27'
+    fat_passed: '2027-04-19'
+    release_for_shipment: '2027-04-24'
+    freight_booked: '2027-04-29'
+    shipped: '2027-05-07'
+    delivered: '2027-05-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-21'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-03'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-20'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-02-28'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-05'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-10'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-08'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-13'
+      note: null
+    - milestone: shipped
+      date: '2027-05-21'
+      note: null
+    - milestone: delivered
+      date: '2027-06-04'
+      note: null
+    vendor_admits_slip_on: '2027-02-07'
+- id: UPS-2B
+  type: ups
+  vendor:
+    id: V2
+    name: Redstone Critical Power
+    persona: transparent
+  ros_date: '2027-04-23'
+  po_number: PO-25678
+  planned:
+    submittal_approved: '2027-01-03'
+    production_slot_confirmed: '2027-01-12'
+    long_lead_components_received: '2027-02-07'
+    fabrication_started: '2027-02-13'
+    fabrication_complete: '2027-03-06'
+    fat_scheduled: '2027-03-08'
+    fat_passed: '2027-03-21'
+    release_for_shipment: '2027-03-24'
+    freight_booked: '2027-03-27'
+    shipped: '2027-03-31'
+    delivered: '2027-04-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-03'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-12'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-07'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-06'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-08'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-04'
+      note: a hi-pot test failure
+    - milestone: release_for_shipment
+      date: '2027-04-07'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-10'
+      note: null
+    - milestone: shipped
+      date: '2027-04-14'
+      note: null
+    - milestone: delivered
+      date: '2027-04-22'
+      note: null
+    vendor_admits_slip_on: '2027-03-24'
+- id: UPS-3B
+  type: ups
+  vendor:
+    id: V3
+    name: Clearwater Critical Power
+    persona: chaotic
+  ros_date: '2027-03-29'
+  po_number: PO-23692
+  planned:
+    submittal_approved: '2027-01-02'
+    production_slot_confirmed: '2027-01-09'
+    long_lead_components_received: '2027-01-27'
+    fabrication_started: '2027-02-02'
+    fabrication_complete: '2027-02-23'
+    fat_scheduled: '2027-02-26'
+    fat_passed: '2027-03-06'
+    release_for_shipment: '2027-03-10'
+    freight_booked: '2027-03-13'
+    shipped: '2027-03-16'
+    delivered: '2027-03-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-02'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-09'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-18'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-02-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-17'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-20'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-28'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-01'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-04'
+      note: null
+    - milestone: shipped
+      date: '2027-04-07'
+      note: null
+    - milestone: delivered
+      date: '2027-04-12'
+      note: null
+    vendor_admits_slip_on: '2027-02-05'
+- id: XFMR-4A
+  type: transformer
+  vendor:
+    id: V4
+    name: Ironvale Transformers
+    persona: sandbagger
+  ros_date: '2027-06-09'
+  po_number: PO-20276
+  planned:
+    submittal_approved: '2026-12-22'
+    production_slot_confirmed: '2027-01-02'
+    long_lead_components_received: '2027-02-09'
+    fabrication_started: '2027-02-22'
+    fabrication_complete: '2027-04-11'
+    fat_scheduled: '2027-04-16'
+    fat_passed: '2027-05-01'
+    release_for_shipment: '2027-05-06'
+    freight_booked: '2027-05-13'
+    shipped: '2027-05-19'
+    delivered: '2027-06-01'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-22'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-02'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-09'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-22'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-16'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-02'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-06-07'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-14'
+      note: null
+    - milestone: shipped
+      date: '2027-06-20'
+      note: null
+    - milestone: delivered
+      date: '2027-07-03'
+      note: null
+    vendor_admits_slip_on: '2027-05-01'
+- id: SWGR-5B
+  type: mv_switchgear
+  vendor:
+    id: V5
+    name: Westmere Switchgear Co.
+    persona: transparent
+  ros_date: '2027-04-29'
+  po_number: PO-23596
+  planned:
+    submittal_approved: '2027-01-07'
+    production_slot_confirmed: '2027-01-18'
+    long_lead_components_received: '2027-02-16'
+    fabrication_started: '2027-02-22'
+    fabrication_complete: '2027-03-22'
+    fat_scheduled: '2027-03-25'
+    fat_passed: '2027-04-04'
+    release_for_shipment: '2027-04-07'
+    freight_booked: '2027-04-11'
+    shipped: '2027-04-17'
+    delivered: '2027-04-25'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-07'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-18'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-16'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-22'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-22'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-25'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-28'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-05-01'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-05'
+      note: null
+    - milestone: shipped
+      date: '2027-05-11'
+      note: null
+    - milestone: delivered
+      date: '2027-05-19'
+      note: null
+    vendor_admits_slip_on: '2027-04-05'
+- id: XFMR-6A
+  type: transformer
+  vendor:
+    id: V6
+    name: Eastfold Transformers
+    persona: ghost
+  ros_date: '2027-06-18'
+  po_number: PO-24684
+  planned:
+    submittal_approved: '2026-12-23'
+    production_slot_confirmed: '2027-01-05'
+    long_lead_components_received: '2027-02-06'
+    fabrication_started: '2027-02-17'
+    fabrication_complete: '2027-04-07'
+    fat_scheduled: '2027-04-12'
+    fat_passed: '2027-05-01'
+    release_for_shipment: '2027-05-06'
+    freight_booked: '2027-05-11'
+    shipped: '2027-05-20'
+    delivered: '2027-05-31'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-23'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-05'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-03'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-03-14'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-02'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-07'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-26'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-31'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-05'
+      note: null
+    - milestone: shipped
+      date: '2027-06-14'
+      note: null
+    - milestone: delivered
+      date: '2027-06-25'
+      note: null
+    vendor_admits_slip_on: '2027-05-22'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

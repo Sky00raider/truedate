@@ -1,0 +1,240 @@
+scenario_id: s1203-test-low
+seed: 1203
+split: test
+project:
+  name: Data Hall 6
+  energization: '2027-10-15'
+start_sim_time: '2027-02-25'
+horizon_days: 266
+items:
+- id: XFMR-1A
+  type: transformer
+  vendor:
+    id: V1
+    name: Granite Bay Grid Equipment
+    persona: optimist
+  ros_date: '2027-09-15'
+  po_number: PO-23530
+  planned:
+    submittal_approved: '2027-03-12'
+    production_slot_confirmed: '2027-03-26'
+    long_lead_components_received: '2027-05-09'
+    fabrication_started: '2027-05-19'
+    fabrication_complete: '2027-07-12'
+    fat_scheduled: '2027-07-15'
+    fat_passed: '2027-08-06'
+    release_for_shipment: '2027-08-10'
+    freight_booked: '2027-08-16'
+    shipped: '2027-08-25'
+    delivered: '2027-09-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-05-11'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-05-25'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-07-08'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-07-18'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-09-10'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-09-13'
+      note: null
+    - milestone: fat_passed
+      date: '2027-10-05'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-10-09'
+      note: null
+    - milestone: freight_booked
+      date: '2027-10-15'
+      note: null
+    - milestone: shipped
+      date: '2027-10-24'
+      note: null
+    - milestone: delivered
+      date: '2027-11-04'
+      note: null
+    vendor_admits_slip_on: '2027-08-22'
+- id: GEN-2B
+  type: generator
+  vendor:
+    id: V2
+    name: Ironvale Standby Power
+    persona: ghost
+  ros_date: '2027-08-11'
+  po_number: PO-20777
+  planned:
+    submittal_approved: '2027-03-10'
+    production_slot_confirmed: '2027-03-19'
+    long_lead_components_received: '2027-04-19'
+    fabrication_started: '2027-04-26'
+    fabrication_complete: '2027-06-03'
+    fat_scheduled: '2027-06-06'
+    fat_passed: '2027-06-20'
+    release_for_shipment: '2027-06-25'
+    freight_booked: '2027-07-01'
+    shipped: '2027-07-09'
+    delivered: '2027-07-20'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-04-09'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-04-18'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-05-19'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-26'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-07-03'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-07-06'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-20'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-25'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-31'
+      note: null
+    - milestone: shipped
+      date: '2027-08-08'
+      note: null
+    - milestone: delivered
+      date: '2027-08-19'
+      note: null
+    vendor_admits_slip_on: '2027-07-13'
+- id: UPS-3A
+  type: ups
+  vendor:
+    id: V3
+    name: Copperhill Power Systems
+    persona: sandbagger
+  ros_date: '2027-05-11'
+  po_number: PO-27614
+  planned:
+    submittal_approved: '2027-02-09'
+    production_slot_confirmed: '2027-02-16'
+    long_lead_components_received: '2027-03-08'
+    fabrication_started: '2027-03-15'
+    fabrication_complete: '2027-04-05'
+    fat_scheduled: '2027-04-08'
+    fat_passed: '2027-04-20'
+    release_for_shipment: '2027-04-22'
+    freight_booked: '2027-04-25'
+    shipped: '2027-04-28'
+    delivered: '2027-05-05'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-09'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-16'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-02'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-04-09'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-30'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-03'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-15'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-17'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-20'
+      note: null
+    - milestone: shipped
+      date: '2027-05-23'
+      note: null
+    - milestone: delivered
+      date: '2027-05-30'
+      note: null
+    vendor_admits_slip_on: '2027-03-10'
+- id: SWGR-4C
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Redstone Electrical Works
+    persona: ghost
+  ros_date: '2027-05-21'
+  po_number: PO-22316
+  planned:
+    submittal_approved: '2027-01-31'
+    production_slot_confirmed: '2027-02-10'
+    long_lead_components_received: '2027-03-06'
+    fabrication_started: '2027-03-14'
+    fabrication_complete: '2027-04-10'
+    fat_scheduled: '2027-04-13'
+    fat_passed: '2027-04-24'
+    release_for_shipment: '2027-04-27'
+    freight_booked: '2027-05-01'
+    shipped: '2027-05-07'
+    delivered: '2027-05-16'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-31'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-10'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-04'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-04-12'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-09'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-26'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-30'
+      note: null
+    - milestone: shipped
+      date: '2027-06-05'
+      note: null
+    - milestone: delivered
+      date: '2027-06-14'
+      note: null
+    vendor_admits_slip_on: '2027-05-09'
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

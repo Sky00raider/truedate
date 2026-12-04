@@ -1,0 +1,186 @@
+scenario_id: s1009-train-high
+seed: 1009
+split: train
+project:
+  name: Data Hall 3
+  energization: '2027-08-04'
+start_sim_time: '2027-01-15'
+horizon_days: 175
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Copperhill UPS Solutions
+    persona: optimist
+  ros_date: '2027-04-30'
+  po_number: PO-27026
+  planned:
+    submittal_approved: '2027-01-23'
+    production_slot_confirmed: '2027-01-31'
+    long_lead_components_received: '2027-02-21'
+    fabrication_started: '2027-02-27'
+    fabrication_complete: '2027-03-28'
+    fat_scheduled: '2027-03-30'
+    fat_passed: '2027-04-08'
+    release_for_shipment: '2027-04-10'
+    freight_booked: '2027-04-13'
+    shipped: '2027-04-16'
+    delivered: '2027-04-23'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-23'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-03-03'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-24'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-30'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-30'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-09'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-11'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-14'
+      note: null
+    - milestone: shipped
+      date: '2027-05-17'
+      note: null
+    - milestone: delivered
+      date: '2027-05-24'
+      note: null
+    vendor_admits_slip_on: '2027-04-09'
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Bluepeak Magnetics
+    persona: transparent
+  ros_date: '2027-07-05'
+  po_number: PO-21083
+  planned:
+    submittal_approved: '2027-01-01'
+    production_slot_confirmed: '2027-01-18'
+    long_lead_components_received: '2027-02-24'
+    fabrication_started: '2027-03-08'
+    fabrication_complete: '2027-04-27'
+    fat_scheduled: '2027-05-01'
+    fat_passed: '2027-05-17'
+    release_for_shipment: '2027-05-22'
+    freight_booked: '2027-05-29'
+    shipped: '2027-06-08'
+    delivered: '2027-06-22'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-01'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-21'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-27'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-30'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-04'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-20'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-25'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-01'
+      note: null
+    - milestone: shipped
+      date: '2027-06-11'
+      note: null
+    - milestone: delivered
+      date: '2027-06-25'
+      note: null
+    vendor_admits_slip_on: null
+- id: UPS-3B
+  type: ups
+  vendor:
+    id: V3
+    name: Granite Bay Critical Power
+    persona: transparent
+  ros_date: '2027-03-29'
+  po_number: PO-27554
+  planned:
+    submittal_approved: '2026-12-28'
+    production_slot_confirmed: '2027-01-06'
+    long_lead_components_received: '2027-01-27'
+    fabrication_started: '2027-02-01'
+    fabrication_complete: '2027-02-15'
+    fat_scheduled: '2027-02-17'
+    fat_passed: '2027-02-26'
+    release_for_shipment: '2027-03-01'
+    freight_booked: '2027-03-04'
+    shipped: '2027-03-08'
+    delivered: '2027-03-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-27'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-01'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-02-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-02-17'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-26'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-03-29'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-01'
+      note: null
+    - milestone: shipped
+      date: '2027-04-05'
+      note: null
+    - milestone: delivered
+      date: '2027-04-10'
+      note: null
+    vendor_admits_slip_on: '2027-02-28'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-03-01'
+    days: 3
+  tool_timeout_rate: 0.05
+synthetic: true

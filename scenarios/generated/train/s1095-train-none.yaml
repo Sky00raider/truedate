@@ -1,0 +1,240 @@
+scenario_id: s1095-train-none
+seed: 1095
+split: train
+project:
+  name: Data Hall 8
+  energization: '2027-07-24'
+start_sim_time: '2027-01-17'
+horizon_days: 174
+items:
+- id: XFMR-1B
+  type: transformer
+  vendor:
+    id: V1
+    name: Silverline Grid Equipment
+    persona: ghost
+  ros_date: '2027-06-24'
+  po_number: PO-28021
+  planned:
+    submittal_approved: '2026-12-24'
+    production_slot_confirmed: '2027-01-12'
+    long_lead_components_received: '2027-02-13'
+    fabrication_started: '2027-02-23'
+    fabrication_complete: '2027-04-13'
+    fat_scheduled: '2027-04-18'
+    fat_passed: '2027-05-07'
+    release_for_shipment: '2027-05-11'
+    freight_booked: '2027-05-16'
+    shipped: '2027-05-24'
+    delivered: '2027-06-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-24'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-12'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-01'
+      note: copper bus delay
+    - milestone: fabrication_started
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-29'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-04'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-23'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-27'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-01'
+      note: null
+    - milestone: shipped
+      date: '2027-06-09'
+      note: null
+    - milestone: delivered
+      date: '2027-06-24'
+      note: null
+    vendor_admits_slip_on: '2027-05-29'
+- id: GEN-2C
+  type: generator
+  vendor:
+    id: V2
+    name: Copperhill Gensets
+    persona: injector
+  ros_date: '2027-05-19'
+  po_number: PO-26344
+  planned:
+    submittal_approved: '2026-12-24'
+    production_slot_confirmed: '2027-01-04'
+    long_lead_components_received: '2027-02-04'
+    fabrication_started: '2027-02-13'
+    fabrication_complete: '2027-03-21'
+    fat_scheduled: '2027-03-26'
+    fat_passed: '2027-04-07'
+    release_for_shipment: '2027-04-11'
+    freight_booked: '2027-04-17'
+    shipped: '2027-04-22'
+    delivered: '2027-04-30'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-24'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-04'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-07'
+      note: factory slot bumped
+    - milestone: fabrication_started
+      date: '2027-03-16'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-26'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-08'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-12'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-18'
+      note: null
+    - milestone: shipped
+      date: '2027-05-23'
+      note: null
+    - milestone: delivered
+      date: '2027-05-31'
+      note: null
+    vendor_admits_slip_on: '2027-04-21'
+- id: GEN-3A
+  type: generator
+  vendor:
+    id: V3
+    name: Brightfield Gensets
+    persona: sandbagger
+  ros_date: '2027-06-13'
+  po_number: PO-21971
+  planned:
+    submittal_approved: '2027-01-07'
+    production_slot_confirmed: '2027-01-20'
+    long_lead_components_received: '2027-03-01'
+    fabrication_started: '2027-03-11'
+    fabrication_complete: '2027-04-11'
+    fat_scheduled: '2027-04-14'
+    fat_passed: '2027-04-28'
+    release_for_shipment: '2027-05-01'
+    freight_booked: '2027-05-06'
+    shipped: '2027-05-13'
+    delivered: '2027-05-23'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-07'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-20'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-01'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-01'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-06-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-09'
+      note: null
+    - milestone: shipped
+      date: '2027-06-16'
+      note: null
+    - milestone: delivered
+      date: '2027-06-26'
+      note: null
+    vendor_admits_slip_on: '2027-04-28'
+- id: UPS-4B
+  type: ups
+  vendor:
+    id: V4
+    name: Highmark Critical Power
+    persona: ghost
+  ros_date: '2027-04-11'
+  po_number: PO-27259
+  planned:
+    submittal_approved: '2027-01-05'
+    production_slot_confirmed: '2027-01-14'
+    long_lead_components_received: '2027-02-07'
+    fabrication_started: '2027-02-13'
+    fabrication_complete: '2027-03-08'
+    fat_scheduled: '2027-03-10'
+    fat_passed: '2027-03-20'
+    release_for_shipment: '2027-03-23'
+    freight_booked: '2027-03-27'
+    shipped: '2027-03-31'
+    delivered: '2027-04-06'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-05'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-14'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-07'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-08'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-10'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-20'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-23'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-27'
+      note: null
+    - milestone: shipped
+      date: '2027-03-31'
+      note: null
+    - milestone: delivered
+      date: '2027-04-06'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

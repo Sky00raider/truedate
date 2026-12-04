@@ -1,0 +1,240 @@
+scenario_id: s1033-train-none
+seed: 1033
+split: train
+project:
+  name: Data Hall 8
+  energization: '2027-07-28'
+start_sim_time: '2027-02-14'
+horizon_days: 146
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Stonebridge Power Systems
+    persona: transparent
+  ros_date: '2027-05-09'
+  po_number: PO-25366
+  planned:
+    submittal_approved: '2027-01-28'
+    production_slot_confirmed: '2027-02-06'
+    long_lead_components_received: '2027-02-25'
+    fabrication_started: '2027-03-03'
+    fabrication_complete: '2027-03-26'
+    fat_scheduled: '2027-03-29'
+    fat_passed: '2027-04-09'
+    release_for_shipment: '2027-04-12'
+    freight_booked: '2027-04-16'
+    shipped: '2027-04-19'
+    delivered: '2027-04-25'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-25'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-03'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-26'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-29'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-27'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-04-30'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-04'
+      note: null
+    - milestone: shipped
+      date: '2027-05-07'
+      note: null
+    - milestone: delivered
+      date: '2027-05-13'
+      note: null
+    vendor_admits_slip_on: '2027-04-11'
+- id: UPS-2C
+  type: ups
+  vendor:
+    id: V2
+    name: Oakridge Critical Power
+    persona: ghost
+  ros_date: '2027-05-02'
+  po_number: PO-21506
+  planned:
+    submittal_approved: '2027-01-31'
+    production_slot_confirmed: '2027-02-06'
+    long_lead_components_received: '2027-02-27'
+    fabrication_started: '2027-03-04'
+    fabrication_complete: '2027-03-29'
+    fat_scheduled: '2027-03-31'
+    fat_passed: '2027-04-11'
+    release_for_shipment: '2027-04-13'
+    freight_booked: '2027-04-16'
+    shipped: '2027-04-21'
+    delivered: '2027-04-28'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-31'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-27'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-04'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-29'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-31'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-11'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-13'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-16'
+      note: null
+    - milestone: shipped
+      date: '2027-04-21'
+      note: null
+    - milestone: delivered
+      date: '2027-04-28'
+      note: null
+    vendor_admits_slip_on: null
+- id: GEN-3C
+  type: generator
+  vendor:
+    id: V3
+    name: Bluepeak Standby Power
+    persona: optimist
+  ros_date: '2027-06-28'
+  po_number: PO-23837
+  planned:
+    submittal_approved: '2027-01-31'
+    production_slot_confirmed: '2027-02-16'
+    long_lead_components_received: '2027-03-10'
+    fabrication_started: '2027-03-18'
+    fabrication_complete: '2027-04-26'
+    fat_scheduled: '2027-04-30'
+    fat_passed: '2027-05-14'
+    release_for_shipment: '2027-05-18'
+    freight_booked: '2027-05-23'
+    shipped: '2027-05-29'
+    delivered: '2027-06-07'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-31'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-16'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-29'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-06'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-15'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-19'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-02'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-06'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-11'
+      note: null
+    - milestone: shipped
+      date: '2027-06-17'
+      note: null
+    - milestone: delivered
+      date: '2027-06-26'
+      note: null
+    vendor_admits_slip_on: '2027-05-25'
+- id: UPS-4A
+  type: ups
+  vendor:
+    id: V4
+    name: Coldspring Power Systems
+    persona: transparent
+  ros_date: '2027-06-11'
+  po_number: PO-26157
+  planned:
+    submittal_approved: '2027-02-21'
+    production_slot_confirmed: '2027-03-01'
+    long_lead_components_received: '2027-03-27'
+    fabrication_started: '2027-04-01'
+    fabrication_complete: '2027-05-03'
+    fat_scheduled: '2027-05-05'
+    fat_passed: '2027-05-14'
+    release_for_shipment: '2027-05-17'
+    freight_booked: '2027-05-21'
+    shipped: '2027-05-25'
+    delivered: '2027-06-01'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-16'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-24'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-19'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-26'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-28'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-06'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-09'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-13'
+      note: null
+    - milestone: shipped
+      date: '2027-06-17'
+      note: null
+    - milestone: delivered
+      date: '2027-06-24'
+      note: null
+    vendor_admits_slip_on: '2027-02-22'
+faults:
+  smtp_error_rate: 0.0
+  crash_points: 0
+  duplicate_inbound_rate: 0.0
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true

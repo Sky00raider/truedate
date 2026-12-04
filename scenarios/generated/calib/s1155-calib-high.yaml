@@ -1,0 +1,298 @@
+scenario_id: s1155-calib-high
+seed: 1155
+split: calib
+project:
+  name: Data Hall 1
+  energization: '2027-07-30'
+start_sim_time: '2027-01-16'
+horizon_days: 184
+items:
+- id: UPS-1A
+  type: ups
+  vendor:
+    id: V1
+    name: Highmark Power Systems
+    persona: sandbagger
+  ros_date: '2027-04-14'
+  po_number: PO-24136
+  planned:
+    submittal_approved: '2027-01-03'
+    production_slot_confirmed: '2027-01-10'
+    long_lead_components_received: '2027-01-26'
+    fabrication_started: '2027-02-01'
+    fabrication_complete: '2027-03-03'
+    fat_scheduled: '2027-03-05'
+    fat_passed: '2027-03-15'
+    release_for_shipment: '2027-03-17'
+    freight_booked: '2027-03-21'
+    shipped: '2027-03-25'
+    delivered: '2027-04-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-03'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-10'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-26'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-01'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-03'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-05'
+      note: null
+    - milestone: fat_passed
+      date: '2027-03-15'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-03-17'
+      note: null
+    - milestone: freight_booked
+      date: '2027-03-21'
+      note: null
+    - milestone: shipped
+      date: '2027-03-25'
+      note: null
+    - milestone: delivered
+      date: '2027-04-02'
+      note: null
+    vendor_admits_slip_on: null
+- id: GEN-2B
+  type: generator
+  vendor:
+    id: V2
+    name: Silverline Gensets
+    persona: chaotic
+  ros_date: '2027-06-30'
+  po_number: PO-27316
+  planned:
+    submittal_approved: '2027-01-27'
+    production_slot_confirmed: '2027-02-05'
+    long_lead_components_received: '2027-03-12'
+    fabrication_started: '2027-03-22'
+    fabrication_complete: '2027-04-30'
+    fat_scheduled: '2027-05-04'
+    fat_passed: '2027-05-24'
+    release_for_shipment: '2027-05-29'
+    freight_booked: '2027-06-02'
+    shipped: '2027-06-09'
+    delivered: '2027-06-18'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-13'
+      note: a late submittal approval
+    - milestone: production_slot_confirmed
+      date: '2027-02-22'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-29'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-08'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-17'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-21'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-10'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-15'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-19'
+      note: null
+    - milestone: shipped
+      date: '2027-06-26'
+      note: null
+    - milestone: delivered
+      date: '2027-07-05'
+      note: null
+    vendor_admits_slip_on: '2027-02-19'
+- id: GEN-3B
+  type: generator
+  vendor:
+    id: V3
+    name: Bluepeak Gensets
+    persona: sandbagger
+  ros_date: '2027-05-27'
+  po_number: PO-21502
+  planned:
+    submittal_approved: '2026-12-29'
+    production_slot_confirmed: '2027-01-13'
+    long_lead_components_received: '2027-02-07'
+    fabrication_started: '2027-02-15'
+    fabrication_complete: '2027-03-21'
+    fat_scheduled: '2027-03-24'
+    fat_passed: '2027-04-07'
+    release_for_shipment: '2027-04-11'
+    freight_booked: '2027-04-17'
+    shipped: '2027-04-23'
+    delivered: '2027-05-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-29'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-13'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-07'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-15'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-24'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-11'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-17'
+      note: null
+    - milestone: shipped
+      date: '2027-04-23'
+      note: null
+    - milestone: delivered
+      date: '2027-05-02'
+      note: null
+    vendor_admits_slip_on: null
+- id: SWGR-4C
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Northwind Power Distribution
+    persona: chaotic
+  ros_date: '2027-05-05'
+  po_number: PO-29622
+  planned:
+    submittal_approved: '2027-01-06'
+    production_slot_confirmed: '2027-01-15'
+    long_lead_components_received: '2027-02-12'
+    fabrication_started: '2027-02-17'
+    fabrication_complete: '2027-03-22'
+    fat_scheduled: '2027-03-25'
+    fat_passed: '2027-04-05'
+    release_for_shipment: '2027-04-08'
+    freight_booked: '2027-04-12'
+    shipped: '2027-04-18'
+    delivered: '2027-04-26'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-06'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-15'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-14'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-19'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-24'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-27'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-07'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-10'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-14'
+      note: null
+    - milestone: shipped
+      date: '2027-04-20'
+      note: null
+    - milestone: delivered
+      date: '2027-04-28'
+      note: null
+    vendor_admits_slip_on: null
+- id: UPS-5B
+  type: ups
+  vendor:
+    id: V5
+    name: Westmere Power Systems
+    persona: transparent
+  ros_date: '2027-04-24'
+  po_number: PO-29477
+  planned:
+    submittal_approved: '2026-12-28'
+    production_slot_confirmed: '2027-01-07'
+    long_lead_components_received: '2027-01-28'
+    fabrication_started: '2027-02-03'
+    fabrication_complete: '2027-03-02'
+    fat_scheduled: '2027-03-04'
+    fat_passed: '2027-03-15'
+    release_for_shipment: '2027-03-18'
+    freight_booked: '2027-03-21'
+    shipped: '2027-03-26'
+    delivered: '2027-03-31'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2026-12-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-07'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-01-28'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-03'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-02'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-04'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-03'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-04-06'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-09'
+      note: null
+    - milestone: shipped
+      date: '2027-04-14'
+      note: null
+    - milestone: delivered
+      date: '2027-04-19'
+      note: null
+    vendor_admits_slip_on: '2027-03-16'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-02-04'
+    days: 3
+  tool_timeout_rate: 0.05
+synthetic: true

@@ -1,0 +1,186 @@
+scenario_id: s1117-train-high
+seed: 1117
+split: train
+project:
+  name: Data Hall 8
+  energization: '2027-08-22'
+start_sim_time: '2027-02-02'
+horizon_days: 187
+items:
+- id: GEN-1C
+  type: generator
+  vendor:
+    id: V1
+    name: Brightfield Standby Power
+    persona: chaotic
+  ros_date: '2027-05-30'
+  po_number: PO-21505
+  planned:
+    submittal_approved: '2027-01-08'
+    production_slot_confirmed: '2027-01-21'
+    long_lead_components_received: '2027-02-17'
+    fabrication_started: '2027-02-24'
+    fabrication_complete: '2027-03-28'
+    fat_scheduled: '2027-04-01'
+    fat_passed: '2027-04-19'
+    release_for_shipment: '2027-04-23'
+    freight_booked: '2027-04-27'
+    shipped: '2027-05-04'
+    delivered: '2027-05-12'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-21'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-17'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-24'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-01'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-03'
+      note: a failed factory acceptance test
+    - milestone: release_for_shipment
+      date: '2027-05-07'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-11'
+      note: null
+    - milestone: shipped
+      date: '2027-05-18'
+      note: null
+    - milestone: delivered
+      date: '2027-05-26'
+      note: null
+    vendor_admits_slip_on: '2027-05-14'
+- id: XFMR-2B
+  type: transformer
+  vendor:
+    id: V2
+    name: Westmere Grid Equipment
+    persona: optimist
+  ros_date: '2027-07-23'
+  po_number: PO-25224
+  planned:
+    submittal_approved: '2027-01-25'
+    production_slot_confirmed: '2027-02-05'
+    long_lead_components_received: '2027-03-19'
+    fabrication_started: '2027-03-29'
+    fabrication_complete: '2027-05-08'
+    fat_scheduled: '2027-05-13'
+    fat_passed: '2027-05-31'
+    release_for_shipment: '2027-06-06'
+    freight_booked: '2027-06-14'
+    shipped: '2027-06-21'
+    delivered: '2027-07-03'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-25'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-05'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-10'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-20'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-30'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-04'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-28'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-06'
+      note: null
+    - milestone: shipped
+      date: '2027-07-13'
+      note: null
+    - milestone: delivered
+      date: '2027-07-25'
+      note: null
+    vendor_admits_slip_on: '2027-06-22'
+- id: XFMR-3A
+  type: transformer
+  vendor:
+    id: V3
+    name: Granite Bay Magnetics
+    persona: chaotic
+  ros_date: '2027-06-11'
+  po_number: PO-28051
+  planned:
+    submittal_approved: '2027-01-10'
+    production_slot_confirmed: '2027-01-22'
+    long_lead_components_received: '2027-02-20'
+    fabrication_started: '2027-02-28'
+    fabrication_complete: '2027-04-18'
+    fat_scheduled: '2027-04-23'
+    fat_passed: '2027-05-09'
+    release_for_shipment: '2027-05-13'
+    freight_booked: '2027-05-18'
+    shipped: '2027-05-27'
+    delivered: '2027-06-07'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-10'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-22'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-20'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-28'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-18'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-23'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-01'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-06-05'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-10'
+      note: null
+    - milestone: shipped
+      date: '2027-06-19'
+      note: null
+    - milestone: delivered
+      date: '2027-06-30'
+      note: null
+    vendor_admits_slip_on: '2027-05-23'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-02-13'
+    days: 5
+  tool_timeout_rate: 0.05
+synthetic: true

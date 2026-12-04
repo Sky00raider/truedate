@@ -1,0 +1,298 @@
+scenario_id: s1189-test-high
+seed: 1189
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-08-28'
+start_sim_time: '2027-02-09'
+horizon_days: 187
+items:
+- id: UPS-1C
+  type: ups
+  vendor:
+    id: V1
+    name: Westmere Critical Power
+    persona: ghost
+  ros_date: '2027-05-03'
+  po_number: PO-27130
+  planned:
+    submittal_approved: '2027-01-28'
+    production_slot_confirmed: '2027-02-05'
+    long_lead_components_received: '2027-02-28'
+    fabrication_started: '2027-03-06'
+    fabrication_complete: '2027-03-29'
+    fat_scheduled: '2027-04-01'
+    fat_passed: '2027-04-09'
+    release_for_shipment: '2027-04-11'
+    freight_booked: '2027-04-14'
+    shipped: '2027-04-18'
+    delivered: '2027-04-24'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-28'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-05'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-23'
+      note: breaker shortage
+    - milestone: fabrication_started
+      date: '2027-03-29'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-24'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-02'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-04'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-07'
+      note: null
+    - milestone: shipped
+      date: '2027-05-11'
+      note: null
+    - milestone: delivered
+      date: '2027-05-17'
+      note: null
+    vendor_admits_slip_on: '2027-04-20'
+- id: XFMR-2C
+  type: transformer
+  vendor:
+    id: V2
+    name: Eastfold Magnetics
+    persona: optimist
+  ros_date: '2027-07-29'
+  po_number: PO-20199
+  planned:
+    submittal_approved: '2027-02-17'
+    production_slot_confirmed: '2027-03-02'
+    long_lead_components_received: '2027-04-09'
+    fabrication_started: '2027-04-20'
+    fabrication_complete: '2027-05-30'
+    fat_scheduled: '2027-06-03'
+    fat_passed: '2027-06-22'
+    release_for_shipment: '2027-06-26'
+    freight_booked: '2027-07-03'
+    shipped: '2027-07-10'
+    delivered: '2027-07-21'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-28'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-13'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-20'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-05-01'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-10'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-03'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-07'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-14'
+      note: null
+    - milestone: shipped
+      date: '2027-07-21'
+      note: null
+    - milestone: delivered
+      date: '2027-08-01'
+      note: null
+    vendor_admits_slip_on: '2027-07-06'
+- id: UPS-3C
+  type: ups
+  vendor:
+    id: V3
+    name: Coldspring Power Systems
+    persona: transparent
+  ros_date: '2027-06-11'
+  po_number: PO-22884
+  planned:
+    submittal_approved: '2027-02-19'
+    production_slot_confirmed: '2027-02-27'
+    long_lead_components_received: '2027-03-18'
+    fabrication_started: '2027-03-25'
+    fabrication_complete: '2027-04-27'
+    fat_scheduled: '2027-04-30'
+    fat_passed: '2027-05-09'
+    release_for_shipment: '2027-05-12'
+    freight_booked: '2027-05-15'
+    shipped: '2027-05-20'
+    delivered: '2027-05-26'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-03-19'
+      note: a design change on the submittal
+    - milestone: production_slot_confirmed
+      date: '2027-03-27'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-15'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-22'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-25'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-28'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-06'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-09'
+      note: null
+    - milestone: freight_booked
+      date: '2027-06-12'
+      note: null
+    - milestone: shipped
+      date: '2027-06-17'
+      note: null
+    - milestone: delivered
+      date: '2027-06-23'
+      note: null
+    vendor_admits_slip_on: '2027-02-21'
+- id: SWGR-4B
+  type: mv_switchgear
+  vendor:
+    id: V4
+    name: Copperhill Power Distribution
+    persona: ghost
+  ros_date: '2027-05-13'
+  po_number: PO-22951
+  planned:
+    submittal_approved: '2027-01-21'
+    production_slot_confirmed: '2027-01-29'
+    long_lead_components_received: '2027-02-22'
+    fabrication_started: '2027-02-28'
+    fabrication_complete: '2027-03-28'
+    fat_scheduled: '2027-03-31'
+    fat_passed: '2027-04-12'
+    release_for_shipment: '2027-04-15'
+    freight_booked: '2027-04-19'
+    shipped: '2027-04-24'
+    delivered: '2027-05-01'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-21'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-01-29'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-02-22'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-02-28'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-03-28'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-03-31'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-27'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-04-30'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-04'
+      note: null
+    - milestone: shipped
+      date: '2027-05-09'
+      note: null
+    - milestone: delivered
+      date: '2027-05-16'
+      note: null
+    vendor_admits_slip_on: '2027-04-28'
+- id: XFMR-5A
+  type: transformer
+  vendor:
+    id: V5
+    name: Brightfield Grid Equipment
+    persona: transparent
+  ros_date: '2027-07-17'
+  po_number: PO-20335
+  planned:
+    submittal_approved: '2027-01-30'
+    production_slot_confirmed: '2027-02-16'
+    long_lead_components_received: '2027-03-20'
+    fabrication_started: '2027-03-31'
+    fabrication_complete: '2027-05-09'
+    fat_scheduled: '2027-05-13'
+    fat_passed: '2027-05-29'
+    release_for_shipment: '2027-06-03'
+    freight_booked: '2027-06-09'
+    shipped: '2027-06-16'
+    delivered: '2027-06-27'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-30'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-16'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-15'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-26'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-04'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-06-08'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-24'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-06-29'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-05'
+      note: null
+    - milestone: shipped
+      date: '2027-07-12'
+      note: null
+    - milestone: delivered
+      date: '2027-07-23'
+      note: null
+    vendor_admits_slip_on: '2027-03-23'
+faults:
+  smtp_error_rate: 0.15
+  crash_points: 5
+  duplicate_inbound_rate: 0.08
+  clock_jumps:
+  - at: '2027-03-26'
+    days: 4
+  tool_timeout_rate: 0.05
+synthetic: true

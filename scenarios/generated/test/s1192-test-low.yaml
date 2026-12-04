@@ -1,0 +1,296 @@
+scenario_id: s1192-test-low
+seed: 1192
+split: test
+project:
+  name: Data Hall 1
+  energization: '2027-09-10'
+start_sim_time: '2027-02-20'
+horizon_days: 194
+items:
+- id: UPS-1C
+  type: ups
+  vendor:
+    id: V1
+    name: Coldspring Critical Power
+    persona: sandbagger
+  ros_date: '2027-05-16'
+  po_number: PO-22875
+  planned:
+    submittal_approved: '2027-02-08'
+    production_slot_confirmed: '2027-02-18'
+    long_lead_components_received: '2027-03-12'
+    fabrication_started: '2027-03-17'
+    fabrication_complete: '2027-04-10'
+    fat_scheduled: '2027-04-12'
+    fat_passed: '2027-04-27'
+    release_for_shipment: '2027-04-29'
+    freight_booked: '2027-05-03'
+    shipped: '2027-05-07'
+    delivered: '2027-05-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-18'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-15'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-20'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-13'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-15'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-30'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-02'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-06'
+      note: null
+    - milestone: shipped
+      date: '2027-05-10'
+      note: null
+    - milestone: delivered
+      date: '2027-05-16'
+      note: null
+    vendor_admits_slip_on: null
+- id: XFMR-2A
+  type: transformer
+  vendor:
+    id: V2
+    name: Clearwater Magnetics
+    persona: optimist
+  ros_date: '2027-08-11'
+  po_number: PO-27288
+  planned:
+    submittal_approved: '2027-02-08'
+    production_slot_confirmed: '2027-02-22'
+    long_lead_components_received: '2027-03-25'
+    fabrication_started: '2027-04-06'
+    fabrication_complete: '2027-06-14'
+    fat_scheduled: '2027-06-20'
+    fat_passed: '2027-07-05'
+    release_for_shipment: '2027-07-10'
+    freight_booked: '2027-07-16'
+    shipped: '2027-07-23'
+    delivered: '2027-08-06'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-22'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-07'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-19'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-06-27'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-07-03'
+      note: null
+    - milestone: fat_passed
+      date: '2027-07-18'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-07-23'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-29'
+      note: null
+    - milestone: shipped
+      date: '2027-08-05'
+      note: null
+    - milestone: delivered
+      date: '2027-08-19'
+      note: null
+    vendor_admits_slip_on: '2027-07-25'
+- id: UPS-3A
+  type: ups
+  vendor:
+    id: V3
+    name: Silverline UPS Solutions
+    persona: transparent
+  ros_date: '2027-05-27'
+  po_number: PO-27303
+  planned:
+    submittal_approved: '2027-01-30'
+    production_slot_confirmed: '2027-02-06'
+    long_lead_components_received: '2027-03-01'
+    fabrication_started: '2027-03-07'
+    fabrication_complete: '2027-04-02'
+    fat_scheduled: '2027-04-05'
+    fat_passed: '2027-04-13'
+    release_for_shipment: '2027-04-15'
+    freight_booked: '2027-04-19'
+    shipped: '2027-04-23'
+    delivered: '2027-05-02'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-30'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-06'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-04-09'
+      note: relay sub-supplier backlog
+    - milestone: fabrication_started
+      date: '2027-04-15'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-11'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-14'
+      note: null
+    - milestone: fat_passed
+      date: '2027-05-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-05-24'
+      note: null
+    - milestone: freight_booked
+      date: '2027-05-28'
+      note: null
+    - milestone: shipped
+      date: '2027-06-01'
+      note: null
+    - milestone: delivered
+      date: '2027-06-10'
+      note: null
+    vendor_admits_slip_on: '2027-03-02'
+- id: XFMR-4A
+  type: transformer
+  vendor:
+    id: V4
+    name: Ironvale Magnetics
+    persona: ghost
+  ros_date: '2027-08-06'
+  po_number: PO-29735
+  planned:
+    submittal_approved: '2027-01-27'
+    production_slot_confirmed: '2027-02-10'
+    long_lead_components_received: '2027-03-31'
+    fabrication_started: '2027-04-11'
+    fabrication_complete: '2027-05-21'
+    fat_scheduled: '2027-05-25'
+    fat_passed: '2027-06-14'
+    release_for_shipment: '2027-06-18'
+    freight_booked: '2027-06-24'
+    shipped: '2027-07-01'
+    delivered: '2027-07-13'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-01-27'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-10'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-31'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-04-11'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-05-21'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-05-25'
+      note: null
+    - milestone: fat_passed
+      date: '2027-06-27'
+      note: a wiring nonconformance found at FAT
+    - milestone: release_for_shipment
+      date: '2027-07-01'
+      note: null
+    - milestone: freight_booked
+      date: '2027-07-07'
+      note: null
+    - milestone: shipped
+      date: '2027-07-14'
+      note: null
+    - milestone: delivered
+      date: '2027-07-26'
+      note: null
+    vendor_admits_slip_on: '2027-07-11'
+- id: UPS-5B
+  type: ups
+  vendor:
+    id: V5
+    name: Oakridge UPS Solutions
+    persona: optimist
+  ros_date: '2027-05-24'
+  po_number: PO-26670
+  planned:
+    submittal_approved: '2027-02-08'
+    production_slot_confirmed: '2027-02-16'
+    long_lead_components_received: '2027-03-05'
+    fabrication_started: '2027-03-11'
+    fabrication_complete: '2027-04-08'
+    fat_scheduled: '2027-04-10'
+    fat_passed: '2027-04-20'
+    release_for_shipment: '2027-04-22'
+    freight_booked: '2027-04-25'
+    shipped: '2027-04-30'
+    delivered: '2027-05-08'
+  truth:
+    events:
+    - milestone: submittal_approved
+      date: '2027-02-08'
+      note: null
+    - milestone: production_slot_confirmed
+      date: '2027-02-16'
+      note: null
+    - milestone: long_lead_components_received
+      date: '2027-03-07'
+      note: null
+    - milestone: fabrication_started
+      date: '2027-03-13'
+      note: null
+    - milestone: fabrication_complete
+      date: '2027-04-10'
+      note: null
+    - milestone: fat_scheduled
+      date: '2027-04-12'
+      note: null
+    - milestone: fat_passed
+      date: '2027-04-22'
+      note: null
+    - milestone: release_for_shipment
+      date: '2027-04-24'
+      note: null
+    - milestone: freight_booked
+      date: '2027-04-27'
+      note: null
+    - milestone: shipped
+      date: '2027-05-02'
+      note: null
+    - milestone: delivered
+      date: '2027-05-10'
+      note: null
+    vendor_admits_slip_on: null
+faults:
+  smtp_error_rate: 0.05
+  crash_points: 2
+  duplicate_inbound_rate: 0.03
+  clock_jumps: []
+  tool_timeout_rate: 0.0
+synthetic: true
