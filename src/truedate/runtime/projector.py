@@ -243,10 +243,12 @@ class Projector:
         status = ApprovalStatus.EXPIRED if p.get("status") == "expired" else ApprovalStatus.INVALIDATED
         self.rm.approvals[ap.id] = ap.model_copy(update={"status": status})
         meta = self.rm.approval_meta.setdefault(ap.id, {})
-        meta.update(invalidated_at=e.sim_time.isoformat(), diff=p.get("diff"), new_hash=p.get("new_hash"))
+        meta.update(invalidated_at=e.sim_time.isoformat(), diff=p.get("diff"), new_hash=p.get("new_hash"),
+                    why=p.get("why"))
         a = self.rm.actions.get(ap.action_id)
         if a is not None and a.status in (ActionStatus.PENDING, ActionStatus.AWAITING_APPROVAL):
-            self._set(ap.action_id, status=ActionStatus.AWAITING_APPROVAL)
+            self._set(ap.action_id, status=ActionStatus.CANCELLED if p.get("cancel_action")
+                      else ActionStatus.AWAITING_APPROVAL)
 
 
 def project(events: Iterable[Event]) -> ReadModel:

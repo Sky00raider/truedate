@@ -6,14 +6,18 @@ An approval is bound to `state_hash = sha256(p50, p_miss_ros, ledger_version, pa
 (see contracts.keys.state_hash) plus a human-readable `snapshot` of those facts.
 Before an irreversible action executes, the caller passes the CURRENT hash + snapshot:
 - expired           -> ApprovalInvalidated(status=expired) and a fresh request
-- hash changed      -> ApprovalInvalidated(status=invalidated, diff) and a fresh request
+- MATERIAL change   -> ApprovalInvalidated(status=invalidated, diff) and a fresh request
                        carrying the diff ("p50: 2027-04-24 -> 2027-05-02")
-- still the same    -> True, the action may execute
+- no material change-> True, the action may execute (P50 and the vendor's own date moved
+                       < 7 days, P(miss) moved < 0.15, no new proof / admitted slip / security flag). Day-to-day forecast
+                       noise must not void a human's decision.
+- no longer wanted  -> (item delivered, or risk fell well below the trigger) the approval is
+                       withdrawn and the action CANCELLED instead of re-requested
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
-from typing import Any, Optional
+from datetime import date, datetime, timedelta
+from typing import Any, Callable, Optional
 
 from truedate.contracts import Approval, ApprovalStatus, Event, EventType
 from truedate.contracts.keys import _h
@@ -21,7 +25,36 @@ from truedate.contracts.keys import _h
 from .event_store import EventStore
 from .projector import ReadModel
 
-DEFAULT_TTL_DAYS = 3
+DEFAULT_TTL_DAYS = 7  # a pending approval is re-confirmed weekly while still needed
+P50_TOLERANCE_DAYS = 7
+RISK_TOLERANCE = 0.15  # P(miss ROS) must move this much (bands flip on noise at their edges)
+
+
+def material_change(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
+    """Why the facts behind an approval changed enough to ask the human again ([] = not materially)."""
+    if not old or not new:
+        return ["no snapshot to compare"]
+    why = []
+    try:
+        shift = abs((date.fromisoformat(str(new["p50"])) - date.fromisoformat(str(old["p50"]))).days)
+        if shift >= P50_TOLERANCE_DAYS:
+            why.append(f"P50 moved {shift} days ({old['p50']} -> {new['p50']})")
+    except (KeyError, ValueError):
+        why.append("P50 missing")
+    oc, nc = old.get("vendor_claim"), new.get("vendor_claim")
+    if oc != nc and (oc is None or nc is None
+                     or abs((date.fromisoformat(str(nc)) - date.fromisoformat(str(oc))).days) >= P50_TOLERANCE_DAYS):
+        why.append(f"vendor's date changed ({oc} -> {nc})")
+    po, pn = old.get("p_miss_ros"), new.get("p_miss_ros")
+    if (po is None) != (pn is None) or (po is not None and abs(pn - po) >= RISK_TOLERANCE):
+        why.append(f"risk changed ({po} -> {pn})")
+    key = "evidence_version" if ("evidence_version" in old and "evidence_version" in new) else "ledger_version"
+    if old.get(key) != new.get(key):
+        why.append(f"new evidence ({key} {old.get(key)} -> {new.get(key)})")
+    return why
+
+
+StillWanted = Callable[[str], bool]  # action_id -> should this action still happen?
 
 
 class ApprovalError(Exception):
@@ -83,13 +116,17 @@ class Approvals:
         return self.rm.approvals[approval_id]
 
     def _invalidate(self, ap: Approval, now: datetime, status: str, new_hash: Optional[str],
-                    diff: Optional[dict], rerequest_snapshot: Optional[dict] = None) -> Optional[Approval]:
+                    diff: Optional[dict], rerequest_snapshot: Optional[dict] = None,
+                    cancel_action: bool = False, why: Optional[str] = None) -> Optional[Approval]:
         """Invalidate `ap`; with `rerequest_snapshot`, request a fresh approval in the SAME transaction,
-        so a crash can never leave the action waiting with no pending approval."""
+        so a crash can never leave the action waiting with no pending approval. With `cancel_action`
+        the action is cancelled instead (nothing left waiting, nothing re-requested)."""
         stream = self._stream(ap.action_id)
         inv = Event(stream=stream, type=EventType.APPROVAL_INVALIDATED, sim_time=now,
                     payload={"approval_id": ap.id, "status": status, "old_hash": ap.state_hash,
-                             "new_hash": new_hash, "diff": diff})
+                             "new_hash": new_hash, "diff": diff, "cancel_action": cancel_action, "why": why})
+        if cancel_action:
+            rerequest_snapshot = None
         fresh = None
         with self.store.transaction() as tx:
             tx.append(inv)
@@ -102,29 +139,49 @@ class Approvals:
         return fresh
 
     def validate_before_execute(self, approval_id: str, current_state_hash: str, now: datetime,
-                                current_snapshot: Optional[dict] = None) -> bool:
-        """True only if the approval is APPROVED, unexpired and the facts are unchanged.
-        Otherwise invalidates it and requests a fresh approval (with the diff) atomically."""
+                                current_snapshot: Optional[dict] = None,
+                                still_wanted: Optional[StillWanted] = None) -> bool:
+        """True only if the approval is APPROVED, unexpired and the facts have not MATERIALLY changed.
+        Otherwise invalidates it and, if the action is still wanted, requests a fresh approval
+        (with the diff) atomically; if not, cancels the action."""
         ap = self.rm.approvals.get(approval_id)
         if ap is None or ap.status != ApprovalStatus.APPROVED:
             return False
-        if ap.state_hash == current_state_hash and now <= ap.expires_at:
-            return True
+        wanted = still_wanted(ap.action_id) if still_wanted else True
         old_snap = self.rm.approval_meta.get(approval_id, {}).get("snapshot", {})
-        changed = ap.state_hash != current_state_hash
         snap = current_snapshot if current_snapshot is not None else old_snap
+        if now <= ap.expires_at and wanted:
+            if ap.state_hash == current_state_hash or not material_change(old_snap, snap):
+                return True
+        why = material_change(old_snap, snap)
+        changed = ap.state_hash != current_state_hash and bool(why)
         self._invalidate(ap, now, status="invalidated" if changed else "expired", new_hash=current_state_hash,
-                         diff=diff_snapshots(old_snap, snap) if changed else None, rerequest_snapshot=snap)
+                         diff=diff_snapshots(old_snap, snap) if changed else None, rerequest_snapshot=snap,
+                         cancel_action=not wanted, why="; ".join(why) if changed else
+                         ("no longer needed" if not wanted else "expired"))
         return False
 
-    def expire_stale(self, now: datetime) -> list[str]:
-        """Pending approvals past their deadline expire (never auto-approved) and are re-requested."""
+    def expire_stale(self, now: datetime, still_wanted: Optional[StillWanted] = None) -> list[str]:
+        """Pending approvals past their deadline expire (never auto-approved). Re-requested only if
+        the action is still wanted; otherwise the action is cancelled."""
         out = []
         for ap in self.rm.pending_approvals():
             if now > ap.expires_at:
                 snap = self.rm.approval_meta.get(ap.id, {}).get("snapshot", {})
+                wanted = still_wanted(ap.action_id) if still_wanted else True
                 self._invalidate(ap, now, status="expired", new_hash=ap.state_hash, diff=None,
-                                 rerequest_snapshot=snap)
+                                 rerequest_snapshot=snap, cancel_action=not wanted,
+                                 why="expired" if wanted else "expired, no longer needed")
+                out.append(ap.id)
+        return out
+
+    def withdraw_unwanted(self, now: datetime, still_wanted: StillWanted) -> list[str]:
+        """Withdraw pending approvals whose action is no longer needed (e.g. the item was delivered)."""
+        out = []
+        for ap in self.rm.pending_approvals():
+            if not still_wanted(ap.action_id):
+                self._invalidate(ap, now, status="invalidated", new_hash=ap.state_hash, diff=None,
+                                 cancel_action=True, why="no longer needed")
                 out.append(ap.id)
         return out
 

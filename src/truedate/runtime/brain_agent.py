@@ -30,7 +30,7 @@ from truedate.brain.comms import draft
 from truedate.brain.extractor import Extraction, RuleExtractor
 from truedate.brain.forecaster import forecast
 from truedate.brain.planner import fill_chain
-from truedate.brain.policy import decide
+from truedate.brain.policy import ESCALATE_AT, NOTIFY_OWNER_AT, decide
 from truedate.brain.state import ItemState, PendingAsk, VendorTrack, new_item_state
 from truedate.contracts import (
     IRREVERSIBLE_ACTIONS,
@@ -78,6 +78,7 @@ class BrainFold:
         self.seq = 0
         self.extracted: set[str] = set()                       # message ids already in the ledger
         self.versions: dict[str, int] = {iid: 0 for iid in self.items}
+        self.evidence_versions: dict[str, int] = {iid: 0 for iid in self.items}  # material evidence only
         self.last_ledger_events: dict[str, list[dict]] = {}
         self._actions: dict[str, dict] = {}                    # action_id -> what _after_send needs
         self.content_seen: dict[str, str] = {}                 # content fingerprint -> first message id
@@ -101,6 +102,9 @@ class BrainFold:
             ex = Extraction.model_validate(p["extraction"])
             evs = ledger.apply(st, self.tracks[st.vendor_email], ex, date.fromisoformat(p["day"]))
             self.versions[st.item_id] += 1
+            if any(x["kind"] in ("proven", "vendor_admitted_slip", "security_flag")
+                   or (x["kind"] == "doc_check" and x.get("verdict") != "verified") for x in evs):
+                self.evidence_versions[st.item_id] += 1
             self.last_ledger_events[st.item_id] = evs
         elif e.type == EventType.ACTION_PROPOSED:
             a = p["action"]
@@ -136,7 +140,8 @@ class BrainFold:
         """Comparable dump (replay check)."""
         return {"items": {k: v.model_dump(mode="json") for k, v in sorted(self.items.items())},
                 "tracks": {k: v.model_dump(mode="json") for k, v in sorted(self.tracks.items())},
-                "versions": dict(sorted(self.versions.items()))}
+                "versions": dict(sorted(self.versions.items())),
+                "evidence_versions": dict(sorted(self.evidence_versions.items()))}
 
     def ledger_view(self, item_id: str) -> dict:
         st = self.items[item_id]
@@ -185,6 +190,33 @@ class BrainRuntimeAgent(RuntimeProbeAgent):
     def _ledger_version(self, rt: Runtime, item_id: str) -> int:
         return self.brain(rt, self.clock.now()).versions.get(item_id, 0)
 
+    def _snapshot(self, rt: Runtime, item_id: str, fc: Forecast) -> dict:
+        snap = super()._snapshot(rt, item_id, fc)
+        fold = self.brain(rt, self.clock.now())
+        snap["evidence_version"] = fold.evidence_versions.get(item_id, 0)
+        claim = fold.items[item_id].latest_delivery_claim() if item_id in fold.items else None
+        snap["vendor_claim"] = claim.date.isoformat() if claim else None
+        return snap
+
+    def _still_wanted(self, rt: Runtime, fold: BrainFold, now: datetime):
+        """An irreversible action stays wanted while its item is undelivered and still clearly at risk
+        (0.1 below the trigger, so small forecast wiggles don't flip it)."""
+        triggers = {ActionKind.ESCALATE_TO_VENDOR_MANAGEMENT.value: ESCALATE_AT,
+                    ActionKind.NOTIFY_OWNER_OF_DELAY.value: NOTIFY_OWNER_AT}
+        today = now.date()
+
+        def fn(action_id: str) -> bool:
+            a = rt.rm.actions.get(action_id)
+            st = fold.items.get(a.item_id) if a else None
+            if a is None or st is None:
+                return True
+            if st.delivered_on:
+                return False
+            rec = rt.rm.forecasts.get(a.item_id)
+            p = rec["p_miss_ros"] if rec else brain_forecast(st, fold.tracks[st.vendor_email], today).p_miss_ros
+            return p >= triggers.get(a.kind.value, 0.0) - 0.1
+        return fn
+
     def forecast_now(self, item_id: str, today: date) -> Forecast:
         rt = self._ensure_runtime_quiet(datetime.combine(today, datetime.min.time()))
         fold = self.brain(rt, datetime.combine(today, datetime.min.time()))
@@ -209,8 +241,10 @@ class BrainRuntimeAgent(RuntimeProbeAgent):
                 for ap in rt.approvals.pending():
                     if now - ap.requested_at >= timedelta(days=1) and now <= ap.expires_at:
                         rt.approvals.decide(ap.id, "approved", now, decided_by="sim-human")
-            rt.approvals.expire_stale(now)
-            rt.outbox.dispatch_pending(now, self._state_fn(rt))
+            wanted = self._still_wanted(rt, fold, now)
+            rt.approvals.withdraw_unwanted(now, wanted)
+            rt.approvals.expire_stale(now, still_wanted=wanted)
+            rt.outbox.dispatch_pending(now, self._state_fn(rt), still_wanted=wanted)
         finally:
             self._armed = False
 
