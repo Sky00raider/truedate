@@ -9,15 +9,15 @@ Owner: Subhash | PRD: 13, 14
   A "kill" drops every in-memory structure and recovers from SQLite, exactly like a restart
   (`docker compose kill api && docker compose up api` does the same for real).
 
-Brain: until Rohan's brain lands, the engine is the runtime probe agent (naive forecasts,
-labelled `model_version=naive-probe`). Swap `_make_engine` when `truedate` is registered.
+Brain: the engine is `truedate_live` (runtime/brain_agent.py): the TrueDate brain (planner,
+extractor, claim-vs-proof ledger, slip forecaster, VoI, policy) on the event-sourced runtime.
+EXTRACTOR=rule (default, $0) or EXTRACTOR=llm (Claude Haiku reads vendor mail; needs ANTHROPIC_API_KEY).
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import os
-import re
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -30,14 +30,12 @@ from truedate.contracts import (
 from truedate.contracts.scenario import Scenario
 from truedate.eval.agent_protocol import AgentKilled
 from truedate.runtime.invariants import check_all
-from truedate.runtime.probe_agent import RuntimeProbeAgent
+from truedate.runtime.brain_agent import BrainRuntimeAgent
 from truedate.runtime.recovery import Runtime
 from truedate.sim.mailbox import Attachment, InMemoryMailbox
 from truedate.sim.vendors import vendor_email
 
 EXTERNAL_CLOCK_FRESH_S = 15.0
-TYPE_WORDS = {"mv_switchgear": ("switchgear", "swgr"), "ups": ("ups",), "generator": ("generator", "genset", "gen"),
-              "transformer": ("transformer", "xfmr")}
 
 
 class ServiceError(Exception):
@@ -112,6 +110,13 @@ def _jsonable(x: Any) -> Any:
     return json.loads(json.dumps(x, default=str))
 
 
+def make_extractor():
+    from truedate.brain.extractor import LLMExtractor, RuleExtractor
+    if os.getenv("EXTRACTOR", "rule").lower() == "llm" and os.getenv("ANTHROPIC_API_KEY"):
+        return LLMExtractor()
+    return RuleExtractor()
+
+
 # ---- service --------------------------------------------------------------------------
 class LiveService:
     def __init__(self, db_path: Optional[str] = None, mailbox=None, agent_email: Optional[str] = None,
@@ -128,7 +133,7 @@ class LiveService:
         if auto_approve is None:
             auto_approve = os.getenv("AUTO_APPROVE", "0") == "1"
         self.view = self._register_view()
-        self.engine = RuntimeProbeAgent(db_path=self.db_path, auto_approve=auto_approve)
+        self.engine = BrainRuntimeAgent(db_path=self.db_path, auto_approve=auto_approve, extractor=make_extractor())
         self.engine.start(dict(self.view), self.mailbox, self.agent_email, self.clock)
         self.engine.job_id = None
         self.chaos_log: list[dict] = []
@@ -221,29 +226,22 @@ class LiveService:
 
     # ---- jobs ---------------------------------------------------------------------
     def plan_from_text(self, text: str) -> dict:
-        """Plan = register items the request mentions (all if none named) + milestone ladder + cadence.
-        Uses Rohan's planner when it exists; otherwise this deterministic register lookup."""
-        try:
-            from truedate.brain import planner
-            plan = planner.plan(text, self.view)  # type: ignore[attr-defined]
-            if plan:
-                return {**plan, "planner": "brain"}
-        except (NotImplementedError, AttributeError, TypeError):
-            pass
-        words_in = set(re.findall(r"[a-z0-9]+", text.lower()))
-        words_in |= {w[:-1] for w in words_in if w.endswith("s")}  # transformers -> transformer
-        wanted = {t for t, words in TYPE_WORDS.items() if words_in & set(words)}
-        items = [it for it in self.view["items"] if not wanted or it["type"] in wanted]
-        return {
-            "planner": "register-lookup",
-            "project": self.view["project"],
-            "items": [{"id": it["id"], "type": it["type"], "vendor": it["vendor"]["name"],
-                       "vendor_email": it["vendor"]["contact_email"], "po_number": it.get("po_number"),
-                       "ros_date": it["ros_date"],
-                       "milestones": [{"type": m.value, "planned_date": it.get("planned", {}).get(m.value)}
-                                      for m in MILESTONE_ORDER]} for it in items],
-            "cadence": {"high_risk_days": 2, "low_risk_days": 4},
-        }
+        """Plan = the brain's planner (items the request names, all if none; energization date; the full
+        11-milestone chain filled from the PO dates), shaped for the UI / MCP."""
+        from truedate.brain.planner import propose_plan
+        plan = propose_plan(text, self.view)
+        by_id = {it["id"]: it for it in self.view["items"]}
+        return _jsonable({
+            "planner": "brain",
+            "project": {**self.view["project"], "energization": plan.energization or self.view["project"].get("energization")},
+            "items": [{"id": p.item_id, "type": p.type, "vendor": p.vendor_name,
+                       "vendor_email": by_id[p.item_id]["vendor"]["contact_email"],
+                       "po_number": by_id[p.item_id].get("po_number"), "ros_date": p.ros_date,
+                       "milestones": [{"type": m.value, "planned_date": p.planned.get(m)} for m in MILESTONE_ORDER]}
+                      for p in plan.items],
+            "skipped": plan.skipped, "notes": plan.notes,
+            "cadence": {"high_risk_days": 3, "medium_risk_days": 5, "low_risk_days": 7},
+        })
 
     def create_job(self, text: str) -> dict:
         if not text or not text.strip():
@@ -296,7 +294,7 @@ class LiveService:
         fc = rm.forecasts.get(item_id)
         if fc is not None:
             return Forecast.model_validate(fc)
-        return self.engine._naive_forecast(self.rt, item_id, self.clock.today())
+        return self.engine.forecast_now(item_id, self.clock.today())
 
     def _item_or_404(self, item_id: str) -> dict:
         it = self.engine.items.get(item_id) or next((i for i in self.view["items"] if i["id"] == item_id), None)
@@ -346,8 +344,7 @@ class LiveService:
             return {"item_id": item_id, "truedate": fc["truedate"], "p_miss_ros": fc["p_miss_ros"],
                     "confidence": fc["confidence"], "drivers": fc["drivers"], "sources": fc["sources"],
                     "model_version": fc["model_version"], "agent_asks": asks[-10:],
-                    "note": None if not fc["model_version"].startswith("naive") else
-                    "naive placeholder forecast (vendor's latest date +/- a week) until the brain is wired in"}
+                    "ledger": rm.ledger.get(item_id)}
 
     def item(self, item_id: str) -> dict:
         with self.lock:
@@ -531,7 +528,7 @@ class LiveService:
         out["table_md"] = md.read_text() if md.exists() else None
         return out
 
-    def run_scenario(self, scenario_yaml: str, agent: str = "truedate_runtime") -> dict:
+    def run_scenario(self, scenario_yaml: str, agent: str = "truedate_live") -> dict:
         """Run a ProcureSim scenario (YAML text) offline and return its metrics. For Kaya to test agents."""
         import yaml
 

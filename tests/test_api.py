@@ -14,6 +14,10 @@ from truedate.api.service import LiveService
 from truedate.sim.mailbox import InMemoryMailbox
 
 ROOT = Path(__file__).resolve().parents[1]
+# A vendor reply that admits late milestones (production slot + fabrication) and a delivery after ROS (Apr 6):
+# enough evidence for the brain to cross P(miss ROS) >= 0.6 and propose an escalation.
+LATE = ("Production slot confirmed for week of Mar 1, 2027. Fabrication complete now Apr 25, 2027. "
+        "Delivery May 20, 2027.")
 JOB_TEXT = ("Keep the switchgear, UPS, generators and transformer for Data Hall 2 on track for "
             "energization on Jun 1. Chase vendors and flag risks.")
 
@@ -80,18 +84,21 @@ def test_vendor_mail_shows_untrusted_and_dedupes(client, svc):
 
 def test_approval_flow_with_invalidation(client, svc):
     start_job(client)
-    vendor_says(svc, "SWGR-1A", "Revised delivery is May 15, 2027.")  # after ROS Apr 6
+    vendor_says(svc, "SWGR-1A", LATE)
     client.post("/sim/advance", json={"days": 2})
+    fc = client.get("/items/SWGR-1A/forecast").json()
+    assert fc["p_miss_ros"] >= 0.6 and fc["model_version"].startswith("slip-")  # the real brain, not the probe
     pending = client.get("/approvals", params={"status": "pending"}).json()
     ap = next(a for a in pending if a["item_id"] == "SWGR-1A")
-    assert ap["action"]["irreversible"] and ap["snapshot"]["p50"] == "2027-05-15"
-    vendor_says(svc, "SWGR-1A", "Sorry, delivery is now May 29, 2027.")  # facts change before approval
+    assert ap["action"]["irreversible"] and ap["snapshot"]["p50"] == fc["truedate"]["p50"]
+    assert ap["snapshot"]["ledger_version"] == 1
+    vendor_says(svc, "SWGR-1A", "Sorry, delivery is now Jun 12, 2027.")  # facts change before approval
     client.post("/sim/tick")
     after = client.post(f"/approvals/{ap['id']}", json={"decision": "approved", "decided_by": "priya"}).json()
     assert after["status"] == "invalidated"
     fresh = next(a for a in client.get("/approvals", params={"status": "pending"}).json()
                  if a["item_id"] == "SWGR-1A")
-    assert fresh["replaces"] == ap["id"] and fresh["diff"]["p50"] == ["2027-05-15", "2027-05-29"]
+    assert fresh["replaces"] == ap["id"] and fresh["diff"]["ledger_version"] == [1, 2]
     done = client.post(f"/approvals/{fresh['id']}", json={"decision": "approved", "decided_by": "priya"}).json()
     assert done["status"] == "approved" and done["action"]["status"] == "confirmed"
     assert client.post(f"/approvals/{fresh['id']}", json={"decision": "approved"}).status_code == 409
@@ -147,7 +154,7 @@ def test_mcp_tools_end_to_end(svc):
                     "list_at_risk_items", "list_pending_approvals", "decide_approval", "run_scenario"} <= names
             plan = (await c.call_tool("start_expediting_job", {"text": JOB_TEXT})).data
             await c.call_tool("confirm_plan", {"job_id": plan["job_id"]})
-            vendor_says(svc, "SWGR-1A", "Revised delivery is May 15, 2027.")
+            vendor_says(svc, "SWGR-1A", LATE)
             svc.clock.advance(1)
             svc.tick()
             risky = (await c.call_tool("list_at_risk_items", {"threshold": 0.6})).data

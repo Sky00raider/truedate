@@ -22,7 +22,6 @@ export default function ControlRoom({ status, version, go, refresh }:
   const late = items.filter((r) => r.truedate.p50 > r.ros_date);
   const worst = late.sort((a, b) => daysBetween(b.ros_date, b.truedate.p50) - daysBetween(a.ros_date, a.truedate.p50))[0];
   const atRisk = items.filter((r) => r.p_miss_ros >= 0.6).length;
-  const naive = items.some((r) => r.model_version.startsWith("naive"));
 
   const advance = async (days: number) => {
     setBusy(true); setErr(null);
@@ -36,7 +35,6 @@ export default function ControlRoom({ status, version, go, refresh }:
         sub={<>{status.project.name} · {items.length} long-lead items · energization {fmtDate(status.project.energization)}</>}
         right={
           <div className="flex items-center gap-2">
-            {naive && <Badge tone="warn" title="Forecasts come from the runtime probe until the brain is wired in">Naive forecasts</Badge>}
             <span className="t-caption mr-1">Time-warp</span>
             {[1, 7, 14].map((d) => (
               <button key={d} className="btn" disabled={busy || status.clock_mode === "external"}

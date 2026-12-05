@@ -1,4 +1,4 @@
-.PHONY: demo setup up down api test bench bench-all sim-live plots chaos scenarios
+.PHONY: demo setup up down api test chaos-live bench bench-all sim-live plots chaos scenarios
 
 demo:         ## no API key, no Docker: demo scenario + one explanation
 	uv run truedate demo
@@ -37,3 +37,6 @@ plots:        ## deck charts -> bench/plots
 
 chaos:        ## strict conformance: kills, SMTP errors, zero duplicates
 	uv run python -m truedate.eval.conformance truedate
+
+chaos-live:   ## the served agent (brain on the event-sourced runtime): 40 scenarios x random kills -> invariants
+	uv run python -m truedate.runtime.invariants --agent truedate_live --out bench/results/chaos_live.json

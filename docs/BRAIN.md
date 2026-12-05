@@ -21,6 +21,7 @@ inbox --> extractor (quarantined) --> ledger (claim vs proof) --> forecaster -->
 | `policy.py` | Closed action set in code. One message per vendor per day. Cadence by risk (3 / 5 / 7 days). Ladder: evidence request → follow-up tone 2 → tone 3 + internal notice. Escalation and owner notice are only **proposed** (approval required) |
 | `comms.py` | Emails ask for a specific document ("FAT witness invitation with the slot reference"), not "are we on track?" |
 | `planner.py` | Job text → which items (tags / equipment types), energization date, full 11-milestone plan from the PO dates |
+| `runtime/brain_agent.py` | `truedate_live`: the same brain on the event-sourced runtime (what the API and MCP serve); brain state rebuilt from the event log |
 | `agent.py` | Benchmark adapter + lite durable runtime: write-ahead outbox (`dispatching` persisted before send), idempotency key per intent per day, reconciliation by key after a crash, inbound de-duplication |
 
 ## How we kept the numbers honest

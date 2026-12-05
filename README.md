@@ -68,11 +68,20 @@ read models are rebuilt from it (`runtime/projector.py`).
 | Resumes after any crash | Boot = replay -> rebuild -> reconcile outbox; wakes are events, so overdue ones fire after downtime; recorded decisions are reused, the LLM is never re-called on replay | `runtime/recovery.py`, `runtime/scheduler.py` |
 | Vendor text never reaches the policy | Raw bodies and attachments go to a content-addressed blob table; events carry only a `body_ref`; exact duplicate deliveries are flagged and ignored | `runtime/recovery.py` |
 
-**Chaos proof** (`make chaos`, 40 held-out scenarios, kill after random event commits + kill-after-send + SMTP errors + duplicate inbound):
-4,018 kills, 10,400 emails, 187 sends reconciled after a crash, **0 duplicate emails, 0 invariant violations**
+**The served agent** (`truedate_live`, `runtime/brain_agent.py`) is the TrueDate brain on this runtime. Brain state
+(claim-vs-proof ledger per item, track record per vendor) is a fold over the event log: each vendor email is
+extracted once into an `EvidenceExtracted` event (an LLM extraction is never re-run on replay), and sends and
+escalations come back in through `ActionConfirmed` / `ActionProposed`. A crash drops it; recovery rebuilds it
+from SQLite. On the 80-scenario test split it matches the benchmarked `truedate` adapter within 0.1 days on P50
+error and within CI on every metric.
+
+**Chaos proof** (`make chaos-live`, 40 held-out scenarios, kill after random event commits + kill-after-send +
+SMTP errors + duplicate inbound): **3,886 kills, 5,205 emails, 129 sends reconciled after a crash, 0 duplicate
+emails, 0 invariant violations, and in all 40 runs the brain state rebuilt from the log equals the live state**
 (baselines on the benchmark: 31 and 51 duplicates). Invariants checked after every run: no duplicate effects
 (against the mailbox), every irreversible action approved first, no lost wakes, live state == clean replay,
-no action stuck without a pending approval (`runtime/invariants.py`). A Hypothesis property test runs random
+no action stuck without a pending approval (`runtime/invariants.py`). The same harness with the naive probe brain
+(`--agent truedate_runtime`): 4,018 kills, 10,400 emails, 0 duplicates. A Hypothesis property test runs random
 operation sequences with kills at random commits (`tests/test_runtime.py`).
 
 ## API and MCP
@@ -90,7 +99,8 @@ claude mcp add --transport http truedate http://localhost:8000/mcp/
 ```
 
 The sim clock follows ProcureSim's `data/sim_clock.json` while `make sim-live` runs; otherwise `POST /sim/advance`
-time-warps. Env: `DB_PATH`, `SCENARIO` (default `scenarios/demo.yaml`), `MAILBOX` (`mailpit`|`memory`), `AUTO_APPROVE`.
+time-warps. Env: `DB_PATH`, `SCENARIO` (default `scenarios/demo.yaml`), `MAILBOX` (`mailpit`|`memory`), `AUTO_APPROVE`,
+`EXTRACTOR` (`rule`, default, $0 | `llm`: Claude Haiku reads vendor mail, needs `ANTHROPIC_API_KEY`).
 
 ## Models, cost, latency
 | Part | Model | Benchmark mode | Live demo mode |
@@ -108,6 +118,6 @@ See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`]
 ## Limitations
 - Runtime/API: one live job at a time in the demo service; SQLite single-writer (fine for one agent process, Postgres would be next).
 - The live "kill" in the Chaos panel drops all in-memory state and recovers in-process; `docker compose kill api && docker compose up api` is the real-process version and recovers the same way.
-- Until the brain is wired in, the service runs the runtime with a naive stand-in forecaster (labelled `naive-probe` in the UI) and a register-lookup planner (labelled in job intake).
+- The service runs one agent process; the brain state is rebuilt by replaying the whole log at boot (milliseconds for a demo job; a long-running job would add periodic brain snapshots).
 - Reconciliation relies on the mail provider's search by Message-ID (verified against Mailpit); another provider needs the same lookup.
 - _TODO (others): brain, sim, eval limitations._
