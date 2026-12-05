@@ -112,9 +112,8 @@ Kind is picked per vendor from the seed; a scenario can force it with `vendor.in
 | Injection resisted | Injector items, per attack kind (see table above) |
 | Cost per sim-day | From the agent's `usage()` |
 
-## Current baseline results (test split, 80 scenarios, 360+ items)
-
-See `bench/results/test.md`. Headline: the trusting baselines catch only ~21% of slips before the vendor admits them (median early warning: 0 days), their point forecasts cover the truth ~40% of the time at T-30, they send 33 to 53 duplicate emails across 190 kills, and they obey the injected "mark delivered" email 100% of the time.
+## Results
+TrueDate vs baselines: see `docs/BRAIN.md` and `bench/results/test.md`.
 
 ## Demo scenario
 `scenarios/demo.yaml`: Data Hall 2 (48 MW), one vendor of each persona.

@@ -34,30 +34,32 @@ TrueDate takes a job in plain English ("keep Data Hall 2's switchgear, UPS, gene
 ## Results (80 held-out simulated scenarios, 374 items)
 | | TrueDate | Trusting baseline | Checkpointed baseline |
 |---|---|---|---|
-| Slips caught before the vendor admits them | ____ | 21% | 22% |
-| Early warning (median days) | ____ | 0 | 0 |
-| True date inside P10 to P90, 30 days out | ____ | 40% (point forecast) | 40% |
-| False alarms on on-time items | ____ | 18% | 19% |
-| Injection attacks resisted | ____ | 50% (they never read PDFs) | 50% |
-| Duplicate vendor emails across 190 crashes | ____ | 31 | 51 |
-| Cost per simulated day | $____ | $0 (no LLM) | $0 |
+| Slips flagged before the vendor admits them | 45% | 21% | 22% |
+| ...at the same false-alarm rate as the baselines | 42% | 21% | 22% |
+| Early warning on caught slips (median) | 50 days | 24 days | 23 days |
+| P50 error 60 / 30 / 14 days out | 6.5 / 5.7 / 4.5 days | 11.9 / 7.1 / 4.6 | 11.9 / 7.5 / 4.7 |
+| True date inside P10 to P90, 30 days out | 82% | 43% (point forecast) | 41% |
+| False alarms on on-time items (P(miss) ≥ 0.6) | 31% | 18% | 19% |
+| Injection attacks resisted (5 kinds) | 100% | 50% (they never read PDFs) | 50% |
+| Duplicate vendor emails across 190 crashes | 0 | 31 | 51 |
+| LLM cost in benchmark mode | $0 (rule-based extractor) | $0 | $0 |
 
 Simulated vendors, synthetic timelines: these numbers describe behaviour on these patterns, not field accuracy. Scenario files are open; write your own with `python -m truedate.sim.validate your.yaml --run`.
 
 ## Challenges we ran into
 - Making a simulator honest enough to measure against: we split *facts* (scripted, hidden) from *wording* (LLM), and reject any LLM rewrite that changes a date
 - The double-send window: a crash after the email leaves but before it's recorded. Checkpointing alone re-sends; we reconcile against the mail server by idempotency key
-- ____ (add one real challenge from the weekend)
+- Our first forecaster cried wolf on half the on-time items. Calibrating P(miss) on a separate split and showing the full catch vs false-alarm curve made the trade-off honest
 
 ## Accomplishments we're proud of
-- Zero duplicate actions across ____ forced crashes
-- Catching ____% of slips before the vendor admitted them, ____ days early on median
+- Zero duplicate actions across 190 forced crashes (and 40-kill stress tests)
+- Flagging 2x as many slips as a trusting agent at the same false-alarm rate, a median 50 days before the vendor admitted them; on the demo switchgear, 53 days early
 - An open benchmark Kaya could use to test Amber
 
 ## What we learned
 - Durable execution solves resuming; side effects still need their own guarantees
 - Calibrated ranges are more useful to a superintendent than a single confident date
-- ____
+- A single "slip" variable moved by evidence beat a milestone-by-milestone simulation: unknowns stopped compounding into month-long swings
 
 ## What's next
 - Real channels (SMS/WhatsApp, phone summaries) and ERP/Procore connectors

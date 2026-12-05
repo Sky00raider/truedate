@@ -87,6 +87,41 @@ def plot_summary(results: dict, out: Path) -> Path:
     return p
 
 
+def plot_operating_curve(results: dict, out: Path) -> Path:
+    """Catch-before-admission vs false alarms. Baselines are single points (they have no probability)."""
+    fig, ax = plt.subplots(figsize=(6.4, 4.6), facecolor=SURFACE)
+    _style(ax)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    if "truedate" in results:
+        curve = results["truedate"]["aggregate"]["operating_curve"]
+        xs = [c["false_alarm_rate"] * 100 for c in curve]
+        ys = [c["catch_rate"] * 100 for c in curve]
+        ax.plot(xs, ys, color=AGENT_COLOR["truedate"], linewidth=2, marker="o", markersize=5,
+                markeredgecolor=SURFACE, markeredgewidth=1.5, label=AGENT_LABEL["truedate"], zorder=3)
+        for c, x, y in zip(curve, xs, ys):
+            if c["threshold"] in (0.5, 0.6, 0.7, 0.9):
+                ax.annotate(f"P(miss) >= {c['threshold']}", (x, y), xytext=(6, -10), textcoords="offset points",
+                            fontsize=7.5, color=TEXT2)
+    for a in ("baseline_a", "baseline_b"):
+        if a in results:
+            ag = results[a]["aggregate"]
+            ax.plot([ag["false_alarm_rate"]["mean"] * 100], [ag["catch_rate"]["mean"] * 100], marker="o",
+                    markersize=9, color=AGENT_COLOR[a], markeredgecolor=SURFACE, markeredgewidth=2,
+                    linestyle="none", label=AGENT_LABEL[a], zorder=4)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.set_xlabel("False alarms on items that arrive on time (%)", fontsize=8, color=TEXT2)
+    ax.set_ylabel("Slips flagged before the vendor admits them (%)", fontsize=8, color=TEXT2)
+    ax.set_title("Catching slips early vs crying wolf (test split)", loc="left", fontsize=11, color=TEXT)
+    ax.legend(frameon=False, fontsize=8, labelcolor=TEXT, loc="lower right")
+    fig.tight_layout()
+    out.mkdir(parents=True, exist_ok=True)
+    p = out / "operating_curve.png"
+    fig.savefig(p, dpi=180, facecolor=SURFACE)
+    plt.close(fig)
+    return p
+
+
 def plot_item_timeline(runs: dict[str, dict], scenario_path: str, item_id: str, out: Path) -> Path:
     """How each agent's delivery forecast for one item evolved, vs the truth and the ROS date."""
     from truedate.contracts.scenario import Scenario
@@ -157,7 +192,9 @@ def main() -> None:
                 continue
         print(plot_item_timeline(runs, a.timeline[0], a.timeline[1], out))
     else:
-        print(plot_summary(json.loads(Path(a.results).read_text()), out))
+        res = json.loads(Path(a.results).read_text())
+        print(plot_summary(res, out))
+        print(plot_operating_curve(res, out))
 
 
 if __name__ == "__main__":

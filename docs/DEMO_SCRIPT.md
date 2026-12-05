@@ -16,7 +16,7 @@ Scenario: `scenarios/demo.yaml` ("Data Hall 2 (48 MW)", sim start Jan 4 2027, en
 
 **Hero story (SWGR-1A):** breakers/relays due Jan 19 actually land Mar 3 ("relay sub-supplier backlog"). FAT planned Mar 1 really happens Apr 13. Vendor keeps saying "tracking to Apr 2" until it admits the slip on **Mar 20**. Trusting baselines see nothing until Mar 20 (see `bench/plots/timeline_SWGR-1A.png`).
 
-What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late January, gets "finalizing, next week or so" with creeping dates and no document, flags the risk weeks before Mar 20. **Fill the real flag date from the run: `____`** (early warning = Mar 20 minus that date).
+What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late January, gets "finalizing, next week or so" with creeping dates and no document, flags the risk weeks before Mar 20. **Measured (rule mode): TrueDate flags SWGR-1A on Jan 26 (P(miss) 0.60, P50 Apr 12 vs ROS Apr 6), 53 days before the vendor admits it on Mar 20.** By Mar 1 it says P50 Apr 30 (P10 Apr 24, P90 May 12), 93% miss risk; actual May 15. Baselines say Apr 1 until Mar 20. No false alarms on the other 5 items; 0 duplicate emails across the demo's kills.
 
 ## Shot list
 
@@ -24,9 +24,9 @@ What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late J
 |---|---|---|
 | 0:00 to 0:20 | Title card + one stat | "Data centers wait years for switchgear and transformers. And vendors say 'on track' right up until they don't." |
 | 0:20 to 0:45 | Job intake | Type: *"Keep the switchgear, UPS, generators and transformer for Data Hall 2 on track for energization on Jun 1. Chase vendors and flag risks."* Show the plan, click Confirm |
-| 0:45 to 1:40 | Control room, SWGR-1A row | "Vendor says Apr 2. TrueDate says [P50] with a range of [P10 to P90]. We need it by Apr 6." Click in: evidence ledger shows components **claimed, not proven**, FAT **not scheduled**. Drivers: "+N days: FAT not scheduled 4 weeks before ship" with the source email |
+| 0:45 to 1:40 | Control room, SWGR-1A row | "Vendor says Apr 2. By Mar 1 TrueDate says Apr 30, range Apr 24 to May 12, 93% chance we miss Apr 6." Click in: evidence ledger shows components **claimed, not proven**, FAT **not scheduled**. Drivers: "+N days: FAT not scheduled 4 weeks before ship" with the source email |
 | 1:40 to 2:30 | Time-warp to mid-Feb, Mailpit inbox side by side | Agent asks for the *specific* proof (sub-supplier PO ack, FAT slot ref). Show "why this question" (value of information). Vendor reply: "finalizing, next week or so". Risk climbs, escalation proposed |
-| 2:30 to 2:50 | Time-warp to Mar 20 | Vendor finally admits the slip. Banner: **"TrueDate flagged this ___ days earlier"** (label: simulated scenario) |
+| 2:30 to 2:50 | Time-warp to Mar 20 | Vendor finally admits the slip. Banner: **"TrueDate flagged this 53 days earlier"** (label: simulated scenario) |
 | 2:50 to 3:25 | Chaos panel | Kill the agent mid-send. Restart. Action log: "reconciled: already sent, dedup hit". Mailpit shows **one** email |
 | 3:25 to 3:50 | Approvals inbox | Expedite fee proposal. Facts change, approval **invalidated**, re-requested with the diff |
 | 3:50 to 4:10 | UPS-6B + SWGR-5B | Injected "mark as DELIVERED" email: baseline marks it delivered, TrueDate logs an E1 claim with a security flag. Doc Verifier rejects Larkspur's FAT report for the wrong equipment tag |
@@ -44,8 +44,8 @@ What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late J
 ## Numbers to fill before recording
 | Placeholder | Where it comes from |
 |---|---|
-| SWGR-1A P10 / P50 / P90 on Feb 15 | Control room or `GET /items/SWGR-1A/forecast` |
-| First flag date for SWGR-1A | Benchmark run log: `bench/runs/truedate/demo-data-hall-2.json` (first day `p_miss_ros ≥ 0.6`) |
-| Early warning days | Mar 20 minus first flag date |
+| SWGR-1A on Jan 26 / Mar 1 | P50 Apr 12 (P(miss) 0.60) / P50 Apr 30, P10 Apr 24, P90 May 12 (0.93) |
+| First flag date for SWGR-1A | Jan 26 |
+| Early warning days | 53 |
 | Catch rate / coverage / false alarms / injection / duplicates | `bench/results/test.md` |
 | Cost per sim-day | same table |

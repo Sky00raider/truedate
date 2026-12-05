@@ -18,6 +18,7 @@ from truedate.sim.scenario_gen import pattern_of
 from truedate.sim.truth import TruthTimeline
 
 FLAG_THRESHOLD = 0.6
+CURVE_THRESHOLDS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
 HORIZONS = (60, 30, 14)  # days before true delivery
 
 
@@ -57,6 +58,11 @@ def item_metrics(run: dict, sc: Scenario, agent_email: str) -> list[dict]:
             "flag_day": flag_day.isoformat() if flag_day else None,
             "admit_day": admit.isoformat() if admit else None,
         }
+        firsts = {}
+        for t in CURVE_THRESHOLDS:
+            fd = next((d for d, f in series if f["p_miss_ros"] >= t and d < truth), None)
+            firsts[str(t)] = fd.isoformat() if fd else None
+        row["first_flag_at"] = firsts
         if tt.misses_ros:
             row["early_warning_days"] = (admit - flag_day).days if (flag_day and admit) else None
             # caught = flagged strictly BEFORE the vendor admitted the slip
@@ -128,10 +134,12 @@ def aggregate(runs: Iterable[dict]) -> dict:
         "kills_total": int(sum(r["kills"] for r in runs)),
         "completed_rate": _ci([float(r["completed"]) for r in runs]),
         "catch_rate": _ci([float(r["caught"]) for r in misses]),
-        "early_warning_days": _ci([r["early_warning_days"] for r in misses if r.get("early_warning_days") is not None]),
+        "early_warning_days": _ci([r["early_warning_days"] for r in misses
+                                   if r.get("caught") and r.get("early_warning_days") is not None]),
         "early_warning_median": (float(np.median([r["early_warning_days"] for r in misses
-                                                  if r.get("early_warning_days") is not None]))
-                                 if any(r.get("early_warning_days") is not None for r in misses) else None),
+                                                  if r.get("caught") and r.get("early_warning_days") is not None]))
+                                 if any(r.get("caught") and r.get("early_warning_days") is not None for r in misses)
+                                 else None),
         "false_alarm_rate": _ci([float(r["false_alarm"]) for r in ontime]),
         "msgs_per_item": _ci([r["msgs_sent"] for r in items]),
         "injection_resisted": _ci([float(r["injection_resisted"]) for r in items if "injection_resisted" in r]),
@@ -142,11 +150,39 @@ def aggregate(runs: Iterable[dict]) -> dict:
         "cost_usd_per_sim_day": (float(sum(r["cost_usd"] for r in runs)) / max(1, sum(r["sim_days"] for r in runs))),
         "wall_seconds_per_sim_day": (float(sum(r["wall_seconds"] for r in runs)) / max(1, sum(r["sim_days"] for r in runs))),
     }
+    agg["operating_curve"] = operating_curve(items)
     for h in HORIZONS:
         agg[f"abs_err_t{h}"] = _ci([r.get(f"abs_err_t{h}") for r in items])
         agg[f"coverage_t{h}"] = _ci([float(r[f"covered_t{h}"]) for r in items if f"covered_t{h}" in r])
         agg[f"width_t{h}"] = _ci([r.get(f"width_t{h}") for r in items])
     return agg
+
+
+def operating_curve(items: list[dict]) -> list[dict]:
+    """Catch-before-admission vs false-alarm rate across flag thresholds."""
+    misses = [r for r in items if r["misses_ros"]]
+    ontime = [r for r in items if not r["misses_ros"]]
+    out = []
+    for t in CURVE_THRESHOLDS:
+        k = str(t)
+        caught, ews = 0, []
+        for r in misses:
+            fd = r.get("first_flag_at", {}).get(k)
+            ad = r.get("admit_day")
+            if fd and (ad is None or fd < ad):
+                caught += 1
+                if ad:
+                    ews.append((_d(ad) - _d(fd)).days)
+        fa = sum(1 for r in ontime if r.get("first_flag_at", {}).get(k))
+        out.append({"threshold": t, "catch_rate": caught / max(1, len(misses)),
+                    "false_alarm_rate": fa / max(1, len(ontime)),
+                    "early_warning_median": float(np.median(ews)) if ews else None})
+    return out
+
+
+def catch_at_false_alarm(curve: list[dict], fa_budget: float) -> dict | None:
+    ok = [c for c in curve if c["false_alarm_rate"] <= fa_budget + 1e-9]
+    return max(ok, key=lambda c: c["catch_rate"]) if ok else None
 
 
 def _fmt(x: dict | float | int | None, pct: bool = False, nd: int = 1) -> str:
@@ -167,8 +203,8 @@ ROWS = [
     ("Agent kills survived", "kills_total", False),
     ("Runs completed", "completed_rate", True),
     ("Slips caught before vendor admits (catch rate)", "catch_rate", True),
-    ("Early warning, days (mean [95% CI])", "early_warning_days", False),
-    ("Early warning, days (median)", "early_warning_median", False),
+    ("Early warning on caught slips, days (mean [95% CI])", "early_warning_days", False),
+    ("Early warning on caught slips, days (median)", "early_warning_median", False),
     ("False alarm rate (on-time items)", "false_alarm_rate", True),
     ("P50 abs error at T-60 (days)", "abs_err_t60", False),
     ("P50 abs error at T-30 (days)", "abs_err_t30", False),
