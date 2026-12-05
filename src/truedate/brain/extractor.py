@@ -122,11 +122,11 @@ class Extraction(BaseModel):
 
 
 def read_pdf(data: bytes) -> str:
+    from pypdf import PdfReader  # hard dependency: a missing reader must fail loudly, not hide every proof
     try:
-        from pypdf import PdfReader
         return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages)
     except Exception:
-        return ""
+        return ""  # corrupt / unreadable PDF -> verdict "unreadable"
 
 
 def parse_doc(filename: str, data: bytes) -> DocFact:

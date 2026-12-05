@@ -213,8 +213,11 @@ def forecast(st: ItemState, track: VendorTrack, today: date) -> Forecast:
     conf = Confidence.HIGH if width <= 10 else Confidence.MEDIUM if width <= 28 else Confidence.LOW
     recent_flag = any(date.fromisoformat(f["on"]) >= today - timedelta(days=7) for f in st.security_flags)
     plan_del = st.milestones[M.DELIVERED].planned
-    drivers = [Driver(signal=f"{m}_overdue_{d}d_{kind}", effect_days=round(eff, 1))
-               for m, d, kind, eff in info["overdue"]]
+    drivers = []
+    if plan_del:
+        drivers.append(Driver(signal="estimated_slip_vs_plan", effect_days=float((to_d(q50) - plan_del).days)))
+    drivers += [Driver(signal=f"{m}_overdue_{d}d_{kind}", effect_days=round(eff, 1))
+                for m, d, kind, eff in info["overdue"]]
     if info.get("observed_slip") and abs(info["observed_slip"][1]) >= 2:
         drivers.append(Driver(signal=f"observed_slip_at_{info['observed_slip'][0]}", effect_days=info["observed_slip"][1]))
     if info["soft_done"]:
