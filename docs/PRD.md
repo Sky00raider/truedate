@@ -591,7 +591,7 @@ Demo: Claude Desktop / Claude Code calls `list_at_risk_items` live.
 - Full UI (7 screens)
 - docker compose, Makefile, README setup section
 
-### Rohan (Codex): Brain
+### Rohan (Codex): Brain  (taken over by Niranjan on Dec 5; see docs/BRAIN.md)
 - Planner (job text → plan) + milestone templates for 4 equipment types
 - Quarantined Extractor (typed schema + citations + hedge score)
 - Evidence Ledger logic (grades, proven rules, contradictions)

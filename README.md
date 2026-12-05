@@ -39,10 +39,17 @@ make test
 5. Branches: `feat/<area>`, `fix/<area>`, `chore/<area>` (e.g. `feat/runtime`, `feat/brain`, `feat/specialists`). Open a PR to `main` at checkpoints.
 
 ## Models, cost, latency
-_TODO (Sunday): table of models used, $ and seconds per sim-day and per item._
+| Part | Model | Benchmark mode | Live demo mode |
+|---|---|---|---|
+| Vendor-mail extractor | Claude Haiku 5.5 (`claude-haiku-5-5`) | rule-based, $0 | LLMExtractor |
+| Vendor bots (sim) | Claude Haiku 5.5 | template wording, $0 | LLMRenderer |
+| Forecast, policy, VoI | none (numpy Monte Carlo + rules) | ~0.6 s per 100-day scenario | same |
+| Planner / comms | rule-based (LLM optional) | $0 | $0 |
 
-## Benchmark
-_TODO: `make bench` results vs baselines. Synthetic scenarios; see PRD §16.3 honesty note._
+Benchmark: 80 test scenarios x 3 agents in ~1 minute on 4 cores.
+
+## Benchmark (test split, synthetic vendors)
+See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`](bench/results/test.md) for CIs. Headline: at the same false-alarm rate as a trusting follow-up agent, TrueDate flags 2x as many slips before the vendor admits them (median 42 to 50 days early), cuts P50 error at T-60 from 11.9 to 6.5 days, covers the true date 82% of the time, resists 100% of 5 injection attacks, and sends 0 duplicate emails across 190 forced crashes.
 
 ## Limitations
 _TODO_

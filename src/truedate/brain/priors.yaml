@@ -1,10 +1,13 @@
-# PRD 9.1. Lognormal duration priors (days) per milestone transition, per equipment type.
-# Owner: Rohan. EVERY number needs a source in `sources`.
-# Format: <type>: {<from>__<to>: {median_days, p90_days}}
-mv_switchgear: {}
-ups: {}
-generator: {}
-transformer: {}
-sources:
+# Forecaster priors (PRD 9.1). Used by brain/forecaster.py.
+# Slip prior: delivery = planned + S, S ~ mixture(P_SLIP * LogNormal(median SLIP_MEDIAN, sigma SLIP_SIGMA) + (1-P_SLIP) * Normal(0, ONTIME_SD))
+# Chosen on the TRAIN split to minimise P50 error; P(miss ROS) is then recalibrated on the CALIB split (calibration.json).
+slip_prior:
+  p_slip: 0.35
+  slip_median_days: 16
+  slip_sigma: 0.6
+  on_time_sd_days: 3
+# Remaining milestone gaps come from each item's own PO schedule, not from fixed numbers.
+context_sources:
   - "RSM 2026: transformers and switchgear 3-5 yr, generators 72-96 wk  https://rsmus.com/insights/industries/manufacturing/data-center-boom-reshaping-industrial-ecosystem.html"
-  - "Archdesk: adding FAT after award +4-6 wk  https://archdesk.com/blog/guide-to-long-lead-data-center-equipment"
+  - "Archdesk: adding FAT after award +4-6 wk, much lead time is factory-slot queue  https://archdesk.com/blog/guide-to-long-lead-data-center-equipment"
+  - "Construction Placements: 'on track' then slips six weeks  https://www.constructionplacements.com/ai-procurement-risk-construction-long-lead-item-tracking/"
