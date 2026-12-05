@@ -90,7 +90,8 @@ class Outbox:
                 out.append(a)
         return out
 
-    def dispatch_pending(self, now: datetime, state_fn: Optional[StateFn] = None) -> list[Action]:
+    def dispatch_pending(self, now: datetime, state_fn: Optional[StateFn] = None,
+                         still_wanted=None) -> list[Action]:
         """Dispatch every due action. Irreversible ones re-check their approval against
         `state_fn(action)` first; without `state_fn` they are not executed."""
         done = []
@@ -99,7 +100,8 @@ class Outbox:
                 if state_fn is None or not a.approval_id:
                     continue
                 cur_hash, snap = state_fn(a)
-                if not self.approvals.validate_before_execute(a.approval_id, cur_hash, now, snap):
+                if not self.approvals.validate_before_execute(a.approval_id, cur_hash, now, snap,
+                                                              still_wanted=still_wanted):
                     continue
             self._dispatch(a, now)
             done.append(self.rm.actions[a.id])
