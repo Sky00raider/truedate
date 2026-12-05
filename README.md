@@ -18,9 +18,23 @@ uv venv && uv pip install -e ".[dev]"
 uv run truedate demo                                  # 6 vendors, crashes, an injection attack
 uv run truedate explain SWGR-1A --date 2027-03-01     # what it believed on that date, and why
 uv run python -m truedate.eval.runner --agents truedate baseline_a baseline_b --split test --workers 4
+make test                                             # unit, property and API tests (live Mailpit test runs if Mailpit is up)
+make chaos                                            # 40 scenarios x random kills -> invariant report (bench/results/chaos.json)
 ```
 
 Full stack (live demo): `cp .env.example .env` (add `ANTHROPIC_API_KEY`), then `docker compose up --build` for Mailpit (http://localhost:8025) and the API (http://localhost:8000).
+
+Control room (3 terminals, or `docker compose --profile ui --profile sim up --build` for all of it):
+
+```bash
+docker compose up -d mailpit                     # mail server: UI http://localhost:8025
+make api                                         # API + MCP: http://localhost:8000/docs , http://localhost:8000/mcp/
+cd ui && npm install && npm run dev              # control room: http://localhost:5173
+make sim-live                                    # optional: vendor bots reply in Mailpit, sim clock drives the agent
+```
+
+In the control room: **Job intake** -> Confirm plan -> watch items, approve escalations, then break it from **Chaos**
+(kill mid-send: the email is in Mailpit exactly once and the restart log shows "reconciled 1, resent 0").
 
 ## Repo map and owners
 
@@ -42,6 +56,42 @@ Full stack (live demo): `cp .env.example .env` (add `ANTHROPIC_API_KEY`), then `
 4. Irreversible actions always go through an approval bound to a `state_hash`.
 5. Branches: `feat/<area>`, `fix/<area>`, `chore/<area>` (e.g. `feat/runtime`, `feat/brain`, `feat/specialists`). Open a PR to `main` at checkpoints.
 
+## Runtime: exactly-once, approvals, recovery (Subhash)
+
+Everything the agent knows lives in one append-only SQLite (WAL) event log (`runtime/event_store.py`);
+read models are rebuilt from it (`runtime/projector.py`).
+
+| Guarantee | How | Where |
+|---|---|---|
+| Never sends the same thing twice | Idempotency key per intent (job, item, action, milestone, sim-day) claimed in the same transaction as `ActionProposed`; email carries `X-TrueDate-Key`; after a crash, `DISPATCHING` actions are looked up in the mailbox by key: found -> confirmed, not resent; unreachable -> wait, never guess | `runtime/outbox.py` |
+| No irreversible step without a human | Irreversible kinds start `AWAITING_APPROVAL`; approval is bound to a `state_hash` of the facts; at execution the hash is recomputed, a mismatch invalidates it and re-requests with a diff (atomically); approvals expire, never auto-approve | `runtime/approvals.py` |
+| Resumes after any crash | Boot = replay -> rebuild -> reconcile outbox; wakes are events, so overdue ones fire after downtime; recorded decisions are reused, the LLM is never re-called on replay | `runtime/recovery.py`, `runtime/scheduler.py` |
+| Vendor text never reaches the policy | Raw bodies and attachments go to a content-addressed blob table; events carry only a `body_ref`; exact duplicate deliveries are flagged and ignored | `runtime/recovery.py` |
+
+**Chaos proof** (`make chaos`, 40 held-out scenarios, kill after random event commits + kill-after-send + SMTP errors + duplicate inbound):
+4,018 kills, 10,400 emails, 187 sends reconciled after a crash, **0 duplicate emails, 0 invariant violations**
+(baselines on the benchmark: 31 and 51 duplicates). Invariants checked after every run: no duplicate effects
+(against the mailbox), every irreversible action approved first, no lost wakes, live state == clean replay,
+no action stuck without a pending approval (`runtime/invariants.py`). A Hypothesis property test runs random
+operation sequences with kills at random commits (`tests/test_runtime.py`).
+
+## API and MCP
+
+REST (FastAPI, docs at `/docs`): `POST /jobs`, `POST /jobs/{id}/confirm`, `GET /items`, `GET /items/{id}`,
+`GET /items/{id}/forecast`, `GET /items/{id}/explain`, `GET /actions`, `GET /approvals`, `POST /approvals/{id}`,
+`GET /events`, `GET /events/stream` (SSE), `GET /status`, `POST /sim/advance`, `POST /sim/chaos`, `GET /invariants`,
+`GET /bench/latest`.
+
+MCP (Streamable HTTP) at `http://localhost:8000/mcp/`: `start_expediting_job`, `confirm_plan`, `get_item_forecast`,
+`explain_forecast`, `list_at_risk_items`, `list_pending_approvals`, `decide_approval`, `run_scenario`, `get_status`.
+
+```bash
+claude mcp add --transport http truedate http://localhost:8000/mcp/
+```
+
+The sim clock follows ProcureSim's `data/sim_clock.json` while `make sim-live` runs; otherwise `POST /sim/advance`
+time-warps. Env: `DB_PATH`, `SCENARIO` (default `scenarios/demo.yaml`), `MAILBOX` (`mailpit`|`memory`), `AUTO_APPROVE`.
+
 ## Models, cost, latency
 | Part | Model | Benchmark mode | Live demo mode |
 |---|---|---|---|
@@ -56,4 +106,8 @@ Benchmark: 80 test scenarios x 3 agents in ~1 minute on 4 cores.
 See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`](bench/results/test.md) for CIs. Headline: at the same false-alarm rate as a trusting follow-up agent, TrueDate flags 2x as many slips before the vendor admits them (median 42 to 50 days early), cuts P50 error at T-60 from 11.9 to 6.5 days, covers the true date 82% of the time, resists 100% of 5 injection attacks, and sends 0 duplicate emails across 190 forced crashes.
 
 ## Limitations
-_TODO_
+- Runtime/API: one live job at a time in the demo service; SQLite single-writer (fine for one agent process, Postgres would be next).
+- The live "kill" in the Chaos panel drops all in-memory state and recovers in-process; `docker compose kill api && docker compose up api` is the real-process version and recovers the same way.
+- Until the brain is wired in, the service runs the runtime with a naive stand-in forecaster (labelled `naive-probe` in the UI) and a register-lookup planner (labelled in job intake).
+- Reconciliation relies on the mail provider's search by Message-ID (verified against Mailpit); another provider needs the same lookup.
+- _TODO (others): brain, sim, eval limitations._
