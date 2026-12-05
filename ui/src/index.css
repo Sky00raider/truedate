@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * TrueDate design tokens: ultra-dark neutrals, hairline structure, one indigo accent.
+ * No semantic color ramp: status is carried by brightness + icon + label, never by hue.
+ * Legacy token names (critical, warning, serious, good, series-1) are kept as *brightness
+ * roles* so every screen speaks the same monochrome language.
+ */
+@theme {
+  --color-page: #08090a;            /* canvas */
+  --color-surface: #0f1011;         /* cards, panels */
+  --color-surface-2: #161718;       /* raised controls */
+  --color-line: rgba(255, 255, 255, 0.08);  /* hairline */
+  --color-axis: #23252a;
+  --color-ink: #f7f8f8;             /* headings, values */
+  --color-body: #d0d6e0;            /* body copy */
+  --color-ink-2: #8a8f98;           /* muted: captions, labels */
+  --color-faint: #62666d;           /* tertiary, placeholders */
+  --color-accent: #5e6ad2;          /* the one accent: TrueDate's forecast */
+  --color-link: #828fff;
+
+  /* brightness roles (not hues) */
+  --color-series-1: #5e6ad2;
+  --color-critical: #f7f8f8;
+  --color-serious: #d0d6e0;
+  --color-warning: #d0d6e0;
+  --color-good: #8a8f98;
+
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Berkeley Mono", ui-monospace, "SF Mono", Menlo, "Courier New", monospace;
+}
+
+:root { color-scheme: dark; }
+body {
+  background: var(--color-page);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.18px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(94, 106, 210, 0.4); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* typography roles */
+.t-title { color: var(--color-ink); font-size: 24px; font-weight: 590; line-height: 1.33; letter-spacing: -0.29px; }
+.t-heading { color: var(--color-ink); font-size: 13px; font-weight: 510; line-height: 1.5; letter-spacing: -0.13px; }
+.t-value { color: var(--color-ink); font-size: 32px; font-weight: 510; line-height: 1.13; letter-spacing: -0.7px; }
+.t-caption { color: var(--color-ink-2); font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+h1, h2, h3, b, strong, th { font-weight: 510; }
+
+/* card: surface + hairline + micro lift */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0 0 0 1px;
+}
+
+/* buttons: pills, brightness micro-interactions */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+  border-radius: 9999px; font-size: 13px; font-weight: 510; color: var(--color-body);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: rgba(255, 255, 255, 0.03) 0 0 0 1px inset, rgba(255, 255, 255, 0.04) 0 1px 0 0 inset,
+              rgba(0, 0, 0, 0.6) 0 0 0 1px, rgba(0, 0, 0, 0.1) 0 4px 4px 0;
+  transition: filter 120ms, transform 80ms, background-color 120ms;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.3); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; transform: none; }
+.btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* filled CTA: white pill, canvas text */
+.btn-primary {
+  background: #ffffff; color: var(--color-page); border: 1px solid #e5e5e6;
+  box-shadow: rgba(0, 0, 0, 0.07) 0 1px 1px 0, rgba(0, 0, 0, 0.08) 0 0 1px 0;
+}
+.btn-primary:hover { filter: brightness(0.92); }
+/* destructive: same pill, quieter; meaning comes from the label */
+.btn-danger { color: var(--color-ink); }
+.btn-ghost { background: transparent; box-shadow: none; color: var(--color-ink-2); }
+.btn-ghost:hover { color: var(--color-ink); background: rgba(255, 255, 255, 0.04); filter: none; }
+
+/* inputs */
+.input {
+  background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px;
+  color: var(--color-ink); outline: none; font-size: 14px;
+}
+.input::placeholder { color: var(--color-faint); }
+.input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+select.btn { appearance: none; padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, #8a8f98 50%), linear-gradient(135deg, #8a8f98 50%, transparent 50%);
+  background-position: calc(100% - 14px) 12px, calc(100% - 10px) 12px; background-size: 4px 4px; background-repeat: no-repeat; }
+
+/* tables: hairline rows, muted headers */
+th { color: var(--color-ink-2); text-align: left; font-size: 12px; font-weight: 510; letter-spacing: 0; }
+table tbody tr { transition: background-color 120ms; }
+
+a { color: inherit; }
+.link { color: var(--color-link); }
+.link:hover { text-decoration: underline; }

@@ -220,3 +220,7 @@ class TrueDateAgent:
 
 
 register_agent("truedate", TrueDateAgent)
+
+
+# Event-sourced runtime + naive probe brain, registered as "truedate_runtime" (make chaos, conformance).
+from truedate.runtime import probe_agent  # noqa: E402,F401

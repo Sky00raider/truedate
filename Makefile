@@ -1,4 +1,4 @@
-.PHONY: demo setup up down test bench bench-all sim-live plots chaos scenarios
+.PHONY: demo setup up down api test bench bench-all sim-live plots chaos scenarios
 
 demo:         ## no API key, no Docker: demo scenario + one explanation
 	uv run truedate demo
@@ -12,6 +12,9 @@ up:           ## mailpit + api
 
 down:
 	docker compose down
+
+api:          ## API + MCP locally (needs Mailpit: docker compose up -d mailpit)
+	uv run uvicorn truedate.api.app:create_app --factory --port 8000 --reload
 
 test:
 	uv run pytest -q
