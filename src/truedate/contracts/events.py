@@ -5,7 +5,7 @@ Rule: every LLM decision is stored as an event so replay never re-calls the LLM.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Optional
 from uuid import uuid4
@@ -52,7 +52,7 @@ class Event(BaseModel):
     stream: str  # "job:J1" | "item:SWGR-2A" | "vendor:V1"
     type: EventType
     sim_time: datetime
-    wall_time: datetime = Field(default_factory=datetime.utcnow)
+    wall_time: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))  # naive UTC
     payload: dict[str, Any] = Field(default_factory=dict)
     causation_id: Optional[str] = None
     llm: Optional[LLMUsage] = None
