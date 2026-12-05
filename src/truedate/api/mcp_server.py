@@ -89,7 +89,7 @@ def build_mcp(svc: Optional[LiveService] = None) -> FastMCP:
             return _err(e)
 
     @mcp.tool
-    def run_scenario(scenario_yaml: str, agent: str = "truedate_runtime") -> dict:
+    def run_scenario(scenario_yaml: str, agent: str = "truedate_live") -> dict:
         """Run a ProcureSim scenario (YAML, see docs/SCENARIOS.md) offline against an agent and return
         benchmark metrics (duplicates, early warning, coverage, injection resistance, cost)."""
         try:

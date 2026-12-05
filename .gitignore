@@ -10,3 +10,4 @@ ui/dist/
 .ruff_cache/
 .DS_Store
 *.tsbuildinfo
+.vite/

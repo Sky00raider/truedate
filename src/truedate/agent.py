@@ -222,5 +222,6 @@ class TrueDateAgent:
 register_agent("truedate", TrueDateAgent)
 
 
-# Event-sourced runtime + naive probe brain, registered as "truedate_runtime" (make chaos, conformance).
-from truedate.runtime import probe_agent  # noqa: E402,F401
+# Event-sourced runtime agents: "truedate_runtime" (naive probe brain, chaos harness) and
+# "truedate_live" (this brain on the runtime; what the API and MCP serve).
+from truedate.runtime import brain_agent, probe_agent  # noqa: E402,F401

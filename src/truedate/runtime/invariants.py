@@ -104,11 +104,12 @@ def check_all(store: EventStore, rm: ReadModel, mailbox, agent_email: str, now: 
 
 # ---- chaos run (make chaos) -----------------------------------------------------------
 def chaos_one(path: str, kill_rate: float, crash_points: int, smtp_error_rate: float, dup_rate: float,
-              seed: int) -> dict:
+              seed: int, agent_name: str = "truedate_runtime") -> dict:
     from truedate.contracts.scenario import Scenario
     from truedate.eval.metrics import duplicate_effects
     from truedate.sim.world import AGENT_EMAIL, World
 
+    from .brain_agent import BrainRuntimeAgent
     from .probe_agent import RuntimeProbeAgent
 
     sc = Scenario.load(path).model_copy(deep=True)
@@ -116,7 +117,8 @@ def chaos_one(path: str, kill_rate: float, crash_points: int, smtp_error_rate: f
     sc.faults.smtp_error_rate = max(sc.faults.smtp_error_rate, smtp_error_rate)
     sc.faults.duplicate_inbound_rate = max(sc.faults.duplicate_inbound_rate, dup_rate)
     world = World(sc)
-    agent = RuntimeProbeAgent(kill_rate=kill_rate, seed=seed)
+    cls = {"truedate_runtime": RuntimeProbeAgent, "truedate_live": BrainRuntimeAgent}[agent_name]
+    agent = cls(kill_rate=kill_rate, seed=seed)
     run = world.run(agent).to_dict()
     last_step = world.clock.now()  # the clock has advanced past the last step
     agent._ensure_runtime_quiet(last_step)
@@ -125,7 +127,16 @@ def chaos_one(path: str, kill_rate: float, crash_points: int, smtp_error_rate: f
     violations = check_all(rt.store, rt.rm, world.mailbox, AGENT_EMAIL, last_step - timedelta(days=1))
     kills = sum(1 for e in run["world_log"] if e["kind"] == "agent_killed")
     reconciled = sum(1 for m in rt.rm.outbox_meta.values() if m.get("reconciled"))
-    res = {"scenario": sc.scenario_id, "error": run["error"], "kills": kills,
+    brain_replay_ok = None
+    if isinstance(agent, BrainRuntimeAgent):  # brain state rebuilt from scratch == the live fold
+        from .brain_agent import BrainFold
+        live = agent.brain(rt, last_step)
+        fresh = BrainFold(agent.items, agent._since(rt, last_step))
+        fresh.catch_up(rt.store)
+        brain_replay_ok = fresh.state() == live.state()
+        if not brain_replay_ok:
+            violations["brain_replay_equals_state"] = ["rebuilt brain state differs from live"]
+    res = {"scenario": sc.scenario_id, "agent": agent_name, "brain_replay_ok": brain_replay_ok, "error": run["error"], "kills": kills,
            "chaos_kills": agent.injected_kills, "events": rt.store.count(),
            "emails_sent": sum(1 for m in world.mailbox.all() if m.from_addr == AGENT_EMAIL),
            "reconciled_after_crash": reconciled, "smtp_failures": rt.rm.tool_failures,
@@ -143,6 +154,7 @@ def main() -> None:
     ap.add_argument("--crash-points", type=int, default=6, help="world kill-after-send days per scenario")
     ap.add_argument("--smtp-error-rate", type=float, default=0.2)
     ap.add_argument("--dup-rate", type=float, default=0.1)
+    ap.add_argument("--agent", default="truedate_runtime", choices=["truedate_runtime", "truedate_live"])
     ap.add_argument("--out", default="bench/results/chaos.json")
     a = ap.parse_args()
     paths = sorted(Path(a.scenarios).glob("*.yaml"))[: a.n]
@@ -150,14 +162,14 @@ def main() -> None:
         sys.exit(f"no scenarios in {a.scenarios}")
     results = []
     for i, p in enumerate(paths):
-        r = chaos_one(str(p), a.kill_rate, a.crash_points, a.smtp_error_rate, a.dup_rate, seed=i)
+        r = chaos_one(str(p), a.kill_rate, a.crash_points, a.smtp_error_rate, a.dup_rate, seed=i, agent_name=a.agent)
         results.append(r)
         flag = "FAIL" if (r["violations"] or r["error"]) else "ok"
         print(f"{flag:4} {r['scenario']:28} kills={r['kills']:3} emails={r['emails_sent']:3} "
               f"reconciled={r['reconciled_after_crash']:2} dups={r['metric_duplicates']} "
               f"{r['error'] or ''} {r['violations'] or ''}")
     total = {
-        "scenarios": len(results), "kills": sum(r["kills"] for r in results),
+        "agent": a.agent, "scenarios": len(results), "kills": sum(r["kills"] for r in results),
         "emails_sent": sum(r["emails_sent"] for r in results),
         "reconciled_after_crash": sum(r["reconciled_after_crash"] for r in results),
         "duplicate_effects": sum(r["metric_duplicates"] for r in results),

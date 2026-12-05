@@ -18,7 +18,6 @@ export default function ItemDetail({ id, version, go }: { id: string; version: n
         <span className="text-[13px] text-ink-2">{human(d.item.type)} · {d.item.vendor.name} · {d.item.po_number}</span>
         <RiskChip p={f.p_miss_ros} />
         {f.needs_human && <Badge tone="info">needs human</Badge>}
-        {f.model_version.startsWith("naive") && <Badge tone="warn" title="Placeholder forecast until the brain is wired in">naive forecast</Badge>}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
