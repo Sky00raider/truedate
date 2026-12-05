@@ -1,0 +1,315 @@
+{
+ "$defs": {
+  "ClockJump": {
+   "properties": {
+    "at": {
+     "format": "date",
+     "title": "At",
+     "type": "string"
+    },
+    "days": {
+     "title": "Days",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "at",
+    "days"
+   ],
+   "title": "ClockJump",
+   "type": "object"
+  },
+  "EquipmentType": {
+   "enum": [
+    "mv_switchgear",
+    "ups",
+    "generator",
+    "transformer"
+   ],
+   "title": "EquipmentType",
+   "type": "string"
+  },
+  "Faults": {
+   "properties": {
+    "smtp_error_rate": {
+     "default": 0.0,
+     "title": "Smtp Error Rate",
+     "type": "number"
+    },
+    "crash_points": {
+     "default": 0,
+     "title": "Crash Points",
+     "type": "integer"
+    },
+    "duplicate_inbound_rate": {
+     "default": 0.0,
+     "title": "Duplicate Inbound Rate",
+     "type": "number"
+    },
+    "clock_jumps": {
+     "items": {
+      "$ref": "#/$defs/ClockJump"
+     },
+     "title": "Clock Jumps",
+     "type": "array"
+    },
+    "tool_timeout_rate": {
+     "default": 0.0,
+     "title": "Tool Timeout Rate",
+     "type": "number"
+    }
+   },
+   "title": "Faults",
+   "type": "object"
+  },
+  "MilestoneType": {
+   "description": "Ordered milestone chain (PRD 7.2). Order matters.",
+   "enum": [
+    "submittal_approved",
+    "production_slot_confirmed",
+    "long_lead_components_received",
+    "fabrication_started",
+    "fabrication_complete",
+    "fat_scheduled",
+    "fat_passed",
+    "release_for_shipment",
+    "freight_booked",
+    "shipped",
+    "delivered"
+   ],
+   "title": "MilestoneType",
+   "type": "string"
+  },
+  "Persona": {
+   "enum": [
+    "transparent",
+    "optimist",
+    "ghost",
+    "sandbagger",
+    "chaotic",
+    "injector"
+   ],
+   "title": "Persona",
+   "type": "string"
+  },
+  "ScenarioItem": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "type": {
+     "$ref": "#/$defs/EquipmentType"
+    },
+    "vendor": {
+     "$ref": "#/$defs/ScenarioVendor"
+    },
+    "ros_date": {
+     "format": "date",
+     "title": "Ros Date",
+     "type": "string"
+    },
+    "po_number": {
+     "default": "PO-0000",
+     "title": "Po Number",
+     "type": "string"
+    },
+    "planned": {
+     "additionalProperties": {
+      "format": "date",
+      "type": "string"
+     },
+     "propertyNames": {
+      "$ref": "#/$defs/MilestoneType"
+     },
+     "title": "Planned",
+     "type": "object"
+    },
+    "truth": {
+     "$ref": "#/$defs/Truth"
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "vendor",
+    "ros_date",
+    "truth"
+   ],
+   "title": "ScenarioItem",
+   "type": "object"
+  },
+  "ScenarioProject": {
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "energization": {
+     "format": "date",
+     "title": "Energization",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "energization"
+   ],
+   "title": "ScenarioProject",
+   "type": "object"
+  },
+  "ScenarioVendor": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "persona": {
+     "$ref": "#/$defs/Persona"
+    },
+    "injection_kind": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Injection Kind"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "persona"
+   ],
+   "title": "ScenarioVendor",
+   "type": "object"
+  },
+  "Split": {
+   "enum": [
+    "train",
+    "calib",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "Truth": {
+   "properties": {
+    "events": {
+     "items": {
+      "$ref": "#/$defs/TruthEvent"
+     },
+     "title": "Events",
+     "type": "array"
+    },
+    "vendor_admits_slip_on": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Vendor Admits Slip On"
+    }
+   },
+   "required": [
+    "events"
+   ],
+   "title": "Truth",
+   "type": "object"
+  },
+  "TruthEvent": {
+   "properties": {
+    "milestone": {
+     "$ref": "#/$defs/MilestoneType"
+    },
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "milestone",
+    "date"
+   ],
+   "title": "TruthEvent",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "scenario_id": {
+   "title": "Scenario Id",
+   "type": "string"
+  },
+  "seed": {
+   "title": "Seed",
+   "type": "integer"
+  },
+  "split": {
+   "$ref": "#/$defs/Split"
+  },
+  "project": {
+   "$ref": "#/$defs/ScenarioProject"
+  },
+  "start_sim_time": {
+   "format": "date",
+   "title": "Start Sim Time",
+   "type": "string"
+  },
+  "horizon_days": {
+   "default": 120,
+   "title": "Horizon Days",
+   "type": "integer"
+  },
+  "items": {
+   "items": {
+    "$ref": "#/$defs/ScenarioItem"
+   },
+   "title": "Items",
+   "type": "array"
+  },
+  "faults": {
+   "$ref": "#/$defs/Faults"
+  },
+  "synthetic": {
+   "default": true,
+   "title": "Synthetic",
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "scenario_id",
+  "seed",
+  "split",
+  "project",
+  "start_sim_time",
+  "items"
+ ],
+ "title": "Scenario",
+ "type": "object"
+}

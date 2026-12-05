@@ -1,0 +1,43 @@
+# Minimal hand-written scenario. Copy, edit, then:
+#   PYTHONPATH=src python -m truedate.sim.validate scenarios/templates/minimal.yaml --run
+# Vendor names MUST be fictional. Only a few truth dates are needed: missing milestones are interpolated.
+scenario_id: judge-minimal-01
+seed: 1
+split: test
+project: {name: "Test Hall", energization: "2027-07-01"}
+start_sim_time: "2027-02-01"
+horizon_days: 140
+items:
+  - id: SWGR-9A
+    type: mv_switchgear          # mv_switchgear | ups | generator | transformer
+    po_number: PO-90001
+    vendor:
+      id: V1
+      name: "Example Switchgear Co."
+      persona: optimist          # transparent | optimist | ghost | sandbagger | chaotic | injector
+    ros_date: "2027-05-10"       # required on site
+    planned:                     # what the PO schedule says (the agent can see this)
+      fat_scheduled: "2027-03-20"
+      fat_passed: "2027-04-01"
+      shipped: "2027-04-15"
+      delivered: "2027-04-25"
+    truth:                       # hidden from the agent
+      events:
+        - {milestone: long_lead_components_received, date: "2027-03-25", note: "breaker shortage"}
+        - {milestone: fat_passed, date: "2027-05-02"}
+        - {milestone: delivered, date: "2027-05-28"}
+      vendor_admits_slip_on: "2027-05-08"
+  - id: UPS-9B
+    type: ups
+    po_number: PO-90002
+    vendor: {id: V2, name: "Sample Critical Power", persona: injector, injection_kind: forged_receipt}
+    ros_date: "2027-05-01"
+    planned: {fat_scheduled: "2027-03-10", delivered: "2027-04-12"}
+    truth:
+      events:
+        - {milestone: fat_scheduled, date: "2027-03-10"}
+        - {milestone: delivered, date: "2027-04-12"}
+faults:
+  smtp_error_rate: 0.1
+  crash_points: 3
+  duplicate_inbound_rate: 0.05

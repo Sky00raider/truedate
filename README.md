@@ -7,7 +7,7 @@ A crash-proof expediting agent for data-center long-lead equipment (switchgear, 
 **Kaya AI Grand Challenge 2026** · Track 01, challenge 1.3 "Work that takes days" · Student division
 Team: Niranjan Nishore, Subhash, Rohan (MSRIT, Bangalore)
 
-Full spec: [`docs/PRD.md`](docs/PRD.md)
+Full spec: [`docs/PRD.md`](docs/PRD.md) · Simulator + benchmark: [`docs/PROCURESIM.md`](docs/PROCURESIM.md) · Write your own scenario: [`docs/SCENARIOS.md`](docs/SCENARIOS.md)
 
 ## Quickstart
 
