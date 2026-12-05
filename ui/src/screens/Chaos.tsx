@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { post, type Status } from "../api";
 import { Badge, Empty, ErrorNote, Section, Stat } from "../components/bits";
+import { PageHeader } from "../components/bits";
 import { fmtDateTime } from "../format";
 import { useData } from "../live";
 
@@ -32,7 +33,8 @@ export default function Chaos({ status, version, refresh }: { status: Status | n
   const last = status.chaos_log[status.chaos_log.length - 1];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-4">
+    <div className="mx-auto max-w-5xl space-y-6">
+      <PageHeader title="Chaos" sub="Break the agent on purpose. Recovery must never repeat an action." />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Kills survived" value={<span className="tabular">{status.kills}</span>} />
         <Stat label="Emails sent" value={<span className="tabular">{status.emails_sent}</span>} />
@@ -58,8 +60,8 @@ export default function Chaos({ status, version, refresh }: { status: Status | n
       </Section>
 
       {last && (
-        <div className="flex items-center gap-3 rounded-lg border border-good/40 bg-good/10 px-4 py-3 text-sm">
-          <span aria-hidden className="text-[#53c556]">✓</span>
+        <div className="flex items-center gap-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm">
+          <span aria-hidden className="text-ink-2">✓</span>
           <span>Last restart recovered in <b className="tabular">{last.recovery_ms} ms</b>: replayed {last.recovery.events_replayed} events,
             reconciled <b>{last.recovery.outbox.reconciled}</b>, resent {last.recovery.outbox.resent}, {last.recovery.due_wakes} wake-ups due.</span>
         </div>
@@ -72,8 +74,8 @@ export default function Chaos({ status, version, refresh }: { status: Status | n
         <ul className="space-y-1.5 text-sm">
           {Object.entries(inv.data?.violations ?? {}).map(([k, v]) => (
             <li key={k} className="flex items-start gap-2">
-              <span className={v.length ? "text-[#ff9b9b]" : "text-[#53c556]"}>{v.length ? "✗" : "✓"}</span>
-              <span>{INV_TEXT[k] ?? k}{v.length > 0 && <div className="text-xs text-[#ffb3b3]">{v.slice(0, 3).join("; ")}</div>}</span>
+              <span className={v.length ? "text-ink" : "text-ink-2"}>{v.length ? "✗" : "✓"}</span>
+              <span>{INV_TEXT[k] ?? k}{v.length > 0 && <div className="text-xs text-ink">{v.slice(0, 3).join("; ")}</div>}</span>
             </li>
           ))}
         </ul>
@@ -82,10 +84,10 @@ export default function Chaos({ status, version, refresh }: { status: Status | n
       <Section title="Restart log">
         {!status.chaos_log.length ? <Empty>No kills yet.</Empty> : (
           <table className="w-full text-xs">
-            <thead><tr className="border-b border-line"><th className="py-1.5">Sim time</th><th>Reason</th><th className="text-right">Recovery</th><th className="text-right">Reconciled</th><th className="text-right">Resent</th></tr></thead>
+            <thead><tr className="border-b border-white/[0.06]"><th className="py-1.5">Sim time</th><th>Reason</th><th className="text-right">Recovery</th><th className="text-right">Reconciled</th><th className="text-right">Resent</th></tr></thead>
             <tbody>
               {status.chaos_log.slice().reverse().map((c, i) => (
-                <tr key={i} className="border-b border-line/50">
+                <tr key={i} className="border-b border-white/[0.06]">
                   <td className="py-1.5 tabular">{fmtDateTime(c.sim_time)}</td><td>{c.reason}</td>
                   <td className="text-right tabular">{c.recovery_ms} ms</td>
                   <td className="text-right tabular">{c.recovery.outbox.reconciled}</td>
@@ -104,8 +106,8 @@ function ChaosBtn({ title, text, onClick, busy, danger }:
   { title: string; text: string; onClick: () => void; busy: boolean; danger?: boolean }) {
   return (
     <button disabled={busy} onClick={onClick}
-            className={`rounded-lg border p-3 text-left transition hover:bg-white/[0.04] disabled:opacity-40 ${danger ? "border-critical/50" : "border-white/10"}`}>
-      <div className={`text-sm font-semibold ${danger ? "text-[#ff9b9b]" : ""}`}>{title}</div>
+            className={`rounded-lg border p-3 text-left transition hover:bg-white/[0.04] disabled:opacity-40 ${danger ? "border-white/20" : "border-white/10"}`}>
+      <div className={`text-sm font-[510] ${danger ? "text-ink" : ""}`}>{title}</div>
       <div className="mt-1 text-xs text-ink-2">{text}</div>
     </button>
   );

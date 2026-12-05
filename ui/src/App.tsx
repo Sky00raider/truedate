@@ -30,35 +30,46 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-page/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-semibold">TrueDate</span>
-            <span className="hidden text-xs text-ink-2 md:inline">Vendors tell you when. TrueDate tells you the truth.</span>
-          </div>
-          <nav className="flex flex-wrap gap-1">
-            {NAV.map(([h, label]) => (
-              <a key={h} href={h} className={`rounded-md px-3 py-1.5 text-sm ${hash.startsWith(h) || (h === "#/control" && route === "item") ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink"}`}>
-                {label}{h === "#/approvals" && status?.pending_approvals ? <span className="ml-1.5 rounded bg-warning px-1.5 text-[11px] font-semibold text-black">{status.pending_approvals}</span> : null}
-              </a>
-            ))}
+      <header className="sticky top-0 z-[100] border-b border-white/[0.06] bg-page/80 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1344px] items-center gap-8 px-4 md:px-7 xl:px-[46px]">
+          <a href="#/control" className="flex items-center gap-2.5">
+            <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-white text-[13px] font-[590] text-page">T</span>
+            <span className="text-[15px] font-[590] tracking-[-0.16px] text-ink">TrueDate</span>
+          </a>
+          <nav className="flex flex-wrap items-center gap-1">
+            {NAV.map(([h, label]) => {
+              const active = hash.startsWith(h) || (h === "#/control" && route === "item");
+              return (
+                <a key={h} href={h}
+                   className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] transition-colors ${active ? "bg-white/[0.07] text-ink" : "text-ink-2 hover:bg-white/[0.04] hover:text-ink"}`}>
+                  {label}
+                  {h === "#/approvals" && status?.pending_approvals
+                    ? <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-[590] text-page tabular">{status.pending_approvals}</span>
+                    : null}
+                </a>
+              );
+            })}
           </nav>
-          <div className="ml-auto flex items-center gap-3 text-xs text-ink-2">
-            {status && <span className="tabular">sim {fmtDateTime(status.sim_time)} · {status.events} events · ${status.usage.cost_usd.toFixed(3)} LLM</span>}
+          <div className="ml-auto hidden items-center gap-4 text-xs text-ink-2 lg:flex">
+            {status && <span className="tabular">Sim {fmtDateTime(status.sim_time)}</span>}
+            {status && <span className="tabular">{status.events.toLocaleString()} events</span>}
+            {status && <span className="tabular">${status.usage.cost_usd.toFixed(3)} LLM</span>}
             <span className="flex items-center gap-1.5">
-              <span className={`inline-block h-2 w-2 rounded-full ${connected ? "bg-good" : "bg-critical"}`} />
-              {connected ? "live" : "reconnecting"}
+              <span className={`inline-block h-1.5 w-1.5 rounded-full ${connected ? "bg-ink" : "border border-ink-2"}`} />
+              {connected ? "Live" : "Reconnecting"}
             </span>
           </div>
         </div>
-        {status?.last_error && <div className="bg-serious/15 px-5 py-1 text-xs text-serious">Agent: {status.last_error} (retrying)</div>}
+        {status?.last_error && (
+          <div className="border-t border-white/[0.06] px-[46px] py-1.5 text-xs text-body"><span aria-hidden>⚠</span> Agent: {status.last_error} (retrying)</div>
+        )}
       </header>
-      <main className="mx-auto max-w-[1400px] px-5 py-5">
+      <main className="mx-auto max-w-[1344px] px-4 py-10 md:px-7 xl:px-[46px]">
         {route === "intake" && <Intake status={status} go={go} refresh={refresh} />}
         {route === "control" && <ControlRoom status={status} version={version} go={go} refresh={refresh} />}
         {route === "item" && itemId && <ItemDetail id={itemId} version={version} go={go} />}
         {route === "approvals" && <Approvals version={version} refresh={refresh} go={go} />}
-        {route === "log" && <ActionLog version={version} />}
+        {route === "log" && <ActionLog version={version} status={status} />}
         {route === "chaos" && <Chaos status={status} version={version} refresh={refresh} />}
         {route === "bench" && <BenchScreen version={version} />}
       </main>

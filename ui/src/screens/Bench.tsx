@@ -1,5 +1,6 @@
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Empty, ErrorNote, Section, Stat } from "../components/bits";
+import { PageHeader } from "../components/bits";
 import { useData } from "../live";
 
 type Bench = {
@@ -24,7 +25,8 @@ export default function BenchScreen({ version }: { version: number }) {
   if (data.chaos) dups.unshift({ agent: "TrueDate (chaos run)", dups: data.chaos.duplicate_effects });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
+      <PageHeader title="Benchmark" sub="TrueDate vs baselines on held-out ProcureSim scenarios." />
       {data.chaos && (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Stat label="Chaos scenarios" value={<span className="tabular">{data.chaos.scenarios}</span>} />
@@ -38,13 +40,13 @@ export default function BenchScreen({ version }: { version: number }) {
         <Section title="Duplicate vendor emails under crashes (lower is better)">
           <ResponsiveContainer width="100%" height={60 + dups.length * 36}>
             <BarChart data={dups} layout="vertical" margin={{ left: 8, right: 48 }}>
-              <CartesianGrid stroke="#303030" horizontal={false} />
-              <XAxis type="number" stroke="#474747" tick={{ fill: "#9c9c9c", fontSize: 11 }} allowDecimals={false} />
-              <YAxis type="category" dataKey="agent" width={170} stroke="#474747" tick={{ fill: "#efefef", fontSize: 12 }} />
-              <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} contentStyle={{ background: "#111", border: "1px solid rgba(255,255,255,.1)" }}
+              <CartesianGrid stroke="rgba(255,255,255,0.05)" horizontal={false} />
+              <XAxis type="number" stroke="#23252a" tick={{ fill: "#62666d", fontSize: 11 }} allowDecimals={false} />
+              <YAxis type="category" dataKey="agent" width={170} stroke="#23252a" tick={{ fill: "#d0d6e0", fontSize: 12 }} />
+              <Tooltip cursor={{ fill: "rgba(255,255,255,0.03)" }} contentStyle={{ background: "#161718", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, fontSize: 12 }}
                        formatter={(v) => [v, "duplicate emails"]} />
-              <Bar dataKey="dups" fill="#338ced" radius={[0, 4, 4, 0]} barSize={18} minPointSize={3} isAnimationActive={false}>
-                <LabelList dataKey="dups" position="right" fill="#efefef" fontSize={12} />
+              <Bar dataKey="dups" fill="#5e6ad2" radius={[0, 4, 4, 0]} barSize={18} minPointSize={3} isAnimationActive={false}>
+                <LabelList dataKey="dups" position="right" fill="#d0d6e0" fontSize={12} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -55,9 +57,9 @@ export default function BenchScreen({ version }: { version: number }) {
         {!head ? <Empty>No benchmark yet. Run <code>make bench-all</code>.</Empty> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="border-b border-line">{head.map((h) => <th key={h} className="py-2 pr-4">{h}</th>)}</tr></thead>
+              <thead><tr className="border-b border-white/[0.06]">{head.map((h) => <th key={h} className="py-2 pr-4">{h}</th>)}</tr></thead>
               <tbody>{body.map((r) => (
-                <tr key={r[0]} className="border-b border-line/50">{r.map((c, i) => <td key={i} className={`py-1.5 pr-4 ${i ? "tabular" : ""}`}>{c}</td>)}</tr>
+                <tr key={r[0]} className="border-b border-white/[0.06]">{r.map((c, i) => <td key={i} className={`py-1.5 pr-4 ${i ? "tabular" : ""}`}>{c}</td>)}</tr>
               ))}</tbody>
             </table>
           </div>
