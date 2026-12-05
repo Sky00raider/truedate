@@ -34,6 +34,9 @@ What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late J
 | 4:40 to 5:00 | Mini-Amber terminal (Sagar) | Another Claude agent delegates the job over MCP and asks "which items are at risk?" Close: "A capability for Amber, plus a flight simulator to test it." |
 
 ## Prep checklist
+- [ ] Backup if the UI isn't ready: terminal + Mailpit side by side.
+      `docker compose up mailpit`, then `truedate live --fresh --seconds-per-day 2 --llm` (Claude mode, needs API key) or without `--llm` (free).
+      Then `truedate explain SWGR-1A --date 2027-03-01` for the "why" shot. `truedate demo` for the one-screen summary
 - [ ] `make up` (Mailpit + API), `make sim-live` with `--renderer llm` (needs API key) or `template`
 - [ ] Run the demo once fully, note: SWGR-1A P10/P50/P90 on Feb 15, first flag date, number of kills, dedup hits
 - [ ] `make bench-all && make plots` after TrueDate is registered (charts then include TrueDate in blue)

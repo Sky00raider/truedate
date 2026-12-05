@@ -166,7 +166,8 @@ class World:
             self.mailbox.set_chaos(0)
 
     # ------------------------------------------------------------------
-    def run(self, agent: AgentAdapter) -> RunResult:
+    def run(self, agent: AgentAdapter, seconds_per_day: float = 0.0, on_day=None) -> RunResult:
+        """seconds_per_day > 0 paces the run in wall time (live demo). on_day(world, agent) is called daily."""
         t0 = time.perf_counter()
         res = RunResult(scenario_id=self.sc.scenario_id, agent=getattr(agent, "name", type(agent).__name__))
         trap = CrashTrapMailbox(self.mailbox)
@@ -180,6 +181,10 @@ class World:
                     k: {"p10": f.truedate.p10.isoformat(), "p50": f.truedate.p50.isoformat(),
                         "p90": f.truedate.p90.isoformat(), "p_miss_ros": f.p_miss_ros,
                         "needs_human": f.needs_human} for k, f in fc.items()}})
+                if on_day:
+                    on_day(self, agent)
+                if seconds_per_day:
+                    time.sleep(seconds_per_day)
                 jump = self.faults.clock_jump(self.clock.today())
                 if jump:
                     self._ev("clock_jump", days=jump)
