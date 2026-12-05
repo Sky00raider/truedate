@@ -3,6 +3,7 @@
     truedate demo                                   # run the demo scenario, TrueDate vs trusting baseline
     truedate explain SWGR-1A --date 2027-03-01      # what TrueDate believed about an item on a date, and why
     truedate explain UPS-6B --date 2027-02-24 --scenario scenarios/demo.yaml
+    truedate live --fresh --seconds-per-day 2 [--llm]   # needs Mailpit (docker compose up mailpit)
 """
 from __future__ import annotations
 
@@ -112,6 +113,41 @@ def explain(scenario_path: str, item_id: str, on: date) -> None:
     print()
 
 
+def live(scenario_path: str, seconds_per_day: float, llm: bool, fresh: bool, until: date | None) -> None:
+    """Agent + vendor bots on a real Mailpit, paced in wall time. Watch http://localhost:8025."""
+    import os
+    from truedate.agent import TrueDateAgent
+    from truedate.brain.extractor import LLMExtractor, RuleExtractor
+    from truedate.sim.mailpit_client import MailpitMailbox
+    from truedate.sim.vendors import LLMRenderer, TemplateRenderer
+    mb = MailpitMailbox(smtp_host=os.getenv("MAILPIT_SMTP_HOST", "localhost"),
+                        smtp_port=int(os.getenv("MAILPIT_SMTP_PORT", "1025")),
+                        api=os.getenv("MAILPIT_API", "http://localhost:8025"))
+    if fresh:
+        mb.clear()
+    sc = Scenario.load(scenario_path)
+    if until:
+        sc.horizon_days = max(1, (until - sc.start_sim_time).days + 1)
+    agent = TrueDateAgent(extractor=LLMExtractor() if llm else RuleExtractor())
+    world = World(sc, mailbox=mb, renderer=LLMRenderer() if llm else TemplateRenderer())
+    print(f"Live: {sc.project.name}, {seconds_per_day}s per sim day, {'Claude' if llm else 'rule'} mode. "
+          f"Inbox: {os.getenv('MAILPIT_API', 'http://localhost:8025')}")
+
+    def on_day(w, a):
+        fcs = a.forecasts(w.clock.now())
+        risky = [f"{k} P50 {_fmt(f.truedate.p50)} miss {f.p_miss_ros:.0%}" for k, f in fcs.items() if f.p_miss_ros >= 0.6]
+        evs = [e["kind"] for e in w.log if e["date"] == w.clock.today().isoformat()]
+        print(f"{w.clock.today():%b %d}  mails {len(w.mailbox.all()):4}  " + ("; ".join(risky) or "all on track")
+              + (f"  [{', '.join(evs)}]" if evs else ""))
+    res = world.run(agent, seconds_per_day=seconds_per_day, on_day=on_day)
+    u = agent.usage()
+    print(f"\nDone. error={res.error} llm_calls={u['llm_calls']} tokens in/out={u['input_tokens']}/{u['output_tokens']} "
+          f"reconciled={u['reconciled']} smtp_retries={u['smtp_retries']}")
+    if llm:
+        r = world.bots and next(iter(world.bots.values())).renderer
+        print(f"vendor renderer: {getattr(r, 'stats', {})}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="truedate")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -121,9 +157,17 @@ def main() -> None:
     e.add_argument("item")
     e.add_argument("--date", required=True, type=date.fromisoformat)
     e.add_argument("--scenario", default="scenarios/demo.yaml")
+    lv = sub.add_parser("live", help="agent + vendor bots on a running Mailpit, paced in wall time")
+    lv.add_argument("--scenario", default="scenarios/demo.yaml")
+    lv.add_argument("--seconds-per-day", type=float, default=2.0)
+    lv.add_argument("--llm", action="store_true", help="Claude reads vendor mail and writes vendor emails (needs ANTHROPIC_API_KEY)")
+    lv.add_argument("--fresh", action="store_true", help="clear Mailpit first")
+    lv.add_argument("--until", type=date.fromisoformat, help="stop at this sim date")
     a = ap.parse_args()
     if a.cmd == "demo":
         demo(a.scenario)
+    elif a.cmd == "live":
+        live(a.scenario, a.seconds_per_day, a.llm, a.fresh, a.until)
     else:
         explain(a.scenario, a.item, a.date)
 
