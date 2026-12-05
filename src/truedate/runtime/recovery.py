@@ -117,7 +117,11 @@ def recover(db_path: str | Path, mailbox, agent_email: str, now: Optional[dateti
     """Boot sequence. Safe to call any number of times (each call is a fresh process)."""
     rt = Runtime(EventStore(db_path, kill_hook=kill_hook), mailbox, agent_email)
     if now is not None:
-        rt.last_recovery = {"outbox": rt.outbox.reconcile_dispatching(now),
-                            "due_wakes": len(rt.scheduler.due_wakes(now)),
-                            "events_replayed": rt.rm.last_seq}
+        try:
+            rt.last_recovery = {"outbox": rt.outbox.reconcile_dispatching(now),
+                                "due_wakes": len(rt.scheduler.due_wakes(now)),
+                                "events_replayed": rt.rm.last_seq}
+        except BaseException:  # killed mid-recovery: release the file, the next boot starts over
+            rt.close()
+            raise
     return rt

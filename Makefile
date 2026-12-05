@@ -1,4 +1,4 @@
-.PHONY: setup up down test bench bench-all sim-live plots chaos scenarios
+.PHONY: setup up down api test bench bench-all sim-live plots chaos scenarios
 
 setup:        ## local dev env
 	uv venv && uv pip install -e ".[dev]"
@@ -8,6 +8,9 @@ up:           ## mailpit + api
 
 down:
 	docker compose down
+
+api:          ## API + MCP locally (needs Mailpit: docker compose up -d mailpit)
+	uv run uvicorn truedate.api.app:create_app --factory --port 8000 --reload
 
 test:
 	uv run pytest -q

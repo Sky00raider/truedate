@@ -23,7 +23,7 @@ AGENT = "expediting@truedate.local"
 
 def _up() -> bool:
     try:
-        return httpx.get(f"{API}/api/v1/info", timeout=1).status_code == 200
+        return httpx.get(f"{API}/api/v1/info", timeout=3).status_code == 200
     except httpx.HTTPError:
         return False
 

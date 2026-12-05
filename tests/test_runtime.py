@@ -318,9 +318,10 @@ def test_property_invariants_hold_under_random_kills(tmp_path_factory, ops, kill
                 inner.fail_next_sends = 1
             elif op == "next_day":
                 now += timedelta(days=1)
-        except AgentKilled:
+        except AgentKilled:  # may hit mid-op or mid-recovery
             mb.armed = False
-            rt.close()
+            if rt is not None:
+                rt.close()
             rt = None
     if rt is None:
         rt = recover(db, mb, AGENT, now=now)

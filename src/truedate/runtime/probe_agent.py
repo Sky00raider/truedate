@@ -29,17 +29,19 @@ from .recovery import Runtime, recover
 ORDER = ["submittal_approved", "production_slot_confirmed", "long_lead_components_received",
          "fabrication_started", "fabrication_complete", "fat_scheduled", "fat_passed",
          "release_for_shipment", "freight_booked", "shipped", "delivered"]
-HUMAN_LAG = timedelta(days=1)  # simulated human approves pending approvals after this lag
+HUMAN_LAG = timedelta(days=1)
+MIN_ASK_GAP = timedelta(days=3)  # cadence: at most one evidence request per item every 3 sim-days  # simulated human approves pending approvals after this lag
 
 
 class RuntimeProbeAgent:
     name = "truedate_runtime"
 
     def __init__(self, kill_rate: float = 0.0, seed: int = 0, db_dir: Optional[str] = None,
-                 auto_approve: bool = True):
+                 auto_approve: bool = True, db_path: Optional[str] = None):
         self.kill_rate, self.auto_approve = kill_rate, auto_approve
         self.rng = random.Random(seed)          # the chaos monkey's dice, not agent state
         self._db_dir = db_dir
+        self._db_path = db_path
         self._tmp: Optional[tempfile.TemporaryDirectory] = None
         self.rt: Optional[Runtime] = None
         self._armed = False
@@ -48,13 +50,16 @@ class RuntimeProbeAgent:
     # ---- lifecycle -------------------------------------------------------------
     def start(self, view: dict, mailbox, agent_email: str, clock) -> None:
         self.view, self.mailbox, self.email, self.clock = view, mailbox, agent_email, clock
-        if self._db_dir is None:
-            self._tmp = tempfile.TemporaryDirectory(prefix="truedate-")
-            self._db_dir = self._tmp.name
-        self.db_path = str(Path(self._db_dir) / f"{view['scenario_id']}.db")
+        if self._db_path:
+            self.db_path = self._db_path
+        else:
+            if self._db_dir is None:
+                self._tmp = tempfile.TemporaryDirectory(prefix="truedate-")
+                self._db_dir = self._tmp.name
+            self.db_path = str(Path(self._db_dir) / f"{view['scenario_id']}.db")
         self.items = {it["id"]: it for it in view["items"]}
         self.by_vendor = {it["vendor"]["contact_email"]: it["id"] for it in view["items"]}
-        self.job_id = f"J-{view['scenario_id']}"
+        self.job_id = view.get("job_id") or f"J-{view['scenario_id']}"
 
     def crash(self) -> None:
         if self.rt is not None:
@@ -80,10 +85,16 @@ class RuntimeProbeAgent:
         try:
             rt = self._ensure_runtime(now)
             self._ensure_job(rt, now)
-            rt.ingest_inbound(now, lambda m: self.by_vendor.get(m.from_addr))
+            new_mail = rt.ingest_inbound(now, lambda m: self.by_vendor.get(m.from_addr))
+            handled: set[str] = set()
+            for item_id in sorted({m["item_id"] for m in new_mail if m.get("item_id") in self.items}):
+                self._handle_item(rt, item_id, now)  # new vendor mail wakes its item right away
+                handled.add(item_id)
             for wake in rt.scheduler.due_wakes(now):
                 item_id = wake["target"].split(":", 1)[1]
-                self._handle_item(rt, item_id, now)
+                if item_id in self.items and item_id not in handled:
+                    self._handle_item(rt, item_id, now)
+                    handled.add(item_id)
                 rt.scheduler.mark_woke(wake["wake_id"], now)
             if self.auto_approve:
                 for ap in rt.approvals.pending():
@@ -95,16 +106,22 @@ class RuntimeProbeAgent:
             self._armed = False
 
     def _ensure_job(self, rt: Runtime, now: datetime) -> None:
-        if self.job_id in rt.rm.jobs and rt.rm.jobs[self.job_id].get("status") == "running":
-            return
-        plan = {"items": list(self.items)}
-        with rt.store.transaction() as tx:  # one atomic boot record
-            tx.append(Event(stream=f"job:{self.job_id}", type=EventType.JOB_CREATED, sim_time=now,
-                            payload={"job_id": self.job_id, "text": f"Expedite {self.view['project']['name']}"}))
-            tx.append(Event(stream=f"job:{self.job_id}", type=EventType.PLAN_CONFIRMED, sim_time=now,
-                            payload={"job_id": self.job_id, "plan": plan}))
+        """Idempotent boot: JobCreated / PlanConfirmed / first wake per item, each only if missing.
+        (The API may already have recorded JobCreated + PlanProposed + PlanConfirmed.)"""
+        stream = f"job:{self.job_id}"
+        job = rt.rm.jobs.get(self.job_id)
+        if job is None or job.get("status") != "running":
+            with rt.store.transaction() as tx:
+                if job is None:
+                    tx.append(Event(stream=stream, type=EventType.JOB_CREATED, sim_time=now,
+                                    payload={"job_id": self.job_id,
+                                             "text": f"Expedite {self.view['project']['name']}"}))
+                tx.append(Event(stream=stream, type=EventType.PLAN_CONFIRMED, sim_time=now,
+                                payload={"job_id": self.job_id, "plan": {"items": list(self.items)}}))
+        armed = {w["target"] for w in rt.rm.wakes.values()}
         for item_id in self.items:
-            rt.scheduler.schedule_wake(f"item:{item_id}", now, now)
+            if f"item:{item_id}" not in armed:
+                rt.scheduler.schedule_wake(f"item:{item_id}", now, now)
 
     # ---- naive stand-in brain ----------------------------------------------------
     def _naive_forecast(self, rt: Runtime, item_id: str, today: date) -> Forecast:
@@ -144,7 +161,10 @@ class RuntimeProbeAgent:
         it = self.items[item_id]
         planned = it.get("planned", {})
         nxt = next((m for m in ORDER if m in planned and date.fromisoformat(planned[m]) >= today), "delivered")
-        if not rt.outbox.open_for(item_id, ActionKind.SEND_EVIDENCE_REQUEST):
+        last_ask = max((a.created_at for a in rt.rm.actions.values()
+                        if a.item_id == item_id and a.kind == ActionKind.SEND_EVIDENCE_REQUEST), default=None)
+        if (not rt.outbox.open_for(item_id, ActionKind.SEND_EVIDENCE_REQUEST)
+                and (last_ask is None or now - last_ask >= MIN_ASK_GAP)):
             rt.outbox.enqueue(
                 job_id=self.job_id, item_id=item_id, kind=ActionKind.SEND_EVIDENCE_REQUEST, sim_time=now,
                 milestone=nxt, reason=f"probe: ask for proof of {nxt}",

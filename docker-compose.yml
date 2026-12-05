@@ -15,8 +15,9 @@ services:
 
   sim:
     build: .
-    command: python -m truedate.sim.run
+    command: python -m truedate.sim.run --scenario scenarios/demo.yaml --seconds-per-day 3
     env_file: .env
+    volumes: ["./data:/app/data"]   # shares data/sim_clock.json with the api
     depends_on: [mailpit, api]
     profiles: ["sim"]
 
