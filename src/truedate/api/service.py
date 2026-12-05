@@ -137,6 +137,9 @@ class LiveService:
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         with self.lock:
+            last = self.rt.store.read_all(after_seq=max(0, self.rt.store.last_seq() - 1))
+            if last:  # never restart the clock behind the log
+                self.clock._internal = max(self.clock._internal, last[-1].sim_time)
             self._resume_running_job()
 
     # ---- setup ------------------------------------------------------------------

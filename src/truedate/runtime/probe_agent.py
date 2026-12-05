@@ -129,6 +129,7 @@ class RuntimeProbeAgent:
         ros = date.fromisoformat(it["ros_date"])
         planned = it.get("planned", {})
         p50 = date.fromisoformat(planned["delivered"]) if "delivered" in planned else ros
+        claimed = p50 if "delivered" in planned else None
         n_msgs = 0
         for m in sorted((m for m in rt.rm.messages.values() if m.get("direction") == "in"
                          and m.get("item_id") == item_id and not m.get("duplicate_of")),
@@ -138,12 +139,13 @@ class RuntimeProbeAgent:
                 if "deliver" in line.lower():
                     ds = parse_dates(line)
                     if ds:
-                        p50 = max(ds)
+                        p50 = claimed = max(ds)
         p50 = max(p50, today)
         p10, p90 = max(today, p50 - timedelta(days=5)), p50 + timedelta(days=10)
         p_miss = 0.9 if p50 > ros else (0.5 if p90 > ros else 0.1)
         return Forecast(item_id=item_id, as_of=today, truedate=TrueDateBand(p10=p10, p50=p50, p90=p90),
                         ros_date=ros, p_miss_ros=p_miss, confidence=Confidence.LOW, needs_human=p_miss >= 0.6,
+                        vendor_claimed_delivery=claimed,
                         model_version=f"naive-probe:{n_msgs}")
 
     def _ledger_version(self, rt: Runtime, item_id: str) -> int:

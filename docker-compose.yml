@@ -25,6 +25,8 @@ services:
     image: node:20-slim
     working_dir: /ui
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
-    volumes: ["./ui:/ui"]
+    environment: { API_URL: "http://api:8000" }
+    volumes: ["./ui:/ui", "/ui/node_modules"]
     ports: ["5173:5173"]
+    depends_on: [api]
     profiles: ["ui"]

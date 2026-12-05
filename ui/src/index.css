@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Dark "control room" (PRD 14). Chart roles from the validated dark palette (dataviz reference). */
+@theme {
+  --color-page: #0b0b0b;
+  --color-surface: #191919;
+  --color-surface-2: #222222;
+  --color-line: #303030;
+  --color-axis: #474747;
+  --color-ink: #efefef;
+  --color-ink-2: #9c9c9c;
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root { color-scheme: dark; }
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+.tabular { font-variant-numeric: tabular-nums; }
+.card { background: var(--color-surface); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; }
+.btn { border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 6px 12px; font-size: 13px;
+       background: var(--color-surface-2); color: var(--color-ink); }
+.btn:hover { background: #2c2c2c; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--color-series-1); border-color: var(--color-series-1); color: #fff; }
+.btn-primary:hover { background: #2a7fdc; }
+.btn-danger { border-color: var(--color-critical); color: #ffb3b3; }
+th { font-weight: 500; color: var(--color-ink-2); text-align: left; }

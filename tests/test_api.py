@@ -121,9 +121,11 @@ def test_restart_resumes_running_job(tmp_path):
     job = s1.create_job(JOB_TEXT)
     s1.confirm_job(job["job_id"])
     n = len(s1.actions())
+    s1.advance(9)
+    n = len(s1.actions())
     s2 = LiveService(mailbox=mb, **kw)  # new process on the same DB
     assert s2.job_id == job["job_id"] and len(s2.actions()) == n
-    s2.clock._internal = s1.clock.now()
+    assert s2.clock.now() == s1.clock.now()  # clock resumes from the log, not the scenario start
     s2.tick()
     assert len(s2.actions()) == n  # same sim-day: nothing re-sent
 
