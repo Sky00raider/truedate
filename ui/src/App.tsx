@@ -22,8 +22,21 @@ function useHash() {
   return [h, (x: string) => { window.location.hash = x; }] as const;
 }
 
+function ApiDown({ error }: { error: string }) {
+  return (
+    <div className="mb-8 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-5 py-4 text-sm text-body">
+      <div className="mb-1 font-[590] text-ink">Can't reach the TrueDate API</div>
+      <div className="mb-3 text-ink-2">{error}. The UI keeps retrying every 3 seconds.</div>
+      <div className="mb-1">Start the API in another terminal from the repo root:</div>
+      <pre className="mb-2 overflow-x-auto rounded-md bg-black/40 px-3 py-2 text-xs text-ink">docker compose up -d mailpit{"\n"}uv run uvicorn truedate.api.app:create_app --factory --port 8000</pre>
+      <div className="text-xs text-ink-2">Or everything in Docker: <code>docker compose --profile ui up --build</code>.
+        If the API runs elsewhere, start the UI with <code>API_URL=http://host:8000 npm run dev</code>.</div>
+    </div>
+  );
+}
+
 export default function App() {
-  const { status, version, connected, refresh } = useLiveFeed();
+  const { status, version, connected, refresh, apiError } = useLiveFeed();
   const [hash, go] = useHash();
   const route = hash.split("/")[1] ?? "control";
   const itemId = route === "item" ? decodeURIComponent(hash.split("/")[2] ?? "") : null;
@@ -65,6 +78,7 @@ export default function App() {
         )}
       </header>
       <main className="mx-auto max-w-[1344px] px-4 py-10 md:px-7 xl:px-[46px]">
+        {!status && apiError && <ApiDown error={apiError} />}
         {route === "intake" && <Intake status={status} go={go} refresh={refresh} />}
         {route === "control" && <ControlRoom status={status} version={version} go={go} refresh={refresh} />}
         {route === "item" && itemId && <ItemDetail id={itemId} version={version} go={go} />}

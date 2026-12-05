@@ -22,6 +22,18 @@ make test                                             # unit, property and API t
 make chaos                                            # 40 scenarios x random kills -> invariant report (bench/results/chaos.json)
 ```
 
+## Run the control room (UI)
+
+Two terminals from the repo root (works on Windows too; no `make` needed):
+
+```bash
+docker compose up -d mailpit                                        # mail server on :1025 / :8025
+uv run uvicorn truedate.api.app:create_app --factory --port 8000    # terminal 1: API + MCP
+cd ui && npm install && npm run dev                                 # terminal 2: http://localhost:5173
+```
+
+Or all in Docker: `docker compose --profile ui up --build`. If the UI shows "Can't reach the TrueDate API", the API isn't running (or set `API_URL` to where it runs).
+
 Full stack (live demo): `cp .env.example .env` (add `ANTHROPIC_API_KEY`), then `docker compose up --build` for Mailpit (http://localhost:8025) and the API (http://localhost:8000).
 
 Control room (3 terminals, or `docker compose --profile ui --profile sim up --build` for all of it):

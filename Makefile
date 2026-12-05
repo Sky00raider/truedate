@@ -1,4 +1,4 @@
-.PHONY: demo setup up down api test chaos-live bench bench-all sim-live plots chaos scenarios
+.PHONY: demo ui setup up down api test chaos-live bench bench-all sim-live plots chaos scenarios
 
 demo:         ## no API key, no Docker: demo scenario + one explanation
 	uv run truedate demo
@@ -12,6 +12,9 @@ up:           ## mailpit + api
 
 down:
 	docker compose down
+
+ui:           ## control room on http://localhost:5173 (run `make api` in another terminal first)
+	cd ui && npm install && npm run dev
 
 api:          ## API + MCP locally (needs Mailpit: docker compose up -d mailpit)
 	uv run uvicorn truedate.api.app:create_app --factory --port 8000 --reload

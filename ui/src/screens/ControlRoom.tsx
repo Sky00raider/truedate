@@ -13,7 +13,7 @@ export default function ControlRoom({ status, version, go, refresh }:
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  if (!status) return <Empty>Connecting to the TrueDate API…</Empty>;
+  if (!status) return <Empty>Waiting for the TrueDate API…</Empty>;
   if (!status.job_id) return <Empty>No job running. <button className="btn btn-primary ml-2" onClick={() => go("#/intake")}>Start one</button></Empty>;
 
   const today = status.sim_time.slice(0, 10);
