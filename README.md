@@ -9,14 +9,18 @@ Team: Niranjan Nishore, Subhash, Rohan (MSRIT, Bangalore)
 
 Full spec: [`docs/PRD.md`](docs/PRD.md) · Simulator + benchmark: [`docs/PROCURESIM.md`](docs/PROCURESIM.md) · Write your own scenario: [`docs/SCENARIOS.md`](docs/SCENARIOS.md)
 
-## Quickstart
+![ci](https://github.com/Sky00raider/truedate/actions/workflows/ci.yml/badge.svg)
+
+## Quickstart (2 minutes, no API key, no Docker)
 
 ```bash
-cp .env.example .env          # add ANTHROPIC_API_KEY
-make setup                    # uv venv + deps
-docker compose up --build     # mailpit (http://localhost:8025) + api (http://localhost:8000)
-make test
+uv venv && uv pip install -e ".[dev]"
+uv run truedate demo                                  # 6 vendors, crashes, an injection attack
+uv run truedate explain SWGR-1A --date 2027-03-01     # what it believed on that date, and why
+uv run python -m truedate.eval.runner --agents truedate baseline_a baseline_b --split test --workers 4
 ```
+
+Full stack (live demo): `cp .env.example .env` (add `ANTHROPIC_API_KEY`), then `docker compose up --build` for Mailpit (http://localhost:8025) and the API (http://localhost:8000).
 
 ## Repo map and owners
 

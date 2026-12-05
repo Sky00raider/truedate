@@ -1,4 +1,8 @@
-.PHONY: setup up down test bench bench-all sim-live plots chaos scenarios
+.PHONY: demo setup up down test bench bench-all sim-live plots chaos scenarios
+
+demo:         ## no API key, no Docker: demo scenario + one explanation
+	uv run truedate demo
+	uv run truedate explain SWGR-1A --date 2027-03-01
 
 setup:        ## local dev env
 	uv venv && uv pip install -e ".[dev]"
@@ -28,5 +32,5 @@ plots:        ## deck charts -> bench/plots
 	uv run python -m truedate.eval.plots
 	uv run python -m truedate.eval.plots --timeline scenarios/demo.yaml SWGR-1A
 
-chaos:        ## random kills + invariant checks (Subhash)
-	uv run python -m truedate.runtime.invariants
+chaos:        ## strict conformance: kills, SMTP errors, zero duplicates
+	uv run python -m truedate.eval.conformance truedate

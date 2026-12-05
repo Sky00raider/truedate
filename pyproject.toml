@@ -14,9 +14,14 @@ dependencies = [
   "numpy>=2.0",
   "scipy>=1.13",
   "reportlab>=4.2",
+  "pypdf>=5.0",
+  "matplotlib>=3.8",
   "fastmcp>=3.0",
   "python-dotenv>=1.0",
 ]
+
+[project.scripts]
+truedate = "truedate.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
