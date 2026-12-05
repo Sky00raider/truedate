@@ -20,7 +20,7 @@ import os
 import re
 import threading
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -213,7 +213,7 @@ class LiveService:
         t0 = time.perf_counter()
         self.engine.crash()  # every in-memory structure is gone
         rt = self.rt         # boot: replay -> rebuild -> reconcile outbox -> wakes re-armed
-        entry = {"wall_time": datetime.utcnow().isoformat(timespec="seconds"), "sim_time": self.clock.now().isoformat(),
+        entry = {"wall_time": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"), "sim_time": self.clock.now().isoformat(),
                  "reason": reason, "recovery": rt.last_recovery,
                  "recovery_ms": round((time.perf_counter() - t0) * 1000, 1)}
         self.chaos_log.append(entry)
