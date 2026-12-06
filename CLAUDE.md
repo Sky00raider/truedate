@@ -66,6 +66,7 @@ uv run python -m truedate.sim.run --scenario scenarios/demo.yaml --seconds-per-d
 
 ## Gotchas
 - `pypdf` is a hard dependency: without it every vendor PDF is unreadable and the benchmark silently changes
+- No Docker (or Docker's engine erroring): `winget install axllent.mailpit`, run `mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025`, and start the API and sim with `MAILPIT_SMTP_HOST=127.0.0.1 MAILPIT_API=http://127.0.0.1:8025` (`.env.example` uses the Docker hostname `mailpit`)
 - Mailpit canonicalizes header names (`X-Truedate-Key`); `MailpitMailbox` maps them back
 - UI proxies `/api` to `http://127.0.0.1:8000` (not `localhost`: IPv6 `::1` breaks it on Windows)
 - Benchmark runs are deterministic (seeded); a fresh clone reproduces `bench/results/test.md` exactly

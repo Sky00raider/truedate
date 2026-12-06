@@ -11,5 +11,7 @@ export function fmtDate(iso?: string | null): string {
 export const fmtDateTime = (iso?: string | null) => (iso ? `${fmtDate(iso)} ${iso.slice(11, 16)}` : "—");
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 export const daysBetween = (a: string, b: string) => Math.round(day(b) - day(a));
-export const human = (s: string) => s.replace(/_/g, " ");
+// snake_case ids to words, keeping trade acronyms readable ("fat_scheduled" -> "FAT scheduled").
+const ACRONYMS: Record<string, string> = { fat: "FAT", ups: "UPS", mv: "MV", lv: "LV", ros: "ROS", po: "PO", voi: "VoI" };
+export const human = (s: string) => s.replace(/_/g, " ").replace(/\b[a-z]+\b/g, (w) => ACRONYMS[w] ?? w);
 export const shortKey = (k: string) => (k ? `${k.slice(0, 8)}…` : "—");
