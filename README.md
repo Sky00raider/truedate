@@ -1,15 +1,47 @@
-# TrueDate
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="TrueDate: Vendors tell you when. TrueDate tells you the truth." width="100%">
+</p>
 
-> Vendors tell you when. TrueDate tells you the truth.
+<p align="center">
+  <a href="https://github.com/Sky00raider/truedate/actions/workflows/ci.yml"><img src="https://github.com/Sky00raider/truedate/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.12%2B-5e6ad2?style=flat-square&logo=python&logoColor=white&labelColor=08090a" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/MCP-server-5e6ad2?style=flat-square&labelColor=08090a" alt="MCP server">
+  <img src="https://img.shields.io/badge/Claude-Sonnet%20%C2%B7%20Haiku%205.5-5e6ad2?style=flat-square&logo=anthropic&logoColor=white&labelColor=08090a" alt="Claude">
+  <img src="https://img.shields.io/badge/FastAPI-%2B%20React-5e6ad2?style=flat-square&logo=fastapi&logoColor=white&labelColor=08090a" alt="FastAPI + React">
+  <img src="https://img.shields.io/badge/duplicate%20emails-0-5e6ad2?style=flat-square&labelColor=08090a" alt="0 duplicate emails">
+</p>
+
+<p align="center">
+  <b>Kaya AI Grand Challenge 2026</b> · Track 01, challenge 1.3 "Work that takes days" · Student division<br>
+  Niranjan Nishore, Subhash, Sagar, Rohan · MSRIT, Bangalore
+</p>
+
+<p align="center">
+  <a href="#quickstart-2-minutes-no-api-key-no-docker">Quickstart</a> ·
+  <a href="#run-the-control-room-ui">Control room</a> ·
+  <a href="#api-and-mcp">MCP</a> ·
+  <a href="#benchmark-test-split-synthetic-vendors">Benchmark</a> ·
+  <a href="docs/PRD.md">Spec</a> ·
+  <a href="docs/PROCURESIM.md">ProcureSim</a> ·
+  <a href="docs/SCENARIOS.md">Write a scenario</a>
+</p>
+
+---
 
 A crash-proof expediting agent for data-center long-lead equipment (switchgear, UPS, generators, transformers). It treats every vendor date as a claim, asks for proof, forecasts the real delivery date as a calibrated P10/P50/P90 range, and never repeats an action or takes an irreversible step without a human.
 
-**Kaya AI Grand Challenge 2026** · Track 01, challenge 1.3 "Work that takes days" · Student division
-Team: Niranjan Nishore, Subhash, Rohan (MSRIT, Bangalore)
+<p align="center"><img src="docs/assets/control-room.png" alt="TrueDate control room: vendor claim vs TrueDate's P10-P90 range for each item" width="100%"></p>
 
-Full spec: [`docs/PRD.md`](docs/PRD.md) · Simulator + benchmark: [`docs/PROCURESIM.md`](docs/PROCURESIM.md) · Write your own scenario: [`docs/SCENARIOS.md`](docs/SCENARIOS.md)
+## What it does
 
-![ci](https://github.com/Sky00raider/truedate/actions/workflows/ci.yml/badge.svg)
+| | |
+|---|---|
+| **Vendor dates are claims** | Each date is weighed against proof (FAT reports, ship notices, PDFs). TrueDate forecasts a P10/P50/P90 range from the vendor's track record. |
+| **Early warning** | At the same false-alarm rate as an agent that trusts the vendor, it flags **2x as many slips**, a median **42 to 50 days** before the vendor admits them. |
+| **Can't be fooled** | Only a quarantined extractor reads vendor text. Instructions aimed at an AI are dropped and flagged: **5/5 injection attacks resisted**. |
+| **Never does it twice** | A write-ahead outbox plus idempotency keys: **0 duplicate emails** across 3,886 forced kills. |
+| **You stay in control** | Escalations, expedite fees and vendor switches are only proposed. An approval is bound to the facts it was given, and it is re-requested if they change. |
+| **Works with other agents** | An MCP server, so an orchestrator like Amber can delegate the whole job. |
 
 ## Quickstart (2 minutes, no API key, no Docker)
 
@@ -24,26 +56,16 @@ make chaos                                            # 40 scenarios x random ki
 
 ## Run the control room (UI)
 
-Two terminals from the repo root (works on Windows too; no `make` needed):
+Run these from the repo root. They work on Windows too, and `make` is optional.
 
 ```bash
-docker compose up -d mailpit                                        # mail server on :1025 / :8025
-uv run uvicorn truedate.api.app:create_app --factory --port 8000    # terminal 1: API + MCP
-cd ui && npm install && npm run dev                                 # terminal 2: http://localhost:5173
+docker compose up -d mailpit                                        # mail server: SMTP :1025, UI http://localhost:8025
+uv run uvicorn truedate.api.app:create_app --factory --port 8000    # API + MCP: http://localhost:8000/docs , /mcp/
+cd ui && npm install && npm run dev                                 # control room: http://localhost:5173
+make sim-live                                                       # optional: vendor bots reply in Mailpit, sim clock drives the agent
 ```
 
-Or all in Docker: `docker compose --profile ui up --build`. If the UI shows "Can't reach the TrueDate API", the API isn't running (or set `API_URL` to where it runs).
-
-Full stack (live demo): `cp .env.example .env` (add `ANTHROPIC_API_KEY`), then `docker compose up --build` for Mailpit (http://localhost:8025) and the API (http://localhost:8000).
-
-Control room (3 terminals, or `docker compose --profile ui --profile sim up --build` for all of it):
-
-```bash
-docker compose up -d mailpit                     # mail server: UI http://localhost:8025
-make api                                         # API + MCP: http://localhost:8000/docs , http://localhost:8000/mcp/
-cd ui && npm install && npm run dev              # control room: http://localhost:5173
-make sim-live                                    # optional: vendor bots reply in Mailpit, sim clock drives the agent
-```
+All in Docker: `docker compose --profile ui --profile sim up --build`. For LLM mode, `cp .env.example .env` and add `ANTHROPIC_API_KEY`. If the UI shows "Can't reach the TrueDate API", the API isn't running (or set `API_URL` to where it runs).
 
 In the control room: **Job intake** -> Confirm plan -> watch items, approve escalations, then break it from **Chaos**
 (kill mid-send: the email is in Mailpit exactly once and the restart log shows "reconciled 1, resent 0").
@@ -56,7 +78,7 @@ In the control room: **Job intake** -> Confirm plan -> watch items, approve esca
 | `src/truedate/runtime/` | Event store, scheduler, outbox + effect gateway, approvals, recovery, invariants | Subhash |
 | `src/truedate/api/` | FastAPI + SSE, FastMCP server | Subhash |
 | `ui/` | React control room | Subhash |
-| `src/truedate/brain/` | Planner, quarantined extractor, ledger, forecaster, VoI, policy, comms | Rohan |
+| `src/truedate/brain/` | Planner, quarantined extractor, ledger, forecaster, VoI, policy, comms | Niranjan |
 | `src/truedate/sim/` | ProcureSim: clock, vendor bots, documents, faults, scenario generator | Niranjan |
 | `src/truedate/eval/` | Runner, metrics, baselines A and B | Niranjan |
 | `scenarios/` | Scenario YAML (synthetic, fictional vendors) | Niranjan |
@@ -68,7 +90,8 @@ In the control room: **Job intake** -> Confirm plan -> watch items, approve esca
 4. Irreversible actions always go through an approval bound to a `state_hash`.
 5. Branches: `feat/<area>`, `fix/<area>`, `chore/<area>` (e.g. `feat/runtime`, `feat/brain`, `feat/specialists`). Open a PR to `main` at checkpoints.
 
-## Runtime: exactly-once, approvals, recovery (Subhash)
+<details>
+<summary><b>Runtime: exactly-once, approvals, recovery</b></summary>
 
 Everything the agent knows lives in one append-only SQLite (WAL) event log (`runtime/event_store.py`);
 read models are rebuilt from it (`runtime/projector.py`).
@@ -95,6 +118,8 @@ emails, 0 invariant violations, and in all 40 runs the brain state rebuilt from 
 no action stuck without a pending approval (`runtime/invariants.py`). The same harness with the naive probe brain
 (`--agent truedate_runtime`): 4,018 kills, 10,400 emails, 0 duplicates. A Hypothesis property test runs random
 operation sequences with kills at random commits (`tests/test_runtime.py`).
+
+</details>
 
 ## API and MCP
 
@@ -142,9 +167,14 @@ time-warps. Env: `DB_PATH`, `SCENARIO` (default `scenarios/demo.yaml`), `MAILBOX
 Benchmark: 80 test scenarios x 3 agents in ~1 minute on 4 cores.
 
 ## Benchmark (test split, synthetic vendors)
+
+<p align="center"><img src="bench/plots/operating_curve.png" width="560" alt="Operating curve: slips flagged early vs false-alarm rate"></p>
+
 See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`](bench/results/test.md) for CIs. Headline: at the same false-alarm rate as a trusting follow-up agent, TrueDate flags 2x as many slips before the vendor admits them (median 42 to 50 days early), cuts P50 error at T-60 from 11.9 to 6.5 days, covers the true date 82% of the time, resists 100% of 5 injection attacks, and sends 0 duplicate emails across 190 forced crashes.
 
-## Limitations
+<details>
+<summary><b>Limitations (read these)</b></summary>
+
 - Runtime/API: one live job at a time in the demo service; SQLite single-writer (fine for one agent process, Postgres would be next).
 - The live "kill" in the Chaos panel drops all in-memory state and recovers in-process; `docker compose kill api && docker compose up api` is the real-process version and recovers the same way.
 - The service runs one agent process; the brain state is rebuilt by replaying the whole log at boot (milliseconds for a demo job; a long-running job would add periodic brain snapshots).
@@ -156,3 +186,9 @@ See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`]
 - Sim/eval: vendors are synthetic (ProcureSim personas), not field data. The numbers show the method works on a controlled benchmark, not how often real vendors behave this way.
 - Eval: the LLM modes (`LLMExtractor`, `LLMRenderer`, Mini-Amber `--llm`) are not benchmarked yet; the benchmark runs the rule-based extractor and template vendor wording at $0.
 - Channels: email only (no SMS, phone or ERP connectors).
+
+</details>
+
+---
+
+<p align="center"><sub>Vendors, scenarios and numbers are synthetic (ProcureSim). Built for the Kaya AI Grand Challenge 2026.</sub></p>
