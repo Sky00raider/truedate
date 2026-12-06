@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import math
 import os
 import sys
 import time
@@ -60,6 +61,11 @@ def _args(args: dict) -> str:
 
 def _say(line: str = "") -> None:
     print(line, flush=True)
+
+
+def _pct(p: float) -> str:
+    """Round half up like the control room UI (Math.round), so 0.905 reads 91% in both."""
+    return f"{math.floor(p * 100 + 0.5)}%"
 
 
 def _date(d: Optional[str]) -> str:
@@ -186,7 +192,7 @@ async def run_scripted(client, advance_days: int = 0, advance: Optional[Callable
     _say(f"  {'Item':<9}{'Vendor':<32}{'Vendor says':>12}{'TrueDate P50':>14}{'ROS':>8}{'P(miss)':>9}")
     for it in items:
         _say(f"  {it['id']:<9}{_short(it['vendor'], 30):<32}{_date(it.get('vendor_claimed_delivery')):>12}"
-             f"{_date(it['truedate']['p50']):>14}{_date(it['ros_date']):>8}{it['p_miss_ros']:>9.0%}")
+             f"{_date(it['truedate']['p50']):>14}{_date(it['ros_date']):>8}{_pct(it['p_miss_ros']):>9}")
 
     why: dict = {}
     if items:
@@ -197,7 +203,7 @@ async def run_scripted(client, advance_days: int = 0, advance: Optional[Callable
         band = why["truedate"]
         _say(f"  <- TrueDate P50 {_date(band['p50'])} (P10 {_date(band['p10'])} to P90 {_date(band['p90'])}), "
              f"ROS {_date(top['ros_date'])}, vendor says {_date(top.get('vendor_claimed_delivery'))}")
-        _say(f"     P(miss ROS) {why['p_miss_ros']:.0%}, confidence {why['confidence']}")
+        _say(f"     P(miss ROS) {_pct(why['p_miss_ros'])}, confidence {why['confidence']}")
         drivers = sorted(why.get("drivers") or [], key=lambda d: -abs(d.get("effect_days", 0)))[:3]
         if drivers:
             _say("     Top drivers:")
