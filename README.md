@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="TrueDate: Vendors tell you when. TrueDate tells you the truth." width="100%">
+  <img src="docs/assets/truedate-banner.svg" alt="TrueDate: Vendors tell you when. TrueDate tells you the truth." width="100%">
 </p>
 
 <p align="center">
