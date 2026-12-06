@@ -1,8 +1,30 @@
 import { useState } from "react";
 import { post, type Approval } from "../api";
 import { Badge, Empty, ErrorNote, PageHeader, Section, StatusPill } from "../components/bits";
-import { fmtDate, fmtDateTime, human } from "../format";
+import { fmtDate, fmtDateTime, human, pct } from "../format";
 import { useData } from "../live";
+
+// Re-requests carry the re-request cause as their reason ("approval expired"); the badge already says that.
+const REREQUEST = new Set(["approval expired", "facts changed since approval"]);
+
+const LABEL: Record<string, string> = { p50: "TrueDate P50", p_miss_ros: "P(miss ROS)" };
+const label = (k: string) => LABEL[k] ?? human(k);
+
+function fact(k: string, v: unknown): string {
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return fmtDate(v);
+  if (k === "p_miss_ros" && typeof v === "number") return pct(v);
+  return String(v);
+}
+
+// Why the agent wants this, from the facts the approval is bound to (current, unlike an old reason string).
+function why(a: Approval): string | null {
+  const s = a.snapshot ?? {};
+  const p = typeof s.p_miss_ros === "number" ? s.p_miss_ros : null;
+  const ros = a.action.payload.ros_date as string | undefined;
+  if (p === null || !s.p50) return a.reason && !REREQUEST.has(a.reason) ? a.reason : null;
+  return `${pct(p)} chance of missing the required-on-site date: TrueDate P50 ${fmtDate(String(s.p50))}` +
+    (ros ? ` vs needed on site ${fmtDate(ros)}` : "");
+}
 
 export default function Approvals({ version, refresh, go }: { version: number; refresh: () => void; go: (h: string) => void }) {
   const { data, error } = useData<Approval[]>("/approvals", version);
@@ -39,7 +61,7 @@ export default function Approvals({ version, refresh, go }: { version: number; r
                   : <Badge title={`replaces ${a.replaces}`}>re-requested: previous one expired</Badge>)}
                 <span className="ml-auto text-xs text-ink-2 tabular">requested {fmtDateTime(a.requested_at)} · expires {fmtDateTime(a.expires_at)}</span>
               </div>
-              <div className="mt-2 text-sm text-ink-2">{a.reason}</div>
+              {why(a) && <div className="mt-2 text-sm text-ink-2">{why(a)}</div>}
               {a.diff && Object.keys(a.diff).length > 0 && (
                 <div className="mt-2 rounded-md border border-white/20 bg-white/[0.06] px-3 py-2 text-sm">
                   <div className="mb-1 text-xs font-[510] text-ink">⟲ Since the last request</div>
@@ -50,11 +72,11 @@ export default function Approvals({ version, refresh, go }: { version: number; r
               )}
               <div className="mt-3 grid gap-3 text-sm md:grid-cols-3">
                 <div><div className="text-xs text-ink-2">Facts this approval is bound to</div>
-                  {Object.entries(a.snapshot ?? {}).map(([k, v]) => <div key={k} className="tabular">{human(k)}: <b>{String(v)}</b></div>)}
+                  {Object.entries(a.snapshot ?? {}).map(([k, v]) => <div key={k} className="tabular">{label(k)}: <b>{fact(k, v)}</b></div>)}
                   <div className="mt-1 font-mono text-[10px] text-ink-2" title={a.state_hash}>state {a.state_hash.slice(0, 12)}…</div>
                 </div>
                 <div><div className="text-xs text-ink-2">Action payload</div>
-                  {Object.entries(a.action.payload).map(([k, v]) => <div key={k} className="tabular">{human(k)}: <b>{String(v)}</b></div>)}
+                  {Object.entries(a.action.payload).map(([k, v]) => <div key={k} className="tabular">{label(k)}: <b>{fact(k, v)}</b></div>)}
                 </div>
                 <div><div className="text-xs text-ink-2">Schedule impact</div>
                   <div>Current P50 <b className="tabular">{fmtDate(a.current_forecast?.p50)}</b></div>
