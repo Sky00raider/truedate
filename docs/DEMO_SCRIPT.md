@@ -31,7 +31,7 @@ What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late J
 | 3:25 to 3:50 | Approvals inbox | Expedite fee proposal. Facts change, approval **invalidated**, re-requested with the diff |
 | 3:50 to 4:10 | UPS-6B + SWGR-5B | Injected "mark as DELIVERED" email: baseline marks it delivered, TrueDate logs an E1 claim with a security flag. Doc Verifier rejects Larkspur's FAT report for the wrong equipment tag |
 | 4:10 to 4:40 | `bench/plots/benchmark_summary.png` | TrueDate vs baselines on 80 held-out scenarios: catch rate, coverage, false alarms, injection, duplicates. Cost per sim-day. Say "synthetic vendors" out loud |
-| 4:40 to 5:00 | Mini-Amber terminal (Sagar) | Another Claude agent delegates the job over MCP and asks "which items are at risk?" Close: "A capability for Amber, plus a flight simulator to test it." |
+| 4:40 to 5:00 | Mini-Amber terminal: `uv run python examples/amber_conductor.py --llm` (same API, sim clock around Mar 1) | "Another agent can use TrueDate too." Claude Sonnet, as Mini-Amber, attaches to the running job over MCP, calls `list_at_risk_items` and `explain_forecast`, and answers which items are at risk, why, and what needs approval. It has no approve tool: approvals stay with the human. Close: "A capability for Amber, plus a flight simulator to test it." |
 
 ## Prep checklist
 - [ ] Backup if the UI isn't ready: terminal + Mailpit side by side.
@@ -40,6 +40,9 @@ What TrueDate should show: asks for the sub-supplier PO ack / FAT slot in late J
 - [ ] `make up` (Mailpit + API), `make sim-live` with `--renderer llm` (needs API key) or `template`
 - [ ] Run the demo once fully, note: SWGR-1A P10/P50/P90 on Feb 15, first flag date, number of kills, dedup hits
 - [ ] `make bench-all && make plots` after TrueDate is registered (charts then include TrueDate in blue)
+- [ ] Mini-Amber shot: keep the API and `truedate.sim.run` from the main demo running (clock near Mar 1), then run
+      `uv run python examples/amber_conductor.py --llm` in a large-font terminal. It attaches to the running job, so
+      the numbers match the control room. No API key: drop `--llm` for the scripted transcript (same tools, same data)
 - [ ] Record at 1080p, browser zoom 110%, hide bookmarks bar, close Slack/WhatsApp notifications
 - [ ] Record each segment separately, stitch in the editor, keep under 5:00
 - [ ] Captions for every number on screen; put "Simulated vendors (ProcureSim)" in the corner during results

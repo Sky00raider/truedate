@@ -110,6 +110,23 @@ MCP (Streamable HTTP) at `http://localhost:8000/mcp/`: `start_expediting_job`, `
 claude mcp add --transport http truedate http://localhost:8000/mcp/
 ```
 
+## Mini-Amber (agent-to-agent over MCP)
+
+`examples/amber_conductor.py` is a small orchestrator agent that knows nothing about vendors. It connects to
+TrueDate as an MCP client and delegates the whole job: start the job, confirm the plan, check in, explain the
+riskiest item (P10/P50/P90, P(miss), drivers, sources) and list what is waiting for a human. It never approves
+anything: in `--llm` mode Claude Sonnet drives the tool calls but is not given `decide_approval`.
+
+```bash
+uv run uvicorn truedate.api.app:create_app --factory --port 8000   # terminal 1: TrueDate API + MCP
+uv run python examples/amber_conductor.py                           # terminal 2: scripted, no API key
+uv run python examples/amber_conductor.py --llm                     # Claude-driven (ANTHROPIC_API_KEY in .env)
+```
+
+Flags: `--mcp URL` (default `http://127.0.0.1:8000/mcp/`), `--advance-days N` to time-warp the API's own clock
+first (ignored while ProcureSim drives the clock), `--polls N` for repeated check-ins. Model: `MODEL_POLICY`
+(default `claude-sonnet-5-5`). Tests run the same code in-process against the MCP server (`tests/test_amber_conductor.py`).
+
 The sim clock follows ProcureSim's `data/sim_clock.json` while `make sim-live` runs; otherwise `POST /sim/advance`
 time-warps. Env: `DB_PATH`, `SCENARIO` (default `scenarios/demo.yaml`), `MAILBOX` (`mailpit`|`memory`), `AUTO_APPROVE`,
 `EXTRACTOR` (`rule`, default, $0 | `llm`: Claude Haiku reads vendor mail, needs `ANTHROPIC_API_KEY`).
