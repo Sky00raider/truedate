@@ -24,7 +24,7 @@ PYTHONPATH=src python -m truedate.sim.run --scenario scenarios/example_dh2_swgr_
 |---|---|
 | `sim/clock.py` | Sim clock, time-warp, clock jumps |
 | `sim/truth.py` | Fills the 11-milestone chain for plan and truth; "did X really happen by D?" |
-| `sim/vendors.py` | Vendor bots: persona policy decides facts, dates, attachments, reply delay; `TemplateRenderer` writes the email. `LLMRenderer` = TODO |
+| `sim/vendors.py` | Vendor bots: persona policy decides facts, dates, attachments, reply delay; `TemplateRenderer` writes the email (benchmark); `LLMRenderer` rewrites it with Claude Haiku behind a fact guard + cache (live demo) |
 | `sim/documents.py` | Synthetic PDFs (FAT invite/report, booking, BOL, receiving report...). Wrong-doc mode for chaotic vendors, hidden injection text for the injector |
 | `sim/mailbox.py` | `Mailbox` interface + deterministic `InMemoryMailbox` (benchmark) |
 | `sim/mailpit_client.py` | `MailpitMailbox` (live demo), same interface |
@@ -136,6 +136,10 @@ TrueDate vs baselines: see `docs/BRAIN.md` and `bench/results/test.md`.
 `python -m truedate.eval.plots` → `bench/plots/benchmark_summary.png` (6 small multiples, 95% CI)
 `python -m truedate.eval.plots --timeline scenarios/demo.yaml SWGR-1A` → forecast-over-time chart per agent vs actual and ROS. Once `truedate` is registered it appears in blue with its P10 to P90 band.
 
-## TODO
-- [ ] Agree clock ownership with Subhash (`sim/run.py` writes `data/sim_clock.json` for now)
-- [ ] Try `LLMRenderer` with a real API key and eyeball 10 emails per persona
+## Status
+- `LLMRenderer`: implemented with the fact guard and the disk cache above. Unit-tested with a fake client
+  (`tests/test_sim.py::test_llm_renderer_keeps_facts`); the benchmark always uses `TemplateRenderer`
+- Live mode: verified against Mailpit (see above)
+- Clock ownership: ProcureSim drives the API clock through `data/sim_clock.json` while `truedate.sim.run` is
+  running (the API's `LiveClock` follows the file while it is fresh). When the sim stops, the API keeps its own
+  clock and `POST /sim/advance` time-warps; while the sim runs, `/sim/advance` returns 409

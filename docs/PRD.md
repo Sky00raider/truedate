@@ -618,7 +618,7 @@ Joins once Codex access is ready. Everything below is new work that nobody else 
 - Shows the Track 1.2 "Conductor" story and proves "callable by other agents" with a real agent, not curl
 - Uses Subhash's MCP server as-is (client only, no server changes)
 
-**C. Text channel adapter (COULD, cut first)** · `src/truedate/specialists/channels/sms.py`
+**C. Text channel adapter (COULD, cut first): cut.** Not built; the stub `src/truedate/specialists/channels/sms.py` was removed. Email is the only channel
 - Kaya reaches suppliers by text as well as email. A `Channel` with the same send/inbox interface as the mailbox, backed by a simulated SMS log (or Twilio test credentials if available), so the agent can nudge a ghosting vendor by "text"
 
 **D. Pitch input (Sunday)**

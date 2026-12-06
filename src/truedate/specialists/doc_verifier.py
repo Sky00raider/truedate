@@ -1,10 +1,15 @@
-"""Document Verifier specialist: PDF forensics vs PO and claim.
+"""Document Verifier specialist: PDF forensics vs PO and claim. NOT IMPLEMENTED (planned).
 
 Owner: Sagar | PRD: 7.7, 17 (Sagar A)
 
-Called by the ledger (Rohan) for every vendor attachment. Log each call as a
-SpecialistCalled event. Labelled test docs: truedate.sim.documents.make_document
-(returns ground-truth fields + truthful flag; injector PDFs carry hidden text).
+The agent does not use this module. Its built-in document checks live in
+truedate.brain.ledger.verify_doc (equipment tag, PO number, future dates, reference reuse,
+proof far ahead of plan, instruction text), fed by the PDF parsing in truedate.brain.extractor.parse_doc.
+
+This module is the planned stand-alone specialist from PRD 7.7: deeper PDF forensics returning a
+DocCheckResult with sources, logged as a SpecialistCalled event. Nothing imports or calls it yet.
+Labelled test docs: truedate.sim.documents.make_document (ground-truth fields + truthful flag;
+injector PDFs carry hidden text).
 """
 from __future__ import annotations
 
