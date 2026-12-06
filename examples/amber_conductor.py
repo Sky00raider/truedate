@@ -41,7 +41,8 @@ LLM_SYSTEM = (
     "explain_forecast, and list what is waiting for a human approval. You cannot approve or reject "
     "anything: approvals belong to the human. Finish with a short brief for the human: items at risk "
     "(vendor date vs TrueDate P50 and P10 to P90, P(miss)), the main reasons with their sources, and the "
-    "approvals waiting for them. Plain text, no tables wider than 100 characters."
+    "approvals waiting for them. The brief is printed in a terminal: plain text only, no markdown (no **, # "
+    "or | tables), lines under 100 characters, ASCII punctuation only (write 'to' for ranges, no em or en dashes)."
 )
 # Tools Claude never gets: approvals are a human decision.
 LLM_EXCLUDED_TOOLS = {"decide_approval"}
@@ -250,6 +251,7 @@ async def run_llm(client, llm, model: Optional[str] = None, max_turns: int = 12,
 
     messages: list[dict] = [{"role": "user", "content": goal}]
     calls: list[str] = []
+    usage = {"input_tokens": 0, "output_tokens": 0}
     final = ""
     for turn in range(max_turns):
         resp = await asyncio.to_thread(
@@ -257,6 +259,10 @@ async def run_llm(client, llm, model: Optional[str] = None, max_turns: int = 12,
             messages=messages, output_config={"effort": "medium"})
         # Keep every block (thinking included) so the next turn sees the conversation unchanged.
         messages.append({"role": "assistant", "content": resp.content})
+        u = getattr(resp, "usage", None)
+        if u is not None:
+            usage["input_tokens"] += getattr(u, "input_tokens", 0) or 0
+            usage["output_tokens"] += getattr(u, "output_tokens", 0) or 0
         texts = [b.text for b in resp.content if b.type == "text" and b.text.strip()]
         if resp.stop_reason != "tool_use":
             final = "\n".join(texts)
@@ -289,7 +295,9 @@ async def run_llm(client, llm, model: Optional[str] = None, max_turns: int = 12,
 
     _say("\nMini-Amber's brief:\n")
     _say(final)
-    return {"tool_calls": calls, "final": final, "turns": len([m for m in messages if m["role"] == "assistant"])}
+    if usage["input_tokens"]:
+        _say(f"\n({len(calls)} tool calls, {usage['input_tokens']:,} input + {usage['output_tokens']:,} output tokens)")
+    return {"tool_calls": calls, "final": final, "usage": usage, "turns": len([m for m in messages if m["role"] == "assistant"])}
 
 
 # ---- entry point ----------------------------------------------------------------------------------
@@ -308,7 +316,7 @@ async def main(argv: Optional[list[str]] = None) -> int:
     from fastmcp import Client
     load_dotenv()
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     advance = http_advancer(a.mcp) if a.advance_days > 0 else None
     t0 = time.time()
