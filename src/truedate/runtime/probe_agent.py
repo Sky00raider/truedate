@@ -100,7 +100,7 @@ class RuntimeProbeAgent:
                 for ap in rt.approvals.pending():
                     if now - ap.requested_at >= HUMAN_LAG and now <= ap.expires_at:
                         rt.approvals.decide(ap.id, "approved", now, decided_by="sim-human")
-            rt.approvals.expire_stale(now)
+            rt.approvals.expire_stale(now, state_fn=self._state_fn(rt))
             rt.outbox.dispatch_pending(now, self._state_fn(rt))
         finally:
             self._armed = False
