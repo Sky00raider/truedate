@@ -13,6 +13,9 @@ Before an irreversible action executes, the caller passes the CURRENT hash + sna
                        noise must not void a human's decision.
 - no longer wanted  -> (item delivered, or risk fell well below the trigger) the approval is
                        withdrawn and the action CANCELLED instead of re-requested
+A pending approval that expires is re-requested bound to the CURRENT facts when the caller passes
+`state_fn` (the same one execution uses), with the diff if they moved materially. Without it the
+re-request would carry the facts from the original request, which a later approval then invalidates.
 """
 from __future__ import annotations
 
@@ -55,6 +58,7 @@ def material_change(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
 
 
 StillWanted = Callable[[str], bool]  # action_id -> should this action still happen?
+StateFn = Callable[[Any], tuple[str, dict]]  # action -> (current state_hash, current snapshot)
 
 
 class ApprovalError(Exception):
@@ -161,15 +165,25 @@ class Approvals:
                          ("no longer needed" if not wanted else "expired"))
         return False
 
-    def expire_stale(self, now: datetime, still_wanted: Optional[StillWanted] = None) -> list[str]:
+    def expire_stale(self, now: datetime, still_wanted: Optional[StillWanted] = None,
+                     state_fn: Optional[StateFn] = None) -> list[str]:
         """Pending approvals past their deadline expire (never auto-approved). Re-requested only if
-        the action is still wanted; otherwise the action is cancelled."""
+        the action is still wanted; otherwise the action is cancelled. With `state_fn` the re-request
+        is bound to the current facts (and shows the diff when they moved materially)."""
         out = []
         for ap in self.rm.pending_approvals():
             if now > ap.expires_at:
-                snap = self.rm.approval_meta.get(ap.id, {}).get("snapshot", {})
+                old_snap = self.rm.approval_meta.get(ap.id, {}).get("snapshot", {})
+                new_hash, snap, diff = ap.state_hash, old_snap, None
+                action = self.rm.actions.get(ap.action_id)
+                if state_fn is not None and action is not None:
+                    cur_hash, cur_snap = state_fn(action)
+                    if cur_snap:  # no forecast yet -> keep the old facts
+                        new_hash, snap = cur_hash, cur_snap
+                        if material_change(old_snap, cur_snap):
+                            diff = diff_snapshots(old_snap, cur_snap)
                 wanted = still_wanted(ap.action_id) if still_wanted else True
-                self._invalidate(ap, now, status="expired", new_hash=ap.state_hash, diff=None,
+                self._invalidate(ap, now, status="expired", new_hash=new_hash, diff=diff,
                                  rerequest_snapshot=snap, cancel_action=not wanted,
                                  why="expired" if wanted else "expired, no longer needed")
                 out.append(ap.id)

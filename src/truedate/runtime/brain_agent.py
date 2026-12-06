@@ -243,7 +243,7 @@ class BrainRuntimeAgent(RuntimeProbeAgent):
                         rt.approvals.decide(ap.id, "approved", now, decided_by="sim-human")
             wanted = self._still_wanted(rt, fold, now)
             rt.approvals.withdraw_unwanted(now, wanted)
-            rt.approvals.expire_stale(now, still_wanted=wanted)
+            rt.approvals.expire_stale(now, still_wanted=wanted, state_fn=self._state_fn(rt))
             rt.outbox.dispatch_pending(now, self._state_fn(rt), still_wanted=wanted)
         finally:
             self._armed = False

@@ -215,6 +215,23 @@ def test_rejected_and_expired_approvals(db):
     assert rt.outbox.dispatch_pending(T0 + timedelta(days=10), state("2027-04-24")) == []
 
 
+
+def test_expired_approval_rerequested_with_current_facts(db):
+    """An approval that expires after the facts moved is re-requested bound to the NEW facts, so
+    approving the fresh request executes instead of being invalidated again."""
+    rt = recover(db, InMemoryMailbox(), AGENT)
+    a, _ = escalate(rt)  # requested at P50 Apr 24
+    later = T0 + timedelta(days=10)
+    rt.approvals.expire_stale(later, state_fn=state("2027-05-02"))  # P50 slipped meanwhile
+    fresh = rt.approvals.pending()
+    assert len(fresh) == 1 and fresh[0].state_hash == "h-2027-05-02"
+    meta = rt.rm.approval_meta[fresh[0].id]
+    assert meta["snapshot"]["p50"] == "2027-05-02"
+    assert meta["diff"] == {"p50": ["2027-04-24", "2027-05-02"]}
+    rt.approvals.decide(fresh[0].id, "approved", later, decided_by="priya")
+    assert len(rt.outbox.dispatch_pending(later, state("2027-05-02"))) == 1
+    assert rt.rm.actions[a.id].status != ActionStatus.AWAITING_APPROVAL
+
 # ---- scheduler, decisions, inbound ------------------------------------------------------
 def test_wakes_survive_restart(db):
     rt = recover(db, InMemoryMailbox(), AGENT)
