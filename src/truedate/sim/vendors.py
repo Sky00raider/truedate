@@ -4,9 +4,9 @@ Owner: Niranjan | PRD: 10.1, 10.2
 
 A VendorBot decides WHAT to say (facts, dates, attachments, delay) from the hidden
 TruthTimeline + persona, deterministically from the seed. A Renderer then decides
-HOW to say it. TemplateRenderer is deterministic (benchmark); LLMRenderer (TODO)
-paraphrases the same plan with Claude Haiku for the live demo. The LLM never
-invents facts: it only sees the ReplyPlan.
+HOW to say it. TemplateRenderer is deterministic (benchmark); LLMRenderer
+paraphrases the same plan with Claude Haiku for the live demo, behind a fact guard
+(falls back to the template) and a disk cache. The LLM never invents facts.
 """
 from __future__ import annotations
 

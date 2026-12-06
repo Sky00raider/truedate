@@ -149,4 +149,10 @@ See [`docs/BRAIN.md`](docs/BRAIN.md) for the table and [`bench/results/test.md`]
 - The live "kill" in the Chaos panel drops all in-memory state and recovers in-process; `docker compose kill api && docker compose up api` is the real-process version and recovers the same way.
 - The service runs one agent process; the brain state is rebuilt by replaying the whole log at boot (milliseconds for a demo job; a long-running job would add periodic brain snapshots).
 - Reconciliation relies on the mail provider's search by Message-ID (verified against Mailpit); another provider needs the same lookup.
-- _TODO (others): brain, sim, eval limitations._
+- Brain: more vendor emails per item than the baselines (it asks for proof, and asks more often when risk is high).
+- Brain: at the default 0.6 threshold it raises more false alarms than the baselines; at a stricter threshold it matches their false-alarm rate and still catches 2x the slips.
+- Brain: vendors who pad their dates (sandbaggers) still cause false alarms on tight deadlines until their track record builds.
+- Brain: vendors who admit slips as soon as they know can't be beaten on early warning; TrueDate's edge is on vendors who hide them.
+- Sim/eval: vendors are synthetic (ProcureSim personas), not field data. The numbers show the method works on a controlled benchmark, not how often real vendors behave this way.
+- Eval: the LLM modes (`LLMExtractor`, `LLMRenderer`, Mini-Amber `--llm`) are not benchmarked yet; the benchmark runs the rule-based extractor and template vendor wording at $0.
+- Channels: email only (no SMS, phone or ERP connectors).

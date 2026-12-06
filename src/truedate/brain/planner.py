@@ -2,8 +2,8 @@
 
 Rule planner (deterministic): picks the items the job mentions (by tag or equipment
 type; all items if none named), reads an energization date if given, and builds the
-full 11-milestone plan per item from the PO schedule. LLMPlanner (live demo) only
-interprets the text; the plan itself is always built by code.
+full 11-milestone plan per item from the PO schedule. No LLM: the plan is always
+built by code.
 """
 from __future__ import annotations
 

@@ -5,9 +5,8 @@ Owner: Niranjan | PRD: 10
     python -m truedate.sim.run --scenario scenarios/demo.yaml --seconds-per-day 3
 
 - 1 sim day = N wall seconds (time-warp). Current sim time is written to
-  data/sim_clock.json so the API/agent can read the SAME clock.
-  >>> ALIGN WITH SUBHASH: if the API owns the clock instead, swap _write_clock
-      for a GET /sim/clock and replace the sleep with polling.
+  data/sim_clock.json. While this runs, the API follows that clock (LiveClock reads it
+  while it is fresh); when it stops, the API keeps its own clock and POST /sim/advance works.
 - Vendor bots read the agent's mail from Mailpit and reply via SMTP.
 - A human can reply as a vendor straight from the Mailpit UI (http://localhost:8025);
   the agent can't tell the difference.
